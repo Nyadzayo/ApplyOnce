@@ -1,0 +1,105 @@
+{
+  "url": "https://jobs.ashbyhq.com/linear/eac7f181-d658-4943-9430-51bae2bcd110/application",
+  "platform": "ashby",
+  "reviewed": false,
+  "fields": [
+    {
+      "selector": "div:nth-of-type(2) > div:nth-of-type(2) > div > div:nth-of-type(1) > div > input",
+      "canonical": "?",
+      "kind": "file",
+      "label": "OverviewApplication",
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"_systemfield_name\"]",
+      "canonical": "basics.fullName",
+      "kind": "text",
+      "label": "Name",
+      "required": true,
+      "draft": "fill as basics.fullName = \"Ada Lovelace\""
+    },
+    {
+      "selector": "[id=\"_systemfield_email\"]",
+      "canonical": "basics.email",
+      "kind": "email",
+      "label": "Email",
+      "required": true,
+      "draft": "fill as basics.email = \"ada@example.com\""
+    },
+    {
+      "selector": "[id=\"_systemfield_resume\"]",
+      "canonical": "attachments.resume",
+      "kind": "file",
+      "label": "Resume",
+      "required": true,
+      "draft": "fill-amber as attachments.resume = \"ada-lovelace.pdf\""
+    },
+    {
+      "selector": "#ed9f5e5e-edb0-4511-bc45-8b87f9a35be8",
+      "canonical": "?",
+      "kind": "textarea",
+      "label": "Cover letter",
+      "draft": "abstain as attachments.coverLetter"
+    },
+    {
+      "selector": "[id=\"575113d2-627c-494c-aff7-2cb409fd2f57\"]",
+      "canonical": "links.portfolio",
+      "kind": "text",
+      "label": "Website/Portfolio",
+      "required": true,
+      "draft": "fill as links.portfolio = \"https://ada.dev\""
+    },
+    {
+      "selector": "[id=\"104a1bf1-6079-42ec-8a5b-66a2d4b04a76\"]",
+      "canonical": "links.linkedin",
+      "kind": "text",
+      "label": "LinkedIn",
+      "draft": "fill as links.linkedin = \"https://linkedin.com/in/ada\""
+    },
+    {
+      "selector": "#e619e5ae-4d65-4ffc-8dc3-455fccb436e8",
+      "canonical": "?",
+      "kind": "text",
+      "label": "X",
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"05a59513-831d-4429-a8a0-b5f230c9a3b7\"]",
+      "canonical": "location.country",
+      "kind": "text",
+      "label": "What country are you based in?",
+      "draft": "fill as location.country = \"United Kingdom\""
+    },
+    {
+      "selector": "[id=\"9ee5a573-de3a-4c9d-934d-9537b650053b\"]",
+      "canonical": "?",
+      "kind": "textarea",
+      "label": "What draws you to mobile design work?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"56e3e18a-1ef6-49b6-8188-9f117c0be283\"]",
+      "canonical": "?",
+      "kind": "text",
+      "label": "What are you extremely good at? What could you teach the broader design team?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"0aa749ed-51f3-4c85-b23d-3184130114c3\"]",
+      "canonical": "?",
+      "kind": "textarea",
+      "label": "What's the first area of our mobile apps that you'd be excited to tackle?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#b8d9eb78-ed09-4620-9b39-ffb3fb1d799d",
+      "canonical": "?",
+      "kind": "text",
+      "label": "Has someone at Linear referred you for this role? If so, please include their name here:",
+      "draft": "abstain"
+    }
+  ]
+}

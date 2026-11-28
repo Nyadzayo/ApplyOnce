@@ -1,0 +1,181 @@
+{
+  "url": "https://job-boards.greenhouse.io/gitlab/jobs/8913412002",
+  "platform": "greenhouse",
+  "reviewed": true,
+  "fields": [
+    {
+      "selector": "#first_name",
+      "canonical": "basics.firstName",
+      "kind": "text",
+      "label": "First Name",
+      "required": true,
+      "draft": "fill as basics.firstName = \"Ada\""
+    },
+    {
+      "selector": "#last_name",
+      "canonical": "basics.lastName",
+      "kind": "text",
+      "label": "Last Name",
+      "required": true,
+      "draft": "fill as basics.lastName = \"Lovelace\""
+    },
+    {
+      "selector": "#email",
+      "canonical": "basics.email",
+      "kind": "text",
+      "label": "Email",
+      "required": true,
+      "draft": "fill as basics.email = \"ada@example.com\""
+    },
+    {
+      "selector": "#country",
+      "canonical": "location.country",
+      "kind": "aria_combobox",
+      "label": "Country",
+      "draft": "fill as location.country = \"United Kingdom\""
+    },
+    {
+      "selector": "#phone",
+      "canonical": "basics.phone",
+      "kind": "tel",
+      "label": "Phone",
+      "draft": "fill as basics.phone = \"+44 20 7946 0958\""
+    },
+    {
+      "selector": "#resume",
+      "canonical": "attachments.resume",
+      "kind": "file",
+      "label": "Resume/CV",
+      "draft": "fill-amber as attachments.resume = \"ada-lovelace.pdf\""
+    },
+    {
+      "selector": "#cover_letter",
+      "canonical": "attachments.coverLetter",
+      "kind": "file",
+      "label": "Cover Letter",
+      "draft": "fill-amber as attachments.coverLetter = \"cover.pdf\""
+    },
+    {
+      "selector": "#question_39076807002",
+      "canonical": "location.full",
+      "kind": "aria_combobox",
+      "label": "This role is open to people based in Australia or Singapore. Where are you currently based?",
+      "required": true,
+      "draft": "fill as location.full = \"London, Greater London, United Kingdom\""
+    },
+    {
+      "selector": "#question_39076808002",
+      "canonical": "none",
+      "kind": "aria_combobox",
+      "label": "How many years of full-cycle recruiting experience do you have?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"question_39076809002[]_257314030002\"]",
+      "canonical": "none",
+      "kind": "multiselect",
+      "label": "Which types of roles have you recruited for in the last two years? Select all that apply. *",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"question_39076810002[]_257314036002\"]",
+      "canonical": "none",
+      "kind": "multiselect",
+      "label": "Which applicant tracking systems have you used day to day *",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_39076811002",
+      "canonical": "none",
+      "kind": "aria_combobox",
+      "label": "On average, how many open requisitions have you managed at one time?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_38964268002",
+      "canonical": "links.linkedin",
+      "kind": "text",
+      "label": "LinkedIn Profile",
+      "draft": "fill as links.linkedin = \"https://linkedin.com/in/ada\""
+    },
+    {
+      "selector": "#question_38964269002",
+      "canonical": "none",
+      "kind": "text",
+      "label": "What's the name you'd prefer us to use throughout the interview process?",
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_38964270002",
+      "canonical": "location.country",
+      "kind": "aria_combobox",
+      "label": "Please choose the country in which you are located.",
+      "draft": "fill as location.country = \"United Kingdom\""
+    },
+    {
+      "selector": "#question_38964271002",
+      "canonical": "none",
+      "kind": "aria_combobox",
+      "label": "Are you subject to any employment agreements and/or post-employment restrictions with your current employer or a past employer?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_38964272002",
+      "canonical": "none",
+      "kind": "text",
+      "label": "It is important to us to create an accessible and inclusive interview experience. Please let us know if there are any adjustments we can make to assist you duri",
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_38964273002",
+      "canonical": "preferences.requiresSponsorship",
+      "kind": "aria_combobox",
+      "label": "Will you now or in the future require sponsorship for a visa to remain in your current location?",
+      "required": true,
+      "draft": "fill-amber as preferences.requiresSponsorship = \"No\""
+    },
+    {
+      "selector": "#question_38964274002",
+      "canonical": "none",
+      "kind": "aria_combobox",
+      "label": "Have you previously worked at or consulted for GitLab?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_38964275002",
+      "canonical": "location.country",
+      "kind": "aria_combobox",
+      "label": "What is your current country of residence?",
+      "required": true,
+      "draft": "fill as location.country = \"United Kingdom\""
+    },
+    {
+      "selector": "#gender",
+      "canonical": "eeo.gender",
+      "kind": "aria_combobox",
+      "label": "Gender",
+      "draft": "fill-amber as eeo.gender = \"Prefer not to say\""
+    },
+    {
+      "selector": "#hispanic_ethnicity",
+      "canonical": "eeo.hispanic",
+      "kind": "aria_combobox",
+      "label": "Are you Hispanic/Latino?",
+      "draft": "fill-amber as eeo.hispanic = \"No\""
+    },
+    {
+      "selector": "#veteran_status",
+      "canonical": "eeo.veteran",
+      "kind": "aria_combobox",
+      "label": "Veteran Status",
+      "draft": "fill-amber as eeo.veteran = \"I am not a protected veteran\""
+    }
+  ],
+  "reviewedBy": "first pass by Claude 2026-11-28, every field read against its label and the page markup; spot-check before trusting"
+}

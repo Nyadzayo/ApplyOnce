@@ -1,0 +1,85 @@
+{
+  "url": "https://job-boards.greenhouse.io/airtable/jobs/8937075002",
+  "platform": "greenhouse",
+  "reviewed": false,
+  "fields": [
+    {
+      "selector": "#first_name",
+      "canonical": "basics.firstName",
+      "kind": "text",
+      "label": "First Name",
+      "required": true,
+      "draft": "fill as basics.firstName = \"Ada\""
+    },
+    {
+      "selector": "#last_name",
+      "canonical": "basics.lastName",
+      "kind": "text",
+      "label": "Last Name",
+      "required": true,
+      "draft": "fill as basics.lastName = \"Lovelace\""
+    },
+    {
+      "selector": "#preferred_name",
+      "canonical": "?",
+      "kind": "text",
+      "label": "Preferred First Name",
+      "draft": "abstain"
+    },
+    {
+      "selector": "#email",
+      "canonical": "basics.email",
+      "kind": "text",
+      "label": "Email",
+      "required": true,
+      "draft": "fill as basics.email = \"ada@example.com\""
+    },
+    {
+      "selector": "#country",
+      "canonical": "location.country",
+      "kind": "aria_combobox",
+      "label": "Country",
+      "required": true,
+      "draft": "fill as location.country = \"United Kingdom\""
+    },
+    {
+      "selector": "#phone",
+      "canonical": "basics.phone",
+      "kind": "tel",
+      "label": "Phone",
+      "required": true,
+      "draft": "fill as basics.phone = \"+44 20 7946 0958\""
+    },
+    {
+      "selector": "#candidate-location",
+      "canonical": "location.full",
+      "kind": "aria_combobox",
+      "label": "Location (City)",
+      "required": true,
+      "draft": "fill as location.full = \"London, Greater London, United Kingdom\""
+    },
+    {
+      "selector": "#resume",
+      "canonical": "attachments.resume",
+      "kind": "file",
+      "label": "Resume/CV",
+      "draft": "fill-amber as attachments.resume = \"ada-lovelace.pdf\""
+    },
+    {
+      "selector": "#question_39196861002",
+      "canonical": "links.linkedin",
+      "kind": "text",
+      "label": "LinkedIn Profile",
+      "required": true,
+      "draft": "fill as links.linkedin = \"https://linkedin.com/in/ada\""
+    },
+    {
+      "selector": "#question_39196975002",
+      "canonical": "?",
+      "kind": "aria_combobox",
+      "label": "Are you able to work out of our London office 3 days a week?",
+      "required": true,
+      "draft": "abstain"
+    }
+  ]
+}

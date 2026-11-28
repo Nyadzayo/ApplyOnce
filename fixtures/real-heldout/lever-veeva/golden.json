@@ -1,0 +1,90 @@
+{
+  "url": "https://jobs.lever.co/veeva/10e38cd6-8edf-4019-8f66-8a94eb1ff26a/apply",
+  "platform": "lever",
+  "reviewed": true,
+  "fields": [
+    {
+      "selector": "#resume-upload-input",
+      "canonical": "attachments.resume",
+      "kind": "file",
+      "label": "Resume/CV ATTACH RESUME/CVCouldn't auto-read resume.Analyzing resume...Success!",
+      "draft": "fill-amber as attachments.resume = \"ada-lovelace.pdf\""
+    },
+    {
+      "selector": "input[name=\"name\"]",
+      "canonical": "basics.fullName",
+      "kind": "text",
+      "label": "Full name",
+      "required": true,
+      "draft": "fill as basics.fullName = \"Ada Lovelace\""
+    },
+    {
+      "selector": "input[name=\"email\"]",
+      "canonical": "basics.email",
+      "kind": "email",
+      "label": "Email",
+      "required": true,
+      "draft": "fill as basics.email = \"ada@example.com\""
+    },
+    {
+      "selector": "input[name=\"phone\"]",
+      "canonical": "basics.phone",
+      "kind": "text",
+      "label": "Phone",
+      "draft": "fill as basics.phone = \"+44 20 7946 0958\""
+    },
+    {
+      "selector": "#location-input",
+      "canonical": "location.full",
+      "kind": "text",
+      "label": "Current location No location found. Try entering a different locationLoading",
+      "draft": "fill as location.full = \"London, Greater London, United Kingdom\""
+    },
+    {
+      "selector": "input[name=\"org\"]",
+      "canonical": "work.company",
+      "kind": "text",
+      "label": "Current company",
+      "draft": "fill as work.company = \"Analytical Engines Ltd\""
+    },
+    {
+      "selector": "input[name=\"urls[LinkedIn]\"]",
+      "canonical": "links.linkedin",
+      "kind": "text",
+      "label": "LinkedIn URL",
+      "draft": "fill as links.linkedin = \"https://linkedin.com/in/ada\""
+    },
+    {
+      "selector": "input[name=\"cards[dc39c2ed-a0f9-4ea2-a464-dbd410911929][field0]\"]",
+      "canonical": "none",
+      "kind": "radio_group",
+      "label": "Are you now, or do you soon plan to be, physically based in France?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "input[name=\"cards[1c815dcd-122b-46b0-ab36-9792b1f8bfa1][field0]\"]",
+      "canonical": "none",
+      "kind": "radio_group",
+      "label": "Are you fluent in French?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "input[name=\"cards[f7ecb5fe-3e81-46f9-9b63-f1a6b71d53c3][field0]\"]",
+      "canonical": "none",
+      "kind": "checkbox",
+      "label": "I understand that next steps will be sent via email and I have marked the sender addresses above as safe.",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "label > input:nth-of-type(2)",
+      "canonical": "none",
+      "kind": "checkbox",
+      "label": "Yes, Veeva Systems can contact me about future job opportunities for up to 2 yearsPrivacy policy",
+      "draft": "abstain"
+    }
+  ],
+  "reviewedBy": "first pass by Claude 2026-11-28 on pages held out while fixing (scored before any fix for them: precision 0.976, coverage 0.947); spot-check before trusting"
+}

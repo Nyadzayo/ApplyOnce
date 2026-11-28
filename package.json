@@ -16,7 +16,10 @@
     "build:firefox": "node scripts/build-firefox.mjs",
     "release:firefox": "node scripts/build-firefox.mjs --zip",
     "e2e:firefox": "node e2e/verify-firefox.mjs",
-    "e2e:chrome": "node e2e/verify-chrome.mjs"
+    "e2e:chrome": "node e2e/verify-chrome.mjs",
+    "capture:forms": "node scripts/capture-forms.mjs fixtures/real/SOURCES.json",
+    "golden:draft": "APPLYONCE_DRAFT_GOLDEN=1 vitest run evals/golden-draft.test.ts",
+    "golden:review": "node scripts/apply-golden-review.mjs"
   },
   "dependencies": {
     "@llamaindex/liteparse-wasm": "2.21.4",

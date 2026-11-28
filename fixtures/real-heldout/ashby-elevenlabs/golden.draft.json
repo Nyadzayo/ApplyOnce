@@ -1,0 +1,81 @@
+{
+  "url": "https://jobs.ashbyhq.com/ElevenLabs/0ceda3d9-d02f-4daa-b9e6-c8d1ca1404bc/application",
+  "platform": "ashby",
+  "reviewed": false,
+  "fields": [
+    {
+      "selector": "div:nth-of-type(2) > div > div:nth-of-type(2) > div > input",
+      "canonical": "?",
+      "kind": "file",
+      "label": "OverviewApplication",
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"_systemfield_name\"]",
+      "canonical": "basics.fullName",
+      "kind": "text",
+      "label": "Name",
+      "required": true,
+      "draft": "fill as basics.fullName = \"Ada Lovelace\""
+    },
+    {
+      "selector": "[id=\"_systemfield_email\"]",
+      "canonical": "basics.email",
+      "kind": "email",
+      "label": "Email",
+      "required": true,
+      "draft": "fill as basics.email = \"ada@example.com\""
+    },
+    {
+      "selector": "div:nth-of-type(2) > input",
+      "canonical": "location.full",
+      "kind": "aria_combobox",
+      "label": "Location",
+      "draft": "fill as location.full = \"London, Greater London, United Kingdom\""
+    },
+    {
+      "selector": "[id=\"_systemfield_resume\"]",
+      "canonical": "attachments.resume",
+      "kind": "file",
+      "label": "Resume",
+      "required": true,
+      "draft": "fill-amber as attachments.resume = \"ada-lovelace.pdf\""
+    },
+    {
+      "selector": "[id=\"19558aa7-946b-45a6-a58a-bc1874770bc0_6825d01d-72c1-40e3-9617-7def67b066df-labeled-radio-0\"]",
+      "canonical": "?",
+      "kind": "radio_group",
+      "label": "How did you hear about ElevenLabs?",
+      "draft": "abstain as preferences.howHeard"
+    },
+    {
+      "selector": "[id=\"85e5d818-d02f-46c8-8171-3d0227f7c42a\"]",
+      "canonical": "?",
+      "kind": "text",
+      "label": "If other, please specify below",
+      "draft": "abstain"
+    },
+    {
+      "selector": "#cbd5a932-c117-4d0d-83f4-f114fadab5b2",
+      "canonical": "links.linkedin",
+      "kind": "text",
+      "label": "Link to your LinkedIn profile",
+      "required": true,
+      "draft": "fill as links.linkedin = \"https://linkedin.com/in/ada\""
+    },
+    {
+      "selector": "[id=\"7c3fc0bb-c30f-412c-9e5c-df5f81de493e\"]",
+      "canonical": "?",
+      "kind": "textarea",
+      "label": "What makes you excited about the ElevenLabs mission?",
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"86f1c336-4068-4c35-817f-f6525d600266\"]",
+      "canonical": "?",
+      "kind": "textarea",
+      "label": "Finally, tell us about a hard problem in your past!",
+      "draft": "abstain"
+    }
+  ]
+}

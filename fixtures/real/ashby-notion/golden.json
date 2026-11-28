@@ -1,0 +1,90 @@
+{
+  "url": "https://jobs.ashbyhq.com/notion/b8af287c-c2b2-4213-859d-87fffbc82546/application",
+  "platform": "ashby",
+  "reviewed": true,
+  "fields": [
+    {
+      "selector": "div:nth-of-type(2) > div:nth-of-type(2) > div > div:nth-of-type(1) > div > input",
+      "canonical": "none",
+      "kind": "file",
+      "label": "OverviewApplication",
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"_systemfield_name\"]",
+      "canonical": "basics.fullName",
+      "kind": "text",
+      "label": "Full Name",
+      "required": true,
+      "draft": "fill as basics.fullName = \"Ada Lovelace\""
+    },
+    {
+      "selector": "[id=\"_systemfield_email\"]",
+      "canonical": "basics.email",
+      "kind": "email",
+      "label": "Email",
+      "required": true,
+      "draft": "fill as basics.email = \"ada@example.com\""
+    },
+    {
+      "selector": "[id=\"8039f8aa-c269-467e-bdea-dec068474224\"]",
+      "canonical": "basics.phone",
+      "kind": "tel",
+      "label": "Phone",
+      "required": true,
+      "draft": "fill as basics.phone = \"+44 20 7946 0958\""
+    },
+    {
+      "selector": "div:nth-of-type(4) > div > input",
+      "canonical": "location.full",
+      "kind": "aria_combobox",
+      "label": "Location",
+      "draft": "fill as location.full = \"London, Greater London, United Kingdom\""
+    },
+    {
+      "selector": "[id=\"_systemfield_resume\"]",
+      "canonical": "attachments.resume",
+      "kind": "file",
+      "label": "Resume",
+      "required": true,
+      "draft": "fill-amber as attachments.resume = \"ada-lovelace.pdf\""
+    },
+    {
+      "selector": "#dbb7e595-3d7b-4a1f-b0b6-76497b74b4cb",
+      "canonical": "links.linkedin",
+      "kind": "text",
+      "label": "LinkedIn Profile",
+      "required": true,
+      "draft": "fill as links.linkedin = \"https://linkedin.com/in/ada\""
+    },
+    {
+      "selector": "[id=\"207512a5-c7fc-494e-a66f-30f72c3bd26d_b0a5aba8-dbb7-41a9-b548-f72cc3e48956-labeled-radio-0\"]",
+      "canonical": "basics.pronouns",
+      "kind": "radio_group",
+      "label": "What pronouns would you like our team to use when addressing you?",
+      "draft": "fill as basics.pronouns = \"she/her\""
+    },
+    {
+      "selector": "input[name=\"e01a85db-feaa-42b3-a9ad-69b1dcbbab3f\"]",
+      "canonical": "none",
+      "kind": "checkbox",
+      "label": "We work from our offices on Mondays, Tuesdays, and Thursdays (Anchor Days). If you need an accommodation, we’ll partner with you and explore reasonable options ",
+      "draft": "abstain"
+    },
+    {
+      "selector": "input[name=\"790b5934-74f5-46f5-897a-675b7f37f2f3\"]",
+      "canonical": "preferences.requiresSponsorship",
+      "kind": "checkbox",
+      "label": "Will you now or in the future require Notion to sponsor an immigration case in order to employ you?",
+      "draft": "fill-amber as preferences.requiresSponsorship = \"No\""
+    },
+    {
+      "selector": "[id=\"207512a5-c7fc-494e-a66f-30f72c3bd26d_0b3b7773-f6d9-4032-9ab1-368c4164e95a-labeled-checkbox-0\"]",
+      "canonical": "preferences.howHeard",
+      "kind": "multiselect",
+      "label": "How did you hear about this opportunity? (select all that apply)",
+      "draft": "abstain as preferences.howHeard"
+    }
+  ],
+  "reviewedBy": "first pass by Claude 2026-11-28, every field read against its label and the page markup; spot-check before trusting"
+}

@@ -1,0 +1,17 @@
+{
+  "note": "first pass by Claude 2026-11-28 on pages held out while fixing (scored before any fix for them: precision 0.976, coverage 0.947); spot-check before trusting",
+  "overrides": {
+    "ashby-elevenlabs": { "How did you hear": "preferences.howHeard" },
+    "ashby-supabase": { "Where did you hear": "preferences.howHeard" },
+    "ashby-vanta": { "Current/Most Recent Company Name": "work.company" },
+    "ashby-zapier": { "Preferred First Name": "basics.firstName", "What city/country will you work from?": "location.full", "Are you legally authorized to work in that country": "preferences.workAuth", "What is your gender identity": "eeo.gender", "What is your racial/ethnic identity?": "eeo.race", "What is your veteran status": "eeo.veteran", "Do you identify as disabled": "eeo.disability" },
+    "greenhouse-anthropic": { "When is the earliest you would want to start": "preferences.startDate", "What is the address from which you plan on working": "location.full" },
+    "greenhouse-brex": { "How did you hear": "preferences.howHeard" },
+    "greenhouse-duolingo": { "End date year": "education.end" },
+    "greenhouse-reddit": { "How did you hear": "preferences.howHeard" },
+    "greenhouse-vercel": { "Twitter": "none", "Where did you first hear": "preferences.howHeard" },
+    "lever-binance": { "LinkedIn account or any other links": "links.linkedin" },
+    "lever-zoox": { "How did you hear": "preferences.howHeard" },
+    "rippling-rippling": { "Total 0 file selected Résumé": "attachments.resume", "Total 0 file selected Cover letter": "attachments.coverLetter" }
+  }
+}

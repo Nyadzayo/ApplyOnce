@@ -1,0 +1,151 @@
+{
+  "url": "https://jobs.lever.co/palantir/0ccbe620-a3ef-41d1-a5c4-68e56b3c91d0/apply",
+  "platform": "lever",
+  "reviewed": false,
+  "fields": [
+    {
+      "selector": "#resume-upload-input",
+      "canonical": "attachments.resume",
+      "kind": "file",
+      "label": "Resume/CV ✱ATTACH RESUME/CVCouldn't auto-read resume.Analyzing resume...Success!",
+      "required": true,
+      "draft": "fill-amber as attachments.resume = \"ada-lovelace.pdf\""
+    },
+    {
+      "selector": "input[name=\"name\"]",
+      "canonical": "basics.fullName",
+      "kind": "text",
+      "label": "Full name",
+      "required": true,
+      "draft": "fill as basics.fullName = \"Ada Lovelace\""
+    },
+    {
+      "selector": "input[name=\"email\"]",
+      "canonical": "basics.email",
+      "kind": "email",
+      "label": "Email",
+      "required": true,
+      "draft": "fill as basics.email = \"ada@example.com\""
+    },
+    {
+      "selector": "input[name=\"phone\"]",
+      "canonical": "basics.phone",
+      "kind": "text",
+      "label": "Phone",
+      "draft": "fill as basics.phone = \"+44 20 7946 0958\""
+    },
+    {
+      "selector": "#location-input",
+      "canonical": "location.full",
+      "kind": "text",
+      "label": "Current location ✱No location found. Try entering a different locationLoading",
+      "required": true,
+      "draft": "fill as location.full = \"London, Greater London, United Kingdom\""
+    },
+    {
+      "selector": "input[name=\"org\"]",
+      "canonical": "work.company",
+      "kind": "text",
+      "label": "Current company",
+      "draft": "fill as work.company = \"Analytical Engines Ltd\""
+    },
+    {
+      "selector": "input[name=\"urls[LinkedIn]\"]",
+      "canonical": "links.linkedin",
+      "kind": "text",
+      "label": "LinkedIn URL",
+      "draft": "fill as links.linkedin = \"https://linkedin.com/in/ada\""
+    },
+    {
+      "selector": "input[name=\"urls[GitHub]\"]",
+      "canonical": "links.github",
+      "kind": "text",
+      "label": "GitHub URL",
+      "draft": "fill as links.github = \"https://github.com/ada\""
+    },
+    {
+      "selector": "input[name=\"urls[Portfolio]\"]",
+      "canonical": "links.portfolio",
+      "kind": "text",
+      "label": "Portfolio URL",
+      "draft": "fill as links.portfolio = \"https://ada.dev\""
+    },
+    {
+      "selector": "input[name=\"cards[a69a985a-eae9-4c14-90fb-b5a4b891523e][field0]\"]",
+      "canonical": "?",
+      "kind": "multiselect",
+      "label": "Language Skill(s) (Check all that apply)",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "input[name=\"cards[a69a985a-eae9-4c14-90fb-b5a4b891523e][field1]\"]",
+      "canonical": "?",
+      "kind": "text",
+      "label": "Preferred Name | What would you like us to call you?",
+      "draft": "abstain"
+    },
+    {
+      "selector": "input[name=\"cards[a69a985a-eae9-4c14-90fb-b5a4b891523e][field2]\"]",
+      "canonical": "?",
+      "kind": "text",
+      "label": "Name Pronunciation | How do you pronounce your name?",
+      "draft": "abstain"
+    },
+    {
+      "selector": "select[name=\"cards[a6197d84-549e-4a91-8bb0-6af972510013][field0]\"]",
+      "canonical": "?",
+      "kind": "select",
+      "label": "Please tell us how you heard about this opportunity.",
+      "required": true,
+      "draft": "abstain as preferences.howHeard"
+    },
+    {
+      "selector": "textarea[name=\"cards[44c03c37-88cf-4cb8-9fb4-56693ccc3ae1][field0]\"]",
+      "canonical": "?",
+      "kind": "textarea",
+      "label": "American Tech Fellowship Questions",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "textarea[name=\"cards[44c03c37-88cf-4cb8-9fb4-56693ccc3ae1][field1]\"]",
+      "canonical": "?",
+      "kind": "textarea",
+      "label": "How does your technical background and skillset align with this opportunity?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "textarea[name=\"cards[44c03c37-88cf-4cb8-9fb4-56693ccc3ae1][field2]\"]",
+      "canonical": "?",
+      "kind": "textarea",
+      "label": "American Tech Fellowship Questions",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "textarea[name=\"cards[44c03c37-88cf-4cb8-9fb4-56693ccc3ae1][field3]\"]",
+      "canonical": "?",
+      "kind": "textarea",
+      "label": "American Tech Fellowship Questions",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "input[name=\"cards[73796cde-fc01-4758-9002-c85155f3503d][field0]\"]",
+      "canonical": "?",
+      "kind": "radio_group",
+      "label": "As part of our interview process, we may use AI notetakers to transcribe conversations for accuracy and efficiency. Please see our candidate privacy policy for ",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#additional-information",
+      "canonical": "?",
+      "kind": "textarea",
+      "label": "Additional information",
+      "draft": "abstain"
+    }
+  ]
+}

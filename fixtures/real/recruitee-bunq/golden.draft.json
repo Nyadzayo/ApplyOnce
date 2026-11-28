@@ -1,0 +1,117 @@
+{
+  "url": "https://careers.bunq.com/positions/compliance-agent-legal-account-restriction-3",
+  "platform": "recruitee",
+  "reviewed": false,
+  "fields": [
+    {
+      "selector": "#job-application-honeypot-r4n",
+      "canonical": "?",
+      "kind": "text",
+      "label": "Website",
+      "draft": "abstain"
+    },
+    {
+      "selector": "#input-name-r4o",
+      "canonical": "basics.fullName",
+      "kind": "text",
+      "label": "What is your full name?",
+      "required": true,
+      "draft": "fill as basics.fullName = \"Ada Lovelace\""
+    },
+    {
+      "selector": "#input-email-r4q",
+      "canonical": "basics.email",
+      "kind": "email",
+      "label": "What is your email?",
+      "required": true,
+      "draft": "fill as basics.email = \"ada@example.com\""
+    },
+    {
+      "selector": "#input-phone-r4s",
+      "canonical": "basics.phone",
+      "kind": "tel",
+      "label": "What is your phone number?",
+      "required": true,
+      "draft": "fill as basics.phone = \"+44 20 7946 0958\""
+    },
+    {
+      "selector": "#input-q_4521826-r4u",
+      "canonical": "location.country",
+      "kind": "text",
+      "label": "What country do you currently live in?",
+      "required": true,
+      "draft": "fill as location.country = \"United Kingdom\""
+    },
+    {
+      "selector": "div:nth-of-type(7) > div:nth-of-type(2) > div > div",
+      "canonical": "?",
+      "kind": "aria_combobox",
+      "label": "Which visa situation fits you best?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "div:nth-of-type(9) > div:nth-of-type(2) > div > div",
+      "canonical": "?",
+      "kind": "aria_combobox",
+      "label": "How do you assess your writing and speaking English skills?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "div:nth-of-type(11) > div:nth-of-type(2) > div > div",
+      "canonical": "?",
+      "kind": "aria_combobox",
+      "label": "Do you agree and confirm with the above mentioned terms (contract duration, hybrid way of working, and standard working hours)?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#input-q_4521833-r59",
+      "canonical": "?",
+      "kind": "text",
+      "label": "What are your salary expectations? (gross, annual, in EUR)",
+      "required": true,
+      "draft": "review as preferences.salary"
+    },
+    {
+      "selector": "#input-radio-group-true-0",
+      "canonical": "?",
+      "kind": "radio_group",
+      "label": "Have you previously worked at bunq?*(required)",
+      "draft": "abstain"
+    },
+    {
+      "selector": "div:nth-of-type(15) > div:nth-of-type(2) > div > div",
+      "canonical": "?",
+      "kind": "aria_combobox",
+      "label": "How do you usually approach your work, its impact, and solving challenges?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "div:nth-of-type(16) > div:nth-of-type(2) > div > div",
+      "canonical": "?",
+      "kind": "aria_combobox",
+      "label": "Which of the following statements best describes your approach to using AI in a professional context?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "div:nth-of-type(17) > div:nth-of-type(2) > div > div",
+      "canonical": "?",
+      "kind": "aria_combobox",
+      "label": "How did you first hear about this role?",
+      "required": true,
+      "draft": "abstain as preferences.howHeard"
+    },
+    {
+      "selector": "#job-application-privacy-r4n",
+      "canonical": "?",
+      "kind": "checkbox",
+      "label": "I have read and accept the",
+      "required": true,
+      "draft": "abstain"
+    }
+  ]
+}
