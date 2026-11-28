@@ -5,6 +5,29 @@ Live listing: https://chromewebstore.google.com/detail/applyonce-job-application
 Derived from docs/ASO-REPORT.md (verified competitor/keyword research).
 Rule: never list an ATS the extension doesn't actually handle.
 
+## Pre-submission checklist for 0.3.0 (2026-11-28)
+
+Upload `release/applyonce-v0.3.0.zip` (built from `dist/` by `npm run build`).
+1. Permissions and host permissions are unchanged from 0.2.0 (only the
+   manifest version differs), so no justification changes.
+2. Privacy tab: no new data categories. Remote code stays "No": the OCR
+   models (OCRia-nano-1) and every wasm runtime are inside the ZIP.
+3. Privacy policy: still accurate ("on-device OCR that ships inside the
+   extension"); no edit needed.
+4. Detailed description: replace the "What's new in 0.2" block at the end
+   with the 0.3 block below.
+5. Screenshot 6 shows the old scan review; optional refresh with the scan
+   snippets and OCR score.
+6. Version in the dashboard reads 0.3.0.
+
+## What's new in 0.3.0 (append to the end of the detailed description)
+
+What's new in 0.3
+• Better reading of scanned and photographed resumes, including tilted phone photos, low-resolution scans and two-column layouts, still entirely on your device.
+• The review screen shows the piece of the scan each field was read from, with its OCR score, plus instant checks on emails, phone numbers and dates.
+• More accurate filling on Greenhouse, Lever, Ashby, Workable and other career sites: yes/no buttons, multi-choice questions, upload fields and location questions are recognised more reliably.
+• Never fills hidden anti-spam fields, and won't put a salary into a field that asks for a different currency.
+
 ## Pre-submission checklist for 0.2.0 (2026-09-02)
 
 The Chrome Web Store has no release-notes field: the "What's new" block

@@ -47,7 +47,7 @@
 │ Content     │  │ Side Panel  │  │ Offscreen Document   │
 │ Scripts     │  │ (React UI)  │  │  - PDF.js parsing    │
 │ all_frames  │  │  - vault    │  │  - Mammoth DOCX      │
-│  - scan     │  │  - review   │  │  - Tesseract worker  │
+│  - scan     │  │  - review   │  │  - OCRia-nano OCR    │
 │  - fill     │  │  - settings │  │  - (v1.5: embeddings)│
 │  - widgets  │  │  - onboard  │  └──────┬───────────────┘
 │  - fileDrop │  └──────┬──────┘         │
@@ -128,6 +128,14 @@
 ### Phase 0 (Week 1): Eval corpus before code
 
 **You cannot claim accuracy numbers without fixtures. Build the exam before the student.**
+
+> **Status 2026-11-28:** 30 real pages captured (`scripts/capture-forms.mjs`,
+> `fixtures/real/` + held-out `fixtures/real-heldout/`), scored by
+> `evals/real-forms-eval.test.ts` with and without platform rules. Login-gated
+> platforms (Workday, iCIMS, SuccessFactors) still need manual SingleFile
+> captures. Golden labels are drafted by `evals/golden-draft.test.ts` (which
+> lists controls independently of the scanner) and reviewed via
+> `scripts/apply-golden-review.mjs` + `REVIEW.json`.
 
 1. Collect **40 real application pages**: 12 Greenhouse (mix of hosted boards + embedded iframes), 10 Lever, 8 Ashby, 10 generic/company-custom. Save each with a single-file capture (SingleFile extension or `wget --page-requisites`) so JS-rendered DOM is frozen.
 2. For each fixture, hand-write a **golden labels file**:
@@ -374,7 +382,7 @@ Users forgive imperfect parsing they can fix in 60 seconds. They uninstall over 
 **Security hardening checklist:**
 - All page-derived text is data, never instructions (matters from v2 when a model exists, but structure the pipeline that way now: field metadata capped at 500 chars, sanitized).
 - Zod-validate every message at every boundary; content script accepts only known message kinds from the extension origin.
-- CSP: no remote code, no `eval`, all libs bundled (MV3 requires it; Tesseract/PDF.js worker files must ship in the package).
+- CSP: no remote code, no `eval`, all libs bundled (MV3 requires it; OCR models/PDF.js worker files must ship in the package). WASM needs `'wasm-unsafe-eval'` in `extension_pages` in BOTH manifests (Firefox's default CSP blocks it; added to manifest.firefox.json 2026-11-28).
 - Blobs to content scripts only on explicit fill action for the active tab.
 
 **CWS submission pack:**
@@ -564,6 +572,37 @@ Scope, in order:
    and a display-intent `page.render` waits forever: OCR renders with
    `intent: "print"`. OCR failures now surface as a review warning instead
    of being swallowed, and the panel watchdog allows 120 s for scans.
+   *OCR engine: OCRia-nano-1 (owner decision 2026-11-28, replaces
+   tesseract.js):* `@llamaindex/liteparse-wasm` (pinned 2.21.4) runs the
+   OCRia-nano-1 detector, router and Latin recognizer (LayoutNet off),
+   vendored into `public/ocria/` by `scripts/fetch-ocr-assets.mjs` from the
+   commit tag v1.0.0 points to, every file sha256-pinned (the model pins
+   match the ones compiled into liteparse-wasm). Measured on the same
+   parser and scoring (`APPLYONCE_OCR=ocria|tesseract` in
+   `evals/cvparse-ocr-eval.test.ts`): scan corpus precision 1.000 / recall
+   0.988 vs 0.986 / 0.912; hard-scan set (`fixtures/cv/hard-scan/`, built
+   by `make_hard_scans.py`: two-column, 600 px, photocopy, German, image-only
+   PDF, upside-down, tilted phone photo) 7/7 vs 2/7. OCRia's phrase-level
+   items are used, not its word boxes (word x positions are estimated and
+   broke cell/space detection: 0.903 / 0.813). Speed: ~1.6 s/page in
+   Chromium, ~21 s/page in Playwright's Firefox build (tesseract.js is ~10x
+   slower there too); `OCR_BUDGET_MS` stops starting new pages once another
+   would overrun, returning the pages read plus a warning. Package: +~2 MB
+   zipped vs v0.2 once tesseract was removed.
+   *Review aids (2026-11-28):* OCR confidence does not separate right from
+   wrong text (OCRia rated the misread "Giröna" 98.3, above correct lines),
+   so it never decides anything. (1) every OCR'd field shows the piece of
+   the scan it was read from (`cropSources`, JPEG data URLs in
+   `ProfilePatch.sources`, memory only, never stored), labelled "OCR n%"
+   with the recognizer's confidence for that line (`ProfilePatch.sourceScores`;
+   owner decision 2026-11-28: shown as context beside the snippet, which is
+   what the reviewer checks against); (2) deterministic
+   format checks run live at review (`src/shared/field-checks.ts`); (3) work
+   location is now on the review form. The low-quality warning uses a blur
+   score (variance of the Laplacian) and image width instead of OCR
+   confidence. *Deskew:* tilted pages are straightened before OCR
+   (`src/shared/deskew.ts`: adaptive threshold + projection profile); a
+   2.5 deg phone photo went from no work entries to fully correct.
    *Re-import (shipped 2026-09-02):* Profile tab → "Import a new resume"
    runs the onboarding drop/parse/review flow in re-import mode: the new
    parse replaces work, education and skills, keeps explicit answers and
