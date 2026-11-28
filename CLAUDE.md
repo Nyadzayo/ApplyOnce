@@ -67,10 +67,18 @@ update PLAN.md in the same change and say why.**
 
 ## Approved dependencies
 
-zod, dexie, pdfjs-dist, mammoth, tesseract.js, react, react-dom, vite,
+zod, dexie, pdfjs-dist, mammoth, react, react-dom, vite,
 @vitejs/plugin-react, typescript, vitest, jsdom, playwright,
 @types/chrome, onnxruntime-web (v0.2 classifier tier, owner decision
-2026-09-01, PLAN.md Part 9 s4). Nothing else without approval.
+2026-09-01, PLAN.md Part 9 s4), @llamaindex/liteparse-wasm (OCR engine,
+pinned exact, runs the OCRia-nano-1 models; owner decision 2026-11-28,
+PLAN.md Part 9 s5a), tesseract.js (dev only: OCR eval comparison, no
+longer shipped). Nothing else without approval.
+
+OCRia-nano-1 ships under its own model licence (`public/ocria/LICENSE`,
+OCRia-nano-1 Model License based on OpenRAIL-M): keep the LICENSE file in
+the package, keep the attribution in README and Settings, and do not modify
+the model files (sha256-pinned in `scripts/fetch-ocr-assets.mjs`).
 
 ## Layout (PLAN.md Phase 1)
 

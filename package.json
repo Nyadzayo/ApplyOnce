@@ -19,13 +19,13 @@
     "e2e:chrome": "node e2e/verify-chrome.mjs"
   },
   "dependencies": {
+    "@llamaindex/liteparse-wasm": "2.21.4",
     "dexie": "^4.0.11",
     "mammoth": "^1.9.0",
     "onnxruntime-web": "^1.29.0",
     "pdfjs-dist": "^5.3.31",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "tesseract.js": "^7.0.0",
     "zod": "^3.25.67"
   },
   "devDependencies": {
@@ -36,6 +36,7 @@
     "@vitejs/plugin-react": "^4.5.2",
     "jsdom": "^26.1.0",
     "playwright": "^1.61.1",
+    "tesseract.js": "^7.0.0",
     "typescript": "^5.8.3",
     "vite": "^6.3.5",
     "vitest": "^3.2.4"

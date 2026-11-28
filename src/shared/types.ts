@@ -180,10 +180,24 @@ export const Evidence = z.object({
   /** high = structural/gazetteer-confirmed; medium = heuristic; low = fallback */
   confidence: z.enum(["high", "medium", "low"]).optional(),
 });
+/** A scanned snippet for the review screen: a small JPEG data URL, nothing else accepted. */
+export const SourceCrop = z.string().max(200_000).regex(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/);
 export const ProfilePatch = z.object({
   profile: CandidateProfile,
   evidence: z.record(z.string(), Evidence).default({}),
   warnings: z.array(z.string()).default([]),
+  /**
+   * OCR imports only (experiment exp/ocria-nano-ocr): field path -> the piece
+   * of the scan its value was read from, shown beside the field at review.
+   * Held in memory for the review step; never stored or sent anywhere.
+   */
+  sources: z.record(z.string(), SourceCrop).optional(),
+  /**
+   * OCR imports only: field path -> OCRia's confidence (0-100) for the line
+   * its value was read from. Shown as information only: misreads can score
+   * as high as correct text. Memory only, like `sources`.
+   */
+  sourceScores: z.record(z.string(), z.number().min(0).max(100)).optional(),
 });
 export type ProfilePatch = z.infer<typeof ProfilePatch>;
 

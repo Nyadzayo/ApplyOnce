@@ -8,9 +8,10 @@ import { docText, type DocLine } from "@shared/doclines";
 // offscreen API but does have DOM + workers in the background).
 //
 // OCR (PLAN.md Part 9 section 5a): scanned/image PDFs are detected by their
-// tiny text yield and run through tesseract.js from the package's own
-// /tesseract/ assets (scripts/fetch-ocr-assets.mjs); image files go straight
-// to OCR. Every OCR-derived value is flagged for review.
+// tiny text yield and run through OCRia-nano-1 from the package's own
+// /ocria/ assets (scripts/fetch-ocr-assets.mjs); image files go straight to
+// OCR. Every OCR-derived value is flagged for review, with the piece of the
+// scan it was read from.
 
 const handled = new Set<string>();
 
@@ -36,7 +37,7 @@ export async function handleParse(msg: Extract<Msg, { kind: "PARSE_CV_REQUEST" }
     const data = b64decode(msg.dataB64);
     let lines: DocLine[] | undefined;
     let text = "";
-    let ocr: { confidence: number } | undefined;
+    let ocr: import("./parsers/ocr").OcrResult | undefined;
     let ocrError: string | undefined;
     const lower = msg.fileName.toLowerCase();
     const charsOf = (ls: DocLine[]) => ls.reduce((n, l) => n + l.text.replace(/\s/g, "").length, 0);
@@ -55,7 +56,7 @@ export async function handleParse(msg: Extract<Msg, { kind: "PARSE_CV_REQUEST" }
           const result = await withTimeout(ocrPdf(data), OCR_TIMEOUT_MS, "OCR timed out");
           if (charsOf(result.lines) > charsOf(lines)) {
             lines = result.lines;
-            ocr = { confidence: result.confidence };
+            ocr = result;
           }
         } catch (e) {
           // never silent: the review screen must say why OCR did not run
@@ -68,7 +69,7 @@ export async function handleParse(msg: Extract<Msg, { kind: "PARSE_CV_REQUEST" }
       const { ocrImage } = await import("./parsers/ocr");
       const result = await withTimeout(ocrImage(data, msg.mime || "image/png"), OCR_TIMEOUT_MS, "OCR timed out");
       lines = result.lines;
-      ocr = { confidence: result.confidence };
+      ocr = result;
     } else if (msg.mime === DOCX_MIME || lower.endsWith(".docx")) {
       const { extractDocxLines } = await import("./parsers/docx");
       lines = await extractDocxLines(data);
@@ -81,10 +82,20 @@ export async function handleParse(msg: Extract<Msg, { kind: "PARSE_CV_REQUEST" }
     if (lines) text = docText(lines);
     const patch = lines ? parseCvLines(lines, { ocr: Boolean(ocr) }) : parseCvText(text);
     if (ocr) {
+      // review snippets: the piece of the scan each value was read from
+      const { cropSources } = await import("./parsers/ocr");
+      const { sources, scores } = cropSources(patch.profile, ocr);
+      patch.sources = sources;
+      patch.sourceScores = scores;
       patch.warnings.unshift(
-        ocr.confidence < 65
+        ocr.lowQuality
           ? "This is a scan of low quality: text was recognized by OCR and may contain errors. Please check every field."
           : "This document was read with OCR (it has no text layer). Please check every field.",
+      );
+    }
+    if (ocr?.pagesSkipped) {
+      patch.warnings.push(
+        `Only the first ${ocr.pages} page${ocr.pages === 1 ? " was" : "s were"} read: text recognition is slow in this browser. Add anything from the remaining ${ocr.pagesSkipped} page${ocr.pagesSkipped === 1 ? "" : "s"} by hand.`,
       );
     }
     if (ocrError) patch.warnings.push(`Text recognition (OCR) could not run on this scan: ${ocrError}`);

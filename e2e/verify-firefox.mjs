@@ -6,7 +6,7 @@
 //   npm run build:firefox && npm run e2e:firefox
 import { firefox } from "playwright";
 import http from "node:http";
-import { createReadStream, existsSync, statSync } from "node:fs";
+import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import { join, resolve, extname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { FirefoxRDP } from "./firefox-rdp.mjs";
@@ -204,7 +204,29 @@ console.log("cv parse:", JSON.stringify(parsed));
 const cvPass = parsed.ok === true && parsed.rawHasEmail === true;
 console.log(cvPass ? "CV PARSE (inline, PDF.js): PASS ✅" : "CV PARSE: FAIL ❌");
 
+// Scanned resume through OCR (OCRia-nano-1 + deskew in the background event
+// page: Firefox has no offscreen document). E2E_SCAN overrides the file.
+const scanFile = process.env.E2E_SCAN ?? join(ROOT, "fixtures/cv/scan/word-table--priya.png");
+const scanB64 = readFileSync(scanFile).toString("base64");
+const scanMime = /\.pdf$/i.test(scanFile) ? "application/pdf" : /\.jpe?g$/i.test(scanFile) ? "image/jpeg" : "image/png";
+const t0 = Date.now();
+const scanned = await rdp.evalInPage(addon.id, /sidepanel\.html/, `
+  const jobId = "e2e-ocr-" + Math.random().toString(36).slice(2);
+  const result = new Promise((res) => {
+    const onMsg = (m) => { if (m && m.kind === "PARSE_CV_RESULT" && m.jobId === jobId) { chrome.runtime.onMessage.removeListener(onMsg); res(m); } };
+    chrome.runtime.onMessage.addListener(onMsg);
+    setTimeout(() => res({ ok: false, error: "timeout" }), 120000);
+  });
+  await chrome.runtime.sendMessage({ kind: "PARSE_CV_REQUEST", jobId, fileName: ${JSON.stringify(scanFile.split("/").pop())}, mime: ${JSON.stringify(scanMime)}, dataB64: ${JSON.stringify(scanB64)} });
+  const r = await result;
+  const p = r.patch?.profile;
+  return { ok: r.ok, error: r.error, name: p ? p.basics.firstName + " " + p.basics.lastName : "", work: p ? p.work.map((w) => w.title + " @ " + w.company) : [], snippets: Object.keys(r.patch?.sources ?? {}).length, warnings: r.patch?.warnings ?? [] };
+`, 130_000).catch((e) => ({ ok: false, error: e.message }));
+console.log(`ocr parse (${Date.now() - t0} ms):`, JSON.stringify(scanned));
+const ocrPass = scanned.ok === true && scanned.work.length > 0 && scanned.snippets > 0;
+console.log(ocrPass ? "CV PARSE (scan, OCR): PASS ✅" : "CV PARSE (scan, OCR): FAIL ❌");
+
 rdp.close();
 await browser.close();
 server.close();
-process.exit(fillPass && undoPass && cvPass ? 0 : 1);
+process.exit(fillPass && undoPass && cvPass && ocrPass ? 0 : 1);

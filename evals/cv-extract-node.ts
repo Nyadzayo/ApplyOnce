@@ -8,7 +8,7 @@ const require = createRequire(import.meta.url);
 import { join } from "node:path";
 import { linesFromHtml, linesFromItems, type DocLine } from "@shared/doclines";
 import { pagesFromPdfDocument } from "@shared/pdf-pages";
-import { ocrPageConfidence, pageItemsFromOcr, type OcrWord } from "@shared/ocr-items";
+import { ocrPageConfidence, ocrPageFromLiteParse, pageItemsFromOcr, type OcrWord } from "@shared/ocr-items";
 
 export async function pdfLines(data: Buffer): Promise<DocLine[]> {
   const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
@@ -79,7 +79,26 @@ export async function pdfEmbeddedImagePng(data: Buffer): Promise<{ png: Buffer; 
 }
 
 /** OCR a page image with tesseract.js (Node worker), same conversion as the extension. */
+/**
+ * Straighten a tilted page exactly as the extension does (shared/deskew.ts),
+ * with @napi-rs/canvas (already installed by pdfjs-dist) standing in for the
+ * browser canvas. Returns the input when the page is straight.
+ */
+export async function straightPng(png: Buffer): Promise<Buffer> {
+  const { createCanvas, loadImage } = await import("@napi-rs/canvas");
+  const { straighten } = await import("@shared/deskew");
+  type C = import("@shared/deskew").CanvasLike & { toBuffer(mime: "image/png"): Buffer };
+  const img = await loadImage(png);
+  const src = createCanvas(img.width, img.height);
+  src.getContext("2d").drawImage(img, 0, 0);
+  const make = (w: number, h: number) => createCanvas(w, h) as unknown as C;
+  const { canvas, angle } = straighten(src as unknown as C, make);
+  if (process.env.APPLYONCE_CV_DUMP && angle) console.log(`deskew: ${angle} deg`);
+  return canvas === (src as unknown) ? png : canvas.toBuffer("image/png");
+}
+
 export async function ocrLines(png: Buffer, width: number, height: number): Promise<{ lines: DocLine[]; confidence: number }> {
+  png = await straightPng(png);
   const { createWorker } = await import("tesseract.js");
   const local = join(__dirname, "..", "public", "tesseract");
   const worker = await createWorker("eng", 1, {
@@ -103,6 +122,38 @@ export async function ocrLines(png: Buffer, width: number, height: number): Prom
   } finally {
     await worker.terminate();
   }
+}
+
+// EXPERIMENT (branch exp/ocria-nano-ocr): OCRia-nano-1 through
+// @llamaindex/liteparse-wasm, the same build the extension would ship.
+// Models load from bytes (no runtime download): APPLYONCE_OCRIA_MODELS, else
+// the cache `lit models pull ocria-nano` writes. Latin recognizer only,
+// LayoutNet off: ApplyOnce needs word boxes, not LiteParse's markdown.
+let ocriaParser: Promise<import("@llamaindex/liteparse-wasm").LiteParse> | null = null;
+
+function ocria() {
+  ocriaParser ??= (async () => {
+    const { readFileSync } = await import("node:fs");
+    const { homedir } = await import("node:os");
+    const lp = await import("@llamaindex/liteparse-wasm");
+    lp.initSync({ module: readFileSync(require.resolve("@llamaindex/liteparse-wasm/liteparse_wasm_bg.wasm")) });
+    const dir = process.env.APPLYONCE_OCRIA_MODELS ?? join(homedir(), ".cache", "liteparse", "models", "ocria-nano");
+    const f = (name: string) => new Uint8Array(readFileSync(join(dir, name)));
+    const models = lp.OcriaNano.load({
+      det: f("det.onnx"), detMeta: f("det.meta.json"), router: f("router.onnx"),
+      recLatin: { onnx: f("rec_latin.onnx"), charset: f("rec_latin.charset.json") },
+    });
+    return lp.LiteParse.withOcriaNano({ ocrEnabled: true, outputFormat: "json", quiet: true }, models);
+  })();
+  return ocriaParser;
+}
+
+/** Same contract as ocrLines, OCR by OCRia-nano-1 instead of tesseract.js. */
+export async function ocriaLines(png: Buffer, width: number, height: number): Promise<{ lines: DocLine[]; confidence: number }> {
+  png = await straightPng(png);
+  const page = (await (await ocria()).parse(new Uint8Array(png))).pages[0];
+  const ocrPage = ocrPageFromLiteParse(page?.textItems ?? [], page?.width ?? 0, width, height);
+  return { lines: linesFromItems([pageItemsFromOcr(ocrPage)]), confidence: ocrPageConfidence(ocrPage) };
 }
 
 export async function docxLines(data: Buffer): Promise<DocLine[]> {

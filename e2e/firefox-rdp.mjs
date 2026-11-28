@@ -130,12 +130,12 @@ export class FirefoxRDP {
   }
 
   /** Evaluate in an extension page (e.g. sidepanel.html) matched by URL. */
-  async evalInPage(addonId, urlRe, text) {
+  async evalInPage(addonId, urlRe, text, timeoutMs = 30_000) {
     const { addons } = await this.request("root", { type: "listAddons" });
     const desc = addons.find((a) => a.id === addonId);
     await this.#watch(addonId, desc);
     const target = await this.#findFrame((t) => urlRe.test(t?.url ?? ""));
-    return this.#evalIn(target.consoleActor, text);
+    return this.#evalIn(target.consoleActor, text, timeoutMs);
   }
 
   async #watch(addonId, desc) {
@@ -169,8 +169,8 @@ export class FirefoxRDP {
     }
   }
 
-  async #evalIn(consoleActor, text) {
-    const done = this.waitFor((m) => m.from === consoleActor && m.type === "evaluationResult");
+  async #evalIn(consoleActor, text, timeoutMs = 30_000) {
+    const done = this.waitFor((m) => m.from === consoleActor && m.type === "evaluationResult", timeoutMs);
     await this.request(consoleActor, {
       type: "evaluateJSAsync",
       text: `(async () => { ${text} })().then(v => JSON.stringify(v ?? null), e => "__ERR__" + (e && e.message || e))`,

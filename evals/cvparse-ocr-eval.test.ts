@@ -3,7 +3,12 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { parseCvLines } from "@shared/cvparse";
-import { ocrLines, pdfEmbeddedImagePng, pdfLines } from "./cv-extract-node";
+import { ocriaLines, ocrLines as tesseractLines, pdfEmbeddedImagePng, pdfLines } from "./cv-extract-node";
+
+// EXPERIMENT (exp/ocria-nano-ocr): APPLYONCE_OCR=ocria swaps the OCR engine;
+// parsing and scoring stay identical so the two runs are comparable.
+const OCR = process.env.APPLYONCE_OCR === "ocria" ? "ocria" : "tesseract";
+const ocrLines = OCR === "ocria" ? ocriaLines : tesseractLines;
 
 // OCR evals (PLAN.md Part 9 section 5a, scanned input). Runs tesseract.js in
 // a Node worker, so this file needs the node environment (jsdom makes the
@@ -64,7 +69,9 @@ describe("cv parse eval (OCR)", () => {
       if (!g) continue;
       const buf = readFileSync(join(SCAN, file));
       const { width, height } = pngSize(buf);
+      const t0 = Date.now();
       const { lines, confidence } = await ocrLines(buf, width, height);
+      const ms = Date.now() - t0;
       const { profile } = parseCvLines(lines, { ocr: true });
       let f = 0, c = 0, t = 0;
       const miss: string[] = [];
@@ -88,11 +95,11 @@ describe("cv parse eval (OCR)", () => {
         check(x?.school ?? "", ed.school, `edu[${i}].school`);
       });
       filled += f; correct += c; total += t;
-      rows.push({ fixture: file, conf: confidence.toFixed(0), P: f ? (c / f).toFixed(2) : "-", R: (c / t).toFixed(2), missing: miss.slice(0, 2).join("; ").slice(0, 80) });
+      rows.push({ fixture: file, ms, conf: confidence.toFixed(0), P: f ? (c / f).toFixed(2) : "-", R: (c / t).toFixed(2), missing: miss.slice(0, 2).join("; ").slice(0, 80) });
     }
     console.table(rows);
     const precision = correct / filled, recall = correct / total;
-    console.log(`scan corpus: precision ${precision.toFixed(3)} (${correct}/${filled})  recall ${recall.toFixed(3)} (${correct}/${total})`);
+    console.log(`[${OCR}] scan corpus: precision ${precision.toFixed(3)} (${correct}/${filled})  recall ${recall.toFixed(3)} (${correct}/${total})`);
     expect(precision).toBeGreaterThanOrEqual(0.95); // measured 0.972 / 0.875 (2026-09-02); ratchet upward only
     expect(recall).toBeGreaterThanOrEqual(0.8);
   }, 600000);
