@@ -227,10 +227,10 @@ export interface HeadingIndex {
   headings: { pos: number; text: string }[];
 }
 
-const HEADING_SELECTOR = "h1,h2,h3,h4,[role=heading],legend";
+export const HEADING_SELECTOR = "h1,h2,h3,h4,[role=heading],legend";
 
 /** Text as rendered: a <slot> contributes the light-DOM nodes assigned to it. */
-function composedText(node: Node): string {
+export function composedText(node: Node): string {
   if (node.nodeType === Node.TEXT_NODE) return node.textContent ?? "";
   if (!(node instanceof Element)) return "";
   if (node.localName === "slot") {

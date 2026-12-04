@@ -119,6 +119,18 @@ export const Msg = z.discriminatedUnion("kind", [
     job: JobPosting.optional(),
   }),
 
+  // content → SW: which work/education entries the profile holds, so the
+  // repeater knows how many to add. Answered with RepeaterPlanResponse.
+  z.object({ kind: z.literal("REPEATER_PLAN") }),
+
+  // content → SW: map signals of entries the repeater just added (no job
+  // logging, unlike AUTO_DETECTED). Answered with AutoDecisionsResponse.
+  z.object({
+    kind: z.literal("MAP_SIGNALS"),
+    ats: AtsId,
+    signals: z.array(FieldSignal).max(200),
+  }),
+
   // content → SW: widget fill needs document bytes for file fields.
   // Answered with FilePrepResponse.
   z.object({
@@ -200,6 +212,14 @@ export const AutoDecisionsResponse = z.object({
   decisions: z.array(FieldDecision),
 });
 export type AutoDecisionsResponse = z.infer<typeof AutoDecisionsResponse>;
+
+/** Short keys per profile entry, used only to spot entries already on the page. */
+export const RepeaterPlanResponse = z.object({
+  enabled: z.boolean(),
+  work: z.array(z.object({ title: z.string(), company: z.string() })).max(20),
+  education: z.array(z.object({ school: z.string(), degree: z.string() })).max(20),
+});
+export type RepeaterPlanResponse = z.infer<typeof RepeaterPlanResponse>;
 
 export const FilePrepResponse = z.object({
   files: z.array(

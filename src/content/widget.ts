@@ -8,6 +8,7 @@ import { detectApplicationForm } from "@shared/form-detect";
 import { decisionToInstruction, type FilePayload } from "@shared/instructions";
 import { scanDocument } from "./scan/scanner";
 import { executeInstructions, undoLastFill, type FillerDeps } from "./fill/filler";
+import { composedContains, findRepeaters, runRepeaters } from "./fill/repeaters";
 import { extractJobPosting } from "./extract/job-posting";
 
 // The floating widget. Design follows the Grammarly/Honey playbook —
@@ -692,8 +693,16 @@ async function savePosition(pos: Position): Promise<void> {
 
 async function runFill(ctx: WidgetCtx): Promise<{ filled: number; review: number; failed: number }> {
   const started = Date.now();
+  // entries inside "+ Add" sections are the repeater's: it knows which
+  // profile entry each one is and skips entries already on the page
+  const repeaters = findRepeaters(document);
+  const ownedByRepeater = (d: FieldDecision): boolean => {
+    const kind = d.canonical?.startsWith("work.") ? "work" : d.canonical?.startsWith("education.") ? "education" : null;
+    const el = ctx.fillerDeps.registry.get(d.ref);
+    return !!kind && !!el && repeaters.some((r) => r.kind === kind && composedContains(r.section, el));
+  };
   const fillable = [...decisionsByRef.values()].filter(
-    (d) => d.action === "fill" || d.action === "fill-amber",
+    (d) => (d.action === "fill" || d.action === "fill-amber") && !ownedByRepeater(d),
   );
   const fileReqs = fillable
     .filter((d) => d.documentId)
@@ -721,8 +730,18 @@ async function runFill(ctx: WidgetCtx): Promise<{ filled: number; review: number
     .filter((x): x is NonNullable<typeof x> => x !== null);
 
   const outcomes = await executeInstructions(instructions, ctx.fillerDeps);
-  const filled = outcomes.filter((o) => o.ok && o.verified).length;
-  const failed = outcomes.filter((o) => !o.ok).length;
+  const rep = await runRepeaters(
+    {
+      ats: ctx.ats,
+      framePath: ctx.framePath,
+      base: ctx.fillerDeps,
+      send: (m) => chrome.runtime.sendMessage(m),
+    },
+    repeaters,
+  ).catch(() => ({ added: 0, filled: 0, failed: 0, stopped: [] }));
+  if (rep.added || rep.stopped.length) dbg("repeaters", rep);
+  const filled = outcomes.filter((o) => o.ok && o.verified).length + rep.filled;
+  const failed = outcomes.filter((o) => !o.ok).length + rep.failed;
   const { review } = counts();
 
   void chrome.runtime.sendMessage({

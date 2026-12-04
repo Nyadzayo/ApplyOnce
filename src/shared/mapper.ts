@@ -221,7 +221,7 @@ function decideForCanonical(
     return decideForFile(sig, canonical, source, ctx);
   }
 
-  const resolved = resolveProfileValue(canonical, ctx.profile);
+  const resolved = resolveProfileValue(canonical, ctx.profile, sig.entryIndex ?? 0);
   if (!resolved) {
     // mapped but no value → salary may still come from a saved answer;
     // keep the canonical so the salary gate still applies

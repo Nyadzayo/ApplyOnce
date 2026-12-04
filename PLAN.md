@@ -696,3 +696,50 @@ form-fill evals unchanged (precision 1.000, coverage 0.994 / 0.966).
 first. Changing it alters labels on pages that set both, and fill precision
 is already 1.000 on the corpus, so it stays as specified until a fixture
 shows a page where the current order picks the wrong question.
+
+## Part 11 — Repeated entries ("+ Add") and shadow-DOM section headings (2026-12-04)
+
+Owner decision (2026-12-04): build "+ Add" support for work and education
+entries. Found on SmartRecruiters (Bosch), where the Experience/Education
+sections show no fields until "+ Add" is clicked and each entry is committed
+with its own Save button.
+
+**Section headings across shadow roots** (`scan/labels.ts`). `collectHeadings`
+walks the composed tree in the same order as `collectFields` and reads slotted
+text, so a field in a web component finds a title like `<spl-typography-title>`
+(an `<h3>` in its shadow root, text slotted from light DOM).
+
+**Generic dropzone labels** (`shared/mapper.ts`). A file input labelled only
+"Choose a file or drop it here" maps to the résumé when its section heading
+names the résumé alone. Headings with "apply" (SmartRecruiters' "Easy Apply"
+résumé-parse upload, which overwrites the form), cover letter, portfolio and
+the like never qualify.
+
+**Repeater** (`content/fill/repeaters.ts`, widget fill only in v1):
+- Finds Add buttons by accessible name ("Add experience entry"; a web
+  component host's `aria-label` wins), or a bare "Add"/"+ Add another" whose
+  section heading names work or education. Section = the largest composed
+  ancestor that starts with that heading and holds no other section title of
+  the same style and nothing of the other kind.
+- Profile entries already on the page (every key of the entry, title + company
+  or school + degree, in the section's text or field values) are skipped, so a
+  second Fill adds nothing.
+- Per missing entry, in profile order (most recent first): reuse a blank open
+  entry, else click Add and wait up to 3 s for new fields. Only those fields
+  are mapped, with `FieldSignal.entryIndex` choosing the profile entry, and only
+  `work.*` / `education.*` decisions are filled.
+- Editor-style entries (a Save button appears): Save is clicked only when every
+  fill in the entry verified and no required field is still empty in the live
+  DOM. Otherwise the entry stays open, the section stops, and the reason is
+  reported. An editor already open with someone's input in it is never
+  touched. Save and Add go through `clickWithoutSubmit`, so a typeless button
+  can't submit the application (rule 1 still holds: never the form submit).
+- Caps: 10 entries per section. Undo restores every field the repeater wrote
+  (undo now tracks the element, since refs repeat across scans). Added entries
+  themselves are not removed by undo.
+- The widget leaves `work.*` / `education.*` fields inside a repeater section to
+  the repeater, so the first pass can't put the latest job into the wrong entry.
+
+**Not yet:** the side panel's Fill still uses the old single-entry behavior;
+custom month-year pickers (SmartRecruiters' flatpickr) are filled as text and,
+if that doesn't verify, the entry is left open for review.
