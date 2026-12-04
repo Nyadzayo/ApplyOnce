@@ -8,6 +8,7 @@ import { detectApplicationForm } from "@shared/form-detect";
 import { decisionToInstruction, type FilePayload } from "@shared/instructions";
 import { scanDocument } from "./scan/scanner";
 import { executeInstructions, undoLastFill, type FillerDeps } from "./fill/filler";
+import { extractJobPosting } from "./extract/job-posting";
 
 // The floating widget. Design follows the Grammarly/Honey playbook —
 // progressive disclosure with three states so it never eats page space:
@@ -118,6 +119,8 @@ async function detectAndOffer(ctx: WidgetCtx): Promise<void> {
   });
   if (!detect.isApplication) return;
 
+  // snapshot the posting now: postings vanish once roles close
+  const job = extractJobPosting(document, location.href, ctx.ats);
   const msg: Msg = {
     kind: "AUTO_DETECTED",
     framePath: ctx.framePath,
@@ -127,7 +130,8 @@ async function detectAndOffer(ctx: WidgetCtx): Promise<void> {
     score: detect.score,
     isApplication: true,
     signals,
-    jdText: extractJobDescription(),
+    job,
+    jdText: job.description,
   };
   let response: AutoDecisionsResponse;
   try {
@@ -158,21 +162,6 @@ async function detectAndOffer(ctx: WidgetCtx): Promise<void> {
       ? "small badge bottom-right (already peeked this session)"
       : "pill (peeks ~4s, then collapses to a small badge)",
   });
-}
-
-/** Snapshot the job description text — postings vanish once roles close. */
-function extractJobDescription(): string | undefined {
-  const candidates = document.querySelectorAll(
-    "main, article, [class*='description' i], [id*='description' i], [class*='job-detail' i]",
-  );
-  let best = "";
-  for (const el of Array.from(candidates)) {
-    if (el.closest("[data-fastapply-ui]") || el.querySelector("input,select,textarea")) continue;
-    const text = (el.textContent ?? "").replace(/\s+/g, " ").trim();
-    if (text.length > best.length) best = text;
-  }
-  if (best.length < 200) return undefined;
-  return best.slice(0, 6000);
 }
 
 // ---------------------------------------------------------------------------

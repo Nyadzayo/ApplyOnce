@@ -293,6 +293,10 @@ export const JobHistoryEntry = z.object({
   reminderAt: z.number().optional(),
   /** snapshot of the job description text (postings vanish once closed) */
   jdSnippet: z.string().optional(),
+  /** structured posting fields when the page stated them (Phase 1 extraction) */
+  role: z.string().optional(),
+  company: z.string().optional(),
+  location: z.string().optional(),
 });
 export type JobHistoryEntry = z.infer<typeof JobHistoryEntry>;
 

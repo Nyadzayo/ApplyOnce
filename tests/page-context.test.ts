@@ -16,6 +16,12 @@ describe("parseJobPageTitle", () => {
     expect(parseJobPageTitle("Backend Developer at Acme Corp", "generic"))
       .toEqual({ role: "Backend Developer", company: "Acme Corp" });
   });
+  it("ashby pattern: role @ company, even without a role word", () => {
+    expect(parseJobPageTitle("Mobile Product Designer @ Linear", "ashby"))
+      .toEqual({ role: "Mobile Product Designer", company: "Linear" });
+    expect(parseJobPageTitle("Automation Strategist, Customer Success @ Zapier", "ashby"))
+      .toEqual({ role: "Automation Strategist, Customer Success", company: "Zapier" });
+  });
   it("lever ordering: company - role", () => {
     expect(parseJobPageTitle("Acme - Frontend Engineer", "lever"))
       .toEqual({ company: "Acme", role: "Frontend Engineer" });

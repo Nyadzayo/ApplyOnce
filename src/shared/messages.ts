@@ -7,6 +7,7 @@ import {
   FillOutcome,
   ProfilePatch,
 } from "./types";
+import { JobPosting } from "./job-posting";
 
 // One discriminated union for every chrome.runtime message. Zod-parsed on
 // receipt at every boundary; unknown kinds are rejected (PLAN.md Phase 1).
@@ -27,6 +28,8 @@ export const Msg = z.discriminatedUnion("kind", [
     /** cross-origin ATS iframes we could not enter (need host permission) */
     blockedIframes: z.array(z.object({ src: z.string(), ats: AtsId })),
     closedShadowRoots: z.number(),
+    /** structured job posting (top frame only) */
+    job: JobPosting.optional(),
   }),
 
   // panel → SW → content: execute fill plan (instructions pre-filtered per frame)
@@ -112,6 +115,8 @@ export const Msg = z.discriminatedUnion("kind", [
     signals: z.array(FieldSignal),
     /** snapshot of the job description text (capped) */
     jdText: z.string().optional(),
+    /** structured job posting (role/company/location/description) */
+    job: JobPosting.optional(),
   }),
 
   // content → SW: widget fill needs document bytes for file fields.

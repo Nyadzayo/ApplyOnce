@@ -5,7 +5,7 @@ import { createJob, updateJob } from "./jobs";
 import { computeDecisions, prepareFiles } from "./mapping";
 import { appendFillLog } from "@storage/filllog";
 import { getJob, setStatusByUrl, upsertJob } from "@storage/history";
-import { parseJobPageTitle } from "@shared/page-context";
+import { pageContextFrom } from "@shared/job-posting";
 import {
   HEARTBEAT_ALARM,
   getHoursSinceInstall,
@@ -287,10 +287,10 @@ chrome.runtime.onMessage.addListener((raw, _sender, sendResponse) => {
           const result = await computeDecisions(
             msg.ats,
             msg.signals,
-            parseJobPageTitle(msg.title, msg.ats),
+            pageContextFrom(msg.job, msg.title, msg.ats),
           );
           if (result.enabled && msg.framePath === "top") {
-            await upsertJob(msg.url, msg.ats, msg.title, undefined, msg.jdText);
+            await upsertJob(msg.url, msg.ats, msg.title, undefined, msg.jdText, msg.job);
             void trackEvent("application_page_detected", { ats: msg.ats });
             void getHoursSinceInstall().then((h) =>
               trackOnce("first_application_detected", {
