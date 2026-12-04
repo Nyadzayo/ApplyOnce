@@ -2,7 +2,7 @@
 // "SingleFile captures of real postings"). Opens each URL in Chromium, clicks
 // through to the application form when the posting page doesn't show it,
 // picks the frame that holds the form (career sites embed Greenhouse in an
-// iframe), strips scripts/styles/images and saves the DOM, shadow roots
+// iframe), strips scripts (keeping JSON-LD data)/styles/images and saves the DOM, shadow roots
 // included, to fixtures/real/<slug>/page.html with a meta.json beside it.
 //
 //   node scripts/capture-forms.mjs fixtures/real/SOURCES.json [slug...]
@@ -55,7 +55,9 @@ function serialize() {
   };
   walk(document);
   for (const r of [document, ...roots]) {
-    for (const el of r.querySelectorAll("script, style, link, noscript, img, picture, video, source, svg, meta[http-equiv]")) el.remove();
+    // JSON-LD stays: inert structured data (schema.org JobPosting), never
+    // executed, and the job-posting extractor's strongest source
+    for (const el of r.querySelectorAll('script:not([type="application/ld+json"]), style, link, noscript, img, picture, video, source, svg, meta[http-equiv]')) el.remove();
     // hidden inputs carry CSRF and session tokens; the scanner never fills them
     for (const el of r.querySelectorAll("input[type=hidden]")) el.setAttribute("value", "");
     for (const el of r.querySelectorAll("meta[name*=token i], meta[name*=csrf i]")) el.remove();
