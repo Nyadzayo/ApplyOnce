@@ -1,0 +1,136 @@
+{
+  "url": "https://ats.rippling.com/rippling/jobs/528f45e5-4c17-4fb7-affe-41e0c12c7c15/apply",
+  "platform": "rippling",
+  "reviewed": true,
+  "fields": [
+    {
+      "selector": "div:nth-of-type(1) > div:nth-of-type(2) > label > input",
+      "canonical": "attachments.resume",
+      "kind": "file",
+      "label": "Total 0 file selected Résumé",
+      "draft": "fill-amber as attachments.resume = \"ada-lovelace.pdf\""
+    },
+    {
+      "selector": "#field-12",
+      "canonical": "basics.firstName",
+      "kind": "text",
+      "label": "First name",
+      "required": true,
+      "draft": "fill as basics.firstName = \"Ada\""
+    },
+    {
+      "selector": "#field-16",
+      "canonical": "basics.lastName",
+      "kind": "text",
+      "label": "Last name",
+      "required": true,
+      "draft": "fill as basics.lastName = \"Lovelace\""
+    },
+    {
+      "selector": "#field-20",
+      "canonical": "basics.email",
+      "kind": "text",
+      "label": "Email",
+      "required": true,
+      "draft": "fill as basics.email = \"ada@example.com\""
+    },
+    {
+      "selector": "#field-24",
+      "canonical": "basics.pronouns",
+      "kind": "aria_combobox",
+      "label": "Pronouns",
+      "draft": "fill as basics.pronouns = \"she/her\""
+    },
+    {
+      "selector": "#field-31",
+      "canonical": "work.company",
+      "kind": "text",
+      "label": "Current company",
+      "required": true,
+      "draft": "fill as work.company = \"Analytical Engines Ltd\""
+    },
+    {
+      "selector": "#field-38",
+      "canonical": "none",
+      "kind": "aria_combobox",
+      "label": "Search",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#field-35",
+      "canonical": "basics.phone",
+      "kind": "text",
+      "label": "Phone number",
+      "required": true,
+      "draft": "fill as basics.phone = \"+44 20 7946 0958\""
+    },
+    {
+      "selector": "#field-46",
+      "canonical": "location.full",
+      "kind": "text",
+      "label": "Location",
+      "required": true,
+      "draft": "fill as location.full = \"London, Greater London, United Kingdom\""
+    },
+    {
+      "selector": "#field-55",
+      "canonical": "links.linkedin",
+      "kind": "text",
+      "label": "LinkedIn Link",
+      "required": true,
+      "draft": "fill as links.linkedin = \"https://linkedin.com/in/ada\""
+    },
+    {
+      "selector": "div:nth-of-type(11) > div:nth-of-type(2) > label > input",
+      "canonical": "attachments.coverLetter",
+      "kind": "file",
+      "label": "Total 0 file selected Cover letter",
+      "draft": "fill-amber as attachments.coverLetter = \"cover.pdf\""
+    },
+    {
+      "selector": "#field-63",
+      "canonical": "none",
+      "kind": "aria_combobox",
+      "label": "Select",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#field-69",
+      "canonical": "eeo.gender",
+      "kind": "aria_combobox",
+      "label": "Gender",
+      "draft": "fill-amber as eeo.gender = \"Prefer not to say\""
+    },
+    {
+      "selector": "#field-75",
+      "canonical": "eeo.race",
+      "kind": "aria_combobox",
+      "label": "Please identify your race",
+      "draft": "fill-amber as eeo.race = \"Decline to self-identify\""
+    },
+    {
+      "selector": "#field-82",
+      "canonical": "eeo.hispanic",
+      "kind": "aria_combobox",
+      "label": "Are you Hispanic/Latino?",
+      "draft": "fill-amber as eeo.hispanic = \"No\""
+    },
+    {
+      "selector": "#field-88",
+      "canonical": "eeo.veteran",
+      "kind": "aria_combobox",
+      "label": "Veteran Status",
+      "draft": "fill-amber as eeo.veteran = \"I am not a protected veteran\""
+    },
+    {
+      "selector": "input[name=\"sms_opt_in\"]",
+      "canonical": "none",
+      "kind": "radio_group",
+      "label": "Yes - I consent to receiving text messagesNo - I do not consent to receiving text messages",
+      "draft": "abstain"
+    }
+  ],
+  "reviewedBy": "first pass by Claude 2026-11-28 on pages held out while fixing (scored before any fix for them: precision 0.976, coverage 0.947); spot-check before trusting"
+}

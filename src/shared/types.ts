@@ -177,11 +177,27 @@ export function emptyProfile(): CandidateProfile {
 export const Evidence = z.object({
   page: z.number().optional(),
   snippet: z.string(),
+  /** high = structural/gazetteer-confirmed; medium = heuristic; low = fallback */
+  confidence: z.enum(["high", "medium", "low"]).optional(),
 });
+/** A scanned snippet for the review screen: a small JPEG data URL, nothing else accepted. */
+export const SourceCrop = z.string().max(200_000).regex(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/);
 export const ProfilePatch = z.object({
   profile: CandidateProfile,
   evidence: z.record(z.string(), Evidence).default({}),
   warnings: z.array(z.string()).default([]),
+  /**
+   * OCR imports only (experiment exp/ocria-nano-ocr): field path -> the piece
+   * of the scan its value was read from, shown beside the field at review.
+   * Held in memory for the review step; never stored or sent anywhere.
+   */
+  sources: z.record(z.string(), SourceCrop).optional(),
+  /**
+   * OCR imports only: field path -> OCRia's confidence (0-100) for the line
+   * its value was read from. Shown as information only: misreads can score
+   * as high as correct text. Memory only, like `sources`.
+   */
+  sourceScores: z.record(z.string(), z.number().min(0).max(100)).optional(),
 });
 export type ProfilePatch = z.infer<typeof ProfilePatch>;
 
@@ -247,6 +263,9 @@ export const VaultSettings = z.object({
   dateFormatHint: z.string().default("MM/DD/YYYY"),
   /** auto-detect application forms on granted sites and show the widget */
   autoDetect: z.boolean().default(true),
+  /** v0.2: on-device intent classifier tier; on by default, the model
+   *  downloads once at install (owner decision 2026-09-02), off in Settings */
+  classifierEnabled: z.boolean().default(true),
 });
 export type VaultSettings = z.infer<typeof VaultSettings>;
 
@@ -287,6 +306,7 @@ export const MappingSource = z.enum([
   "lexicon",
   "answer-exact",
   "answer-fuzzy",
+  "classifier", // v0.2 on-device intent model (PLAN.md Part 9 s4)
 ]);
 export type MappingSource = z.infer<typeof MappingSource>;
 

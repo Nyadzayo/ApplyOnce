@@ -1,0 +1,63 @@
+{
+  "url": "https://jobs.gem.com/gem/am9icG9zdDoxt66pB6mvVDH0kCIS4bLF",
+  "platform": "gem",
+  "reviewed": false,
+  "fields": [
+    {
+      "selector": "div:nth-of-type(4) > div > div > div:nth-of-type(2) > div:nth-of-type(1) > div > div > div > input",
+      "canonical": "basics.firstName",
+      "kind": "text",
+      "label": "First name",
+      "draft": "fill as basics.firstName = \"Ada\""
+    },
+    {
+      "selector": "div:nth-of-type(2) > div > div > div > input",
+      "canonical": "basics.lastName",
+      "kind": "text",
+      "label": "Last name",
+      "draft": "fill as basics.lastName = \"Lovelace\""
+    },
+    {
+      "selector": "div:nth-of-type(3) > div > div > div > input",
+      "canonical": "basics.email",
+      "kind": "text",
+      "label": "Email",
+      "draft": "fill as basics.email = \"ada@example.com\""
+    },
+    {
+      "selector": "div:nth-of-type(4) > div > div > div > input",
+      "canonical": "links.linkedin",
+      "kind": "text",
+      "label": "LinkedIn URL",
+      "draft": "fill as links.linkedin = \"https://linkedin.com/in/ada\""
+    },
+    {
+      "selector": "div:nth-of-type(5) > div > div > div > input",
+      "canonical": "basics.phone",
+      "kind": "text",
+      "label": "Phone number",
+      "draft": "fill as basics.phone = \"+44 20 7946 0958\""
+    },
+    {
+      "selector": "div:nth-of-type(6) > div > div > div > input",
+      "canonical": "location.full",
+      "kind": "text",
+      "label": "Location",
+      "draft": "fill as location.full = \"London, Greater London, United Kingdom\""
+    },
+    {
+      "selector": "div:nth-of-type(7) > div > div > div > input",
+      "canonical": "attachments.resume",
+      "kind": "file",
+      "label": "Resume",
+      "draft": "fill-amber as attachments.resume = \"ada-lovelace.pdf\""
+    },
+    {
+      "selector": "#cXVlc29wdDo_mQDYvNToMZos5tGFLnnz",
+      "canonical": "preferences.requiresSponsorship",
+      "kind": "radio_group",
+      "label": "Will you now or in the future require sponsorship for employment visa status in the United States? *We may provide immigration and sponsorship support to new em",
+      "draft": "fill-amber as preferences.requiresSponsorship = \"No\""
+    }
+  ]
+}

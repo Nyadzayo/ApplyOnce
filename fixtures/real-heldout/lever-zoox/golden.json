@@ -1,0 +1,148 @@
+{
+  "url": "https://jobs.lever.co/zoox/5569d46e-0af8-4f07-93ea-b635c7403f7d/apply",
+  "platform": "lever",
+  "reviewed": true,
+  "fields": [
+    {
+      "selector": "#resume-upload-input",
+      "canonical": "attachments.resume",
+      "kind": "file",
+      "label": "Resume/CV ✱ATTACH RESUME/CVCouldn't auto-read resume.Analyzing resume...Success!",
+      "required": true,
+      "draft": "fill-amber as attachments.resume = \"ada-lovelace.pdf\""
+    },
+    {
+      "selector": "input[name=\"name\"]",
+      "canonical": "basics.fullName",
+      "kind": "text",
+      "label": "Full name",
+      "required": true,
+      "draft": "fill as basics.fullName = \"Ada Lovelace\""
+    },
+    {
+      "selector": "input[name=\"pronouns\"]",
+      "canonical": "none",
+      "kind": "multiselect",
+      "label": "He/him",
+      "draft": "abstain"
+    },
+    {
+      "selector": "#customPronounsOption",
+      "canonical": "none",
+      "kind": "checkbox",
+      "label": "Custom",
+      "draft": "abstain"
+    },
+    {
+      "selector": "#customPronounsTextField",
+      "canonical": "none",
+      "kind": "text",
+      "label": "Pronouns",
+      "draft": "abstain"
+    },
+    {
+      "selector": "input[name=\"email\"]",
+      "canonical": "basics.email",
+      "kind": "email",
+      "label": "Email",
+      "required": true,
+      "draft": "fill as basics.email = \"ada@example.com\""
+    },
+    {
+      "selector": "input[name=\"phone\"]",
+      "canonical": "basics.phone",
+      "kind": "text",
+      "label": "Phone",
+      "required": true,
+      "draft": "fill as basics.phone = \"+44 20 7946 0958\""
+    },
+    {
+      "selector": "#location-input",
+      "canonical": "location.full",
+      "kind": "text",
+      "label": "Current location No location found. Try entering a different locationLoading",
+      "draft": "fill as location.full = \"London, Greater London, United Kingdom\""
+    },
+    {
+      "selector": "input[name=\"org\"]",
+      "canonical": "work.company",
+      "kind": "text",
+      "label": "Current company",
+      "draft": "fill as work.company = \"Analytical Engines Ltd\""
+    },
+    {
+      "selector": "input[name=\"urls[LinkedIn]\"]",
+      "canonical": "links.linkedin",
+      "kind": "text",
+      "label": "LinkedIn URL",
+      "draft": "fill as links.linkedin = \"https://linkedin.com/in/ada\""
+    },
+    {
+      "selector": "input[name=\"urls[Other]\"]",
+      "canonical": "links.website",
+      "kind": "text",
+      "label": "Other website",
+      "draft": "fill as links.website = \"https://ada.dev\""
+    },
+    {
+      "selector": "textarea[name=\"cards[c62ec44a-0482-4f8f-9630-94a6aac1e3c3][field0]\"]",
+      "canonical": "none",
+      "kind": "textarea",
+      "label": "A few more questions...",
+      "draft": "abstain"
+    },
+    {
+      "selector": "textarea[name=\"cards[c62ec44a-0482-4f8f-9630-94a6aac1e3c3][field1]\"]",
+      "canonical": "none",
+      "kind": "textarea",
+      "label": "A few more questions...",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "select[name=\"cards[c62ec44a-0482-4f8f-9630-94a6aac1e3c3][field2]\"]",
+      "canonical": "none",
+      "kind": "select",
+      "label": "cards c62ec44a 0482 4f8f 9630 94a6aac1e3c3 field2",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "input[name=\"cards[c62ec44a-0482-4f8f-9630-94a6aac1e3c3][field3]\"]",
+      "canonical": "preferences.howHeard",
+      "kind": "multiselect",
+      "label": "How did you hear about us?",
+      "required": true,
+      "draft": "abstain as preferences.howHeard"
+    },
+    {
+      "selector": "input[name=\"cards[c62ec44a-0482-4f8f-9630-94a6aac1e3c3][field4]\"]",
+      "canonical": "none",
+      "kind": "text",
+      "label": "If you attended an on-campus or virtual event, which did you attend?",
+      "draft": "abstain"
+    },
+    {
+      "selector": "select[name=\"eeo[gender]\"]",
+      "canonical": "eeo.gender",
+      "kind": "select",
+      "label": "Gender",
+      "draft": "fill-amber as eeo.gender = \"Prefer not to say\""
+    },
+    {
+      "selector": "select[name=\"eeo[race]\"]",
+      "canonical": "eeo.race",
+      "kind": "select",
+      "label": "RaceHispanic or LatinoA person of Cuban, Mexican, Puerto Rican, South or Central American, or other Spanish culture or origin regardless of race.White (Not Hisp",
+      "draft": "fill-amber as eeo.race = \"Decline to self-identify\""
+    },
+    {
+      "selector": "select[name=\"eeo[veteran]\"]",
+      "canonical": "eeo.veteran",
+      "kind": "select",
+      "label": "Veteran status",
+      "draft": "fill-amber as eeo.veteran = \"I am not a protected veteran\""
+    }
+  ],
+  "reviewedBy": "first pass by Claude 2026-11-28 on pages held out while fixing (scored before any fix for them: precision 0.976, coverage 0.947); spot-check before trusting"
+}

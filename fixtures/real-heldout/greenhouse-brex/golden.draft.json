@@ -1,0 +1,189 @@
+{
+  "url": "https://job-boards.greenhouse.io/embed/job_app?for=brex",
+  "platform": "greenhouse",
+  "reviewed": false,
+  "fields": [
+    {
+      "selector": "#first_name",
+      "canonical": "basics.firstName",
+      "kind": "text",
+      "label": "First Name",
+      "required": true,
+      "draft": "fill as basics.firstName = \"Ada\""
+    },
+    {
+      "selector": "#last_name",
+      "canonical": "basics.lastName",
+      "kind": "text",
+      "label": "Last Name",
+      "required": true,
+      "draft": "fill as basics.lastName = \"Lovelace\""
+    },
+    {
+      "selector": "#email",
+      "canonical": "basics.email",
+      "kind": "text",
+      "label": "Email",
+      "required": true,
+      "draft": "fill as basics.email = \"ada@example.com\""
+    },
+    {
+      "selector": "#country",
+      "canonical": "location.country",
+      "kind": "aria_combobox",
+      "label": "Country",
+      "required": true,
+      "draft": "fill as location.country = \"United Kingdom\""
+    },
+    {
+      "selector": "#phone",
+      "canonical": "basics.phone",
+      "kind": "tel",
+      "label": "Phone",
+      "required": true,
+      "draft": "fill as basics.phone = \"+44 20 7946 0958\""
+    },
+    {
+      "selector": "#candidate-location",
+      "canonical": "location.full",
+      "kind": "aria_combobox",
+      "label": "Location (City)",
+      "required": true,
+      "draft": "fill as location.full = \"London, Greater London, United Kingdom\""
+    },
+    {
+      "selector": "#resume",
+      "canonical": "attachments.resume",
+      "kind": "file",
+      "label": "Resume/CV",
+      "draft": "fill-amber as attachments.resume = \"ada-lovelace.pdf\""
+    },
+    {
+      "selector": "#cover_letter",
+      "canonical": "attachments.coverLetter",
+      "kind": "file",
+      "label": "Cover Letter",
+      "draft": "fill-amber as attachments.coverLetter = \"cover.pdf\""
+    },
+    {
+      "selector": "#question_33058176002",
+      "canonical": "links.linkedin",
+      "kind": "text",
+      "label": "LinkedIn Profile",
+      "draft": "fill as links.linkedin = \"https://linkedin.com/in/ada\""
+    },
+    {
+      "selector": "#question_33058178002",
+      "canonical": "basics.pronouns",
+      "kind": "text",
+      "label": "What are your preferred gender pronouns? (She/Her/Hers; He/Him/His; They/Them/Theirs, etc.)",
+      "draft": "fill as basics.pronouns = \"she/her\""
+    },
+    {
+      "selector": "#question_33058179002",
+      "canonical": "?",
+      "kind": "aria_combobox",
+      "label": "How did you hear about us?",
+      "required": true,
+      "draft": "abstain as preferences.howHeard"
+    },
+    {
+      "selector": "#question_33058180002",
+      "canonical": "?",
+      "kind": "text",
+      "label": "If you heard about us through a referral, please state the Brex employee's name.",
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_33058182002",
+      "canonical": "preferences.workAuth",
+      "kind": "aria_combobox",
+      "label": "Are you authorized to work in the stated location of this role?",
+      "required": true,
+      "draft": "fill-amber as preferences.workAuth = \"Yes\""
+    },
+    {
+      "selector": "#question_33058183002",
+      "canonical": "?",
+      "kind": "aria_combobox",
+      "label": "Do you consent to Brex processing your personal information for the purpose of assessing your candidacy for this position in accordance with Brex’s Applicant Pr",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_33058184002",
+      "canonical": "location.country",
+      "kind": "aria_combobox",
+      "label": "What country are you based in?",
+      "required": true,
+      "draft": "fill as location.country = \"United Kingdom\""
+    },
+    {
+      "selector": "#question_33752164002",
+      "canonical": "?",
+      "kind": "aria_combobox",
+      "label": "Do you currently live in, or plan to relocate to, the specified location to meet this in-office requirement?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_34377436002",
+      "canonical": "links.github",
+      "kind": "text",
+      "label": "Website or GitHub",
+      "draft": "fill as links.github = \"https://github.com/ada\""
+    },
+    {
+      "selector": "#question_34377790002",
+      "canonical": "preferences.requiresSponsorship",
+      "kind": "text",
+      "label": "If you're not authorized to work at the stated location, what sponsorship would you require for the role?",
+      "draft": "fill-amber as preferences.requiresSponsorship = \"No\""
+    },
+    {
+      "selector": "#question_35686455002",
+      "canonical": "?",
+      "kind": "aria_combobox",
+      "label": "This role requires in-office work three days per week (Mon, Wed, Thurs). Do you acknowledge and agree to this requirement?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_36313107002",
+      "canonical": "?",
+      "kind": "aria_combobox",
+      "label": "Do you currently, or have you previously, worked at Capital One or a company acquired by Capital One as an employee, contractor, consultant, or temp? (For examp",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_36313110002",
+      "canonical": "?",
+      "kind": "text",
+      "label": "If you currently work, or have previously worked, at Capital One or a company acquired by Capital One, please provide your Employee ID (EID). This information i",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#gender",
+      "canonical": "eeo.gender",
+      "kind": "aria_combobox",
+      "label": "Gender",
+      "draft": "fill-amber as eeo.gender = \"Prefer not to say\""
+    },
+    {
+      "selector": "#hispanic_ethnicity",
+      "canonical": "eeo.hispanic",
+      "kind": "aria_combobox",
+      "label": "Are you Hispanic/Latino?",
+      "draft": "fill-amber as eeo.hispanic = \"No\""
+    },
+    {
+      "selector": "#veteran_status",
+      "canonical": "eeo.veteran",
+      "kind": "aria_combobox",
+      "label": "Veteran Status",
+      "draft": "fill-amber as eeo.veteran = \"I am not a protected veteran\""
+    }
+  ]
+}

@@ -85,7 +85,7 @@ export function resolveProfileValue(
     case "links.website":
       return t(profile.links.website || profile.links.portfolio);
     case "links.other":
-      return null;
+      return null; // Twitter/X and the like: no profile slot (never guess a URL)
 
     case "work.company":
       return work ? t(work.company) : null;

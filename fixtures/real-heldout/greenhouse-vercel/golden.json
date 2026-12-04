@@ -1,0 +1,196 @@
+{
+  "url": "https://job-boards.greenhouse.io/vercel/jobs/6208037004",
+  "platform": "greenhouse",
+  "reviewed": true,
+  "fields": [
+    {
+      "selector": "#first_name",
+      "canonical": "basics.firstName",
+      "kind": "text",
+      "label": "First Name",
+      "required": true,
+      "draft": "fill as basics.firstName = \"Ada\""
+    },
+    {
+      "selector": "#last_name",
+      "canonical": "basics.lastName",
+      "kind": "text",
+      "label": "Last Name",
+      "required": true,
+      "draft": "fill as basics.lastName = \"Lovelace\""
+    },
+    {
+      "selector": "#email",
+      "canonical": "basics.email",
+      "kind": "text",
+      "label": "Email",
+      "required": true,
+      "draft": "fill as basics.email = \"ada@example.com\""
+    },
+    {
+      "selector": "#country",
+      "canonical": "location.country",
+      "kind": "aria_combobox",
+      "label": "Country",
+      "required": true,
+      "draft": "fill as location.country = \"United Kingdom\""
+    },
+    {
+      "selector": "#phone",
+      "canonical": "basics.phone",
+      "kind": "tel",
+      "label": "Phone",
+      "required": true,
+      "draft": "fill as basics.phone = \"+44 20 7946 0958\""
+    },
+    {
+      "selector": "#candidate-location",
+      "canonical": "location.full",
+      "kind": "aria_combobox",
+      "label": "Location (City)",
+      "required": true,
+      "draft": "fill as location.full = \"London, Greater London, United Kingdom\""
+    },
+    {
+      "selector": "#resume",
+      "canonical": "attachments.resume",
+      "kind": "file",
+      "label": "Resume/CV",
+      "draft": "fill-amber as attachments.resume = \"ada-lovelace.pdf\""
+    },
+    {
+      "selector": "#cover_letter",
+      "canonical": "attachments.coverLetter",
+      "kind": "file",
+      "label": "Cover Letter",
+      "draft": "fill-amber as attachments.coverLetter = \"cover.pdf\""
+    },
+    {
+      "selector": "#question_20116201004",
+      "canonical": "none",
+      "kind": "aria_combobox",
+      "label": "Are you currently based in any of these countries? Please note these are the only countries where we are accepting applications",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_20116202004",
+      "canonical": "preferences.requiresSponsorship",
+      "kind": "aria_combobox",
+      "label": "Will you require Visa Sponsorship now, or in the future?",
+      "required": true,
+      "draft": "fill-amber as preferences.requiresSponsorship = \"No\""
+    },
+    {
+      "selector": "#question_20116203004",
+      "canonical": "preferences.workAuth",
+      "kind": "aria_combobox",
+      "label": "Your authorization to work in the country where you live. Please choose the option that describes your work authorization.",
+      "required": true,
+      "draft": "fill-amber as preferences.workAuth = \"Yes\""
+    },
+    {
+      "selector": "#question_20116204004",
+      "canonical": "none",
+      "kind": "aria_combobox",
+      "label": "Do you live in one of the following states? Alabama, Alaska, Delaware, Kansas, Maine, Mississippi, Montana, Nebraska, New Mexico, North Dakota, South Dakota, We",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_20116205004",
+      "canonical": "links.linkedin",
+      "kind": "text",
+      "label": "LinkedIn Profile",
+      "draft": "fill as links.linkedin = \"https://linkedin.com/in/ada\""
+    },
+    {
+      "selector": "#question_20116206004",
+      "canonical": "none",
+      "kind": "text",
+      "label": "Twitter",
+      "draft": "abstain as links.other"
+    },
+    {
+      "selector": "#question_20116207004",
+      "canonical": "links.github",
+      "kind": "text",
+      "label": "Github",
+      "draft": "fill as links.github = \"https://github.com/ada\""
+    },
+    {
+      "selector": "#question_20116208004",
+      "canonical": "links.website",
+      "kind": "text",
+      "label": "Website",
+      "draft": "fill as links.website = \"https://ada.dev\""
+    },
+    {
+      "selector": "#question_20116209004",
+      "canonical": "preferences.howHeard",
+      "kind": "aria_combobox",
+      "label": "Where did you first hear about this role?",
+      "required": true,
+      "draft": "abstain as preferences.howHeard"
+    },
+    {
+      "selector": "#question_20116210004",
+      "canonical": "none",
+      "kind": "aria_combobox",
+      "label": "By submitting my application, I acknowledge that I have read and understand Vercel’s Job Applicant Privacy Notice - https://vercel.com/legal/job-applicant-priva",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_20116211004",
+      "canonical": "none",
+      "kind": "aria_combobox",
+      "label": "Please double-check all the information provided above. Ensuring accuracy is crucial, as any errors or omissions may impact the review of your application.",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"4015790004\"]",
+      "canonical": "eeo.gender",
+      "kind": "aria_combobox",
+      "label": "How would you describe your gender identity? (mark all that apply)",
+      "draft": "fill-amber as eeo.gender = \"Prefer not to say\""
+    },
+    {
+      "selector": "[id=\"4015786004\"]",
+      "canonical": "eeo.race",
+      "kind": "aria_combobox",
+      "label": "How would you describe your racial/ethnic background? (mark all that apply)",
+      "draft": "fill-amber as eeo.race = \"Decline to self-identify\""
+    },
+    {
+      "selector": "[id=\"4015785004\"]",
+      "canonical": "none",
+      "kind": "aria_combobox",
+      "label": "How would you describe your sexual orientation? (mark all that apply)",
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"4015783004\"]",
+      "canonical": "none",
+      "kind": "aria_combobox",
+      "label": "Do you identify as transgender?",
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"4015781004\"]",
+      "canonical": "eeo.disability",
+      "kind": "aria_combobox",
+      "label": "Do you have a disability or chronic condition (physical, visual, auditory, cognitive, mental, emotional, or other) that substantially limits one or more of your",
+      "draft": "fill-amber as eeo.disability = \"No, I do not have a disability\""
+    },
+    {
+      "selector": "[id=\"4015780004\"]",
+      "canonical": "eeo.veteran",
+      "kind": "aria_combobox",
+      "label": "Are you a veteran or active member of the United States Armed Forces?",
+      "draft": "fill-amber as eeo.veteran = \"I am not a protected veteran\""
+    }
+  ],
+  "reviewedBy": "first pass by Claude 2026-11-28 on pages held out while fixing (scored before any fix for them: precision 0.976, coverage 0.947); spot-check before trusting"
+}

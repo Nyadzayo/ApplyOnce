@@ -1,0 +1,133 @@
+{
+  "url": "https://jobs.ashbyhq.com/vanta/b64b6e72-7c71-446f-b6ce-662330b910e8/application",
+  "platform": "ashby",
+  "reviewed": false,
+  "fields": [
+    {
+      "selector": "div:nth-of-type(2) > div:nth-of-type(2) > div > div:nth-of-type(1) > div > input",
+      "canonical": "?",
+      "kind": "file",
+      "label": "OverviewApplication",
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"_systemfield_name\"]",
+      "canonical": "basics.fullName",
+      "kind": "text",
+      "label": "Full Name",
+      "required": true,
+      "draft": "fill as basics.fullName = \"Ada Lovelace\""
+    },
+    {
+      "selector": "[id=\"_systemfield_email\"]",
+      "canonical": "basics.email",
+      "kind": "email",
+      "label": "Email",
+      "required": true,
+      "draft": "fill as basics.email = \"ada@example.com\""
+    },
+    {
+      "selector": "[id=\"_systemfield_resume\"]",
+      "canonical": "attachments.resume",
+      "kind": "file",
+      "label": "Resume",
+      "required": true,
+      "draft": "fill-amber as attachments.resume = \"ada-lovelace.pdf\""
+    },
+    {
+      "selector": "[id=\"7ce0457c-69ab-49f9-9390-8fcc902904da\"]",
+      "canonical": "links.linkedin",
+      "kind": "text",
+      "label": "LinkedIn Profile",
+      "required": true,
+      "draft": "fill as links.linkedin = \"https://linkedin.com/in/ada\""
+    },
+    {
+      "selector": "[id=\"63e1496f-6b27-4058-a938-97458ed08beb\"]",
+      "canonical": "basics.phone",
+      "kind": "tel",
+      "label": "Phone Number",
+      "required": true,
+      "draft": "fill as basics.phone = \"+44 20 7946 0958\""
+    },
+    {
+      "selector": "input[name=\"communicationConsent\"]",
+      "canonical": "?",
+      "kind": "radio_group",
+      "label": "Check Yes or No to indicate your agreement to receive text message updates from Vanta Inc. regarding your job application. Frequency may vary. Message and data ",
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"6aeb7f36-fe57-4dc3-9dad-dbc44bdf82c7\"]",
+      "canonical": "work.company",
+      "kind": "text",
+      "label": "Current/Most Recent Company Name",
+      "required": true,
+      "draft": "fill as work.company = \"Analytical Engines Ltd\""
+    },
+    {
+      "selector": "[id=\"4367aab1-8d6e-4228-99a2-110889b54a0a\"]",
+      "canonical": "work.title",
+      "kind": "text",
+      "label": "Current/Most Recent Job Title",
+      "required": true,
+      "draft": "fill as work.title = \"Staff Engineer\""
+    },
+    {
+      "selector": "div:nth-of-type(8) > div > input",
+      "canonical": "location.full",
+      "kind": "aria_combobox",
+      "label": "Location",
+      "draft": "fill as location.full = \"London, Greater London, United Kingdom\""
+    },
+    {
+      "selector": "input[name=\"af6bff3d-8465-4eb6-b672-1a014cd3aee7\"]",
+      "canonical": "preferences.workAuth",
+      "kind": "checkbox",
+      "label": "Are you legally authorized to work in the location where this role is based?",
+      "draft": "fill-amber as preferences.workAuth = \"Yes\""
+    },
+    {
+      "selector": "input[name=\"f0a9a7b0-6695-4b10-97cd-bd420780bb66\"]",
+      "canonical": "preferences.requiresSponsorship",
+      "kind": "checkbox",
+      "label": "Will you now or in the future require visa sponsorship?",
+      "draft": "fill-amber as preferences.requiresSponsorship = \"No\""
+    },
+    {
+      "selector": "input[name=\"53b6e699-215f-4660-95a6-3f85908813d8\"]",
+      "canonical": "?",
+      "kind": "checkbox",
+      "label": "Are you able to commute to the San Francisco office one week every month?",
+      "draft": "abstain"
+    },
+    {
+      "selector": "#fd0b4af2-c7e3-44a9-980c-8569e914af7f",
+      "canonical": "basics.pronouns",
+      "kind": "text",
+      "label": "What are your pronouns?",
+      "draft": "fill as basics.pronouns = \"she/her\""
+    },
+    {
+      "selector": "[id=\"49a24329-1ae2-49c9-acfc-765afe2935ee__systemfield_eeoc_gender-labeled-radio-0\"]",
+      "canonical": "eeo.gender",
+      "kind": "radio_group",
+      "label": "Gender",
+      "draft": "fill-amber as eeo.gender = \"Prefer not to say\""
+    },
+    {
+      "selector": "[id=\"49a24329-1ae2-49c9-acfc-765afe2935ee__systemfield_eeoc_race-labeled-radio-0\"]",
+      "canonical": "eeo.race",
+      "kind": "radio_group",
+      "label": "Race",
+      "draft": "fill-amber as eeo.race = \"Decline to self-identify\""
+    },
+    {
+      "selector": "[id=\"49a24329-1ae2-49c9-acfc-765afe2935ee__systemfield_eeoc_veteran_status-labeled-radio-0\"]",
+      "canonical": "eeo.veteran",
+      "kind": "radio_group",
+      "label": "Veteran Status",
+      "draft": "fill-amber as eeo.veteran = \"I am not a protected veteran\""
+    }
+  ]
+}

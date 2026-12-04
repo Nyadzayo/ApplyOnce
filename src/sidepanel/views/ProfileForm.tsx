@@ -1,14 +1,44 @@
+import { createContext, useContext, useMemo } from "react";
+import { fieldIssues } from "@shared/field-checks";
 import type { CandidateProfile, EducationEntry, WorkEntry } from "@shared/types";
 
 // Shared click-to-edit profile form used by onboarding review and the vault.
 
+/** Field paths the parser flagged below high confidence ("work[0].title"). */
+export type FieldFlags = ReadonlySet<string>;
+
+/** Review-only notes per field path; absent in the vault, so the form is unchanged there. */
+interface ReviewNotes {
+  flags: FieldFlags;
+  /** live format problems (field-checks.ts), recomputed on every edit */
+  issues: Record<string, string>;
+  /** OCR imports: the piece of the scan each value was read from */
+  sources: Record<string, string>;
+  /** OCR imports: OCRia's confidence (0-100) for each snippet's line */
+  scores: Record<string, number>;
+}
+const Review = createContext<ReviewNotes | null>(null);
+
 export function ProfileForm({
   profile,
   onChange,
+  flags,
+  sources,
+  scores,
+  checks = false,
 }: {
   profile: CandidateProfile;
   onChange: (p: CandidateProfile) => void;
+  flags?: FieldFlags;
+  sources?: Record<string, string>;
+  scores?: Record<string, number>;
+  /** run the format checks (import review) */
+  checks?: boolean;
 }) {
+  const issues = useMemo(() => (checks ? fieldIssues(profile) : {}), [checks, profile]);
+  const review: ReviewNotes | null = flags || sources || checks
+    ? { flags: flags ?? new Set(), issues, sources: sources ?? {}, scores: scores ?? {} }
+    : null;
   const set = (fn: (p: CandidateProfile) => void) => {
     const copy = structuredClone(profile);
     fn(copy);
@@ -16,14 +46,15 @@ export function ProfileForm({
   };
 
   return (
+    <Review.Provider value={review}>
     <div>
       <h2>Basics</h2>
       <div className="split">
-        <Text label="First name" value={profile.basics.firstName} onChange={(v) => set((p) => { p.basics.firstName = v; })} />
-        <Text label="Last name" value={profile.basics.lastName} onChange={(v) => set((p) => { p.basics.lastName = v; })} />
+        <Text label="First name" value={profile.basics.firstName} path="basics.firstName" onChange={(v) => set((p) => { p.basics.firstName = v; })} />
+        <Text label="Last name" value={profile.basics.lastName} path="basics.lastName" onChange={(v) => set((p) => { p.basics.lastName = v; })} />
       </div>
-      <Text label="Email" value={profile.basics.email} onChange={(v) => set((p) => { p.basics.email = v; })} />
-      <Text label="Phone" value={profile.basics.phone} onChange={(v) => set((p) => { p.basics.phone = v; })} />
+      <Text path="basics.email" label="Email" value={profile.basics.email} onChange={(v) => set((p) => { p.basics.email = v; })} />
+      <Text path="basics.phone" label="Phone" value={profile.basics.phone} onChange={(v) => set((p) => { p.basics.phone = v; })} />
       <Text label="Pronouns (optional)" value={profile.basics.pronouns} onChange={(v) => set((p) => { p.basics.pronouns = v; })} />
 
       <h2>Location</h2>
@@ -48,6 +79,7 @@ export function ProfileForm({
         <WorkCard
           key={i}
           entry={w}
+          index={i}
           onChange={(e) => set((p) => { p.work[i] = e; })}
           onRemove={() => set((p) => { p.work.splice(i, 1); })}
         />
@@ -64,6 +96,7 @@ export function ProfileForm({
         <EduCard
           key={i}
           entry={e}
+          index={i}
           onChange={(x) => set((p) => { p.education[i] = x; })}
           onRemove={() => set((p) => { p.education.splice(i, 1); })}
         />
@@ -88,6 +121,7 @@ export function ProfileForm({
         />
       </div>
     </div>
+    </Review.Provider>
   );
 }
 
@@ -133,11 +167,22 @@ export function ExplicitSettingsForm({
   );
 }
 
-function Text({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
+function Text({ label, value, onChange, path }: { label: string; value: string; onChange: (v: string) => void; path?: string }) {
+  const review = useContext(Review);
+  const flag = path ? review?.flags.has(path) ?? false : false;
+  const issue = path ? review?.issues[path] : undefined;
+  const source = path && value ? review?.sources[path] : undefined;
+  const score = source && path ? review?.scores[path] : undefined;
   return (
-    <div className="field-row">
-      <label>{label}</label>
+    <div className={flag || issue ? "field-row check" : "field-row"}>
+      <label>
+        {label}
+        {flag && !issue && <span className="check-tag"> · check this</span>}
+        {score !== undefined && <span className="source-score" title="How sure the text reader was about this line of the scan. Misreads can still score high: compare with the snippet."> · OCR {score}%</span>}
+      </label>
+      {source && <img className="source-crop" src={source} alt={`Scanned text this ${label.toLowerCase()} was read from`} />}
       <input type="text" value={value} onChange={(e) => onChange(e.target.value)} />
+      {issue && <span className="field-issue">⚠ {issue}</span>}
     </div>
   );
 }
@@ -181,20 +226,24 @@ function WorkCard({
   entry,
   onChange,
   onRemove,
+  index,
 }: {
   entry: WorkEntry;
   onChange: (e: WorkEntry) => void;
   onRemove: () => void;
+  index: number;
 }) {
+  const at = (f: string) => `work[${index}].${f}`;
   return (
     <div className="card">
       <div className="split">
-        <Text label="Title" value={entry.title} onChange={(v) => onChange({ ...entry, title: v })} />
-        <Text label="Company" value={entry.company} onChange={(v) => onChange({ ...entry, company: v })} />
+        <Text path={at("title")} label="Title" value={entry.title} onChange={(v) => onChange({ ...entry, title: v })} />
+        <Text path={at("company")} label="Company" value={entry.company} onChange={(v) => onChange({ ...entry, company: v })} />
       </div>
+      <Text path={at("location")} label="Location" value={entry.location} onChange={(v) => onChange({ ...entry, location: v })} />
       <div className="split">
-        <Text label="Start (YYYY-MM)" value={entry.start} onChange={(v) => onChange({ ...entry, start: v })} />
-        <Text label="End (YYYY-MM)" value={entry.end} onChange={(v) => onChange({ ...entry, end: v, current: v === "" ? entry.current : false })} />
+        <Text path={at("start")} label="Start (YYYY-MM)" value={entry.start} onChange={(v) => onChange({ ...entry, start: v })} />
+        <Text path={at("end")} label="End (YYYY-MM)" value={entry.end} onChange={(v) => onChange({ ...entry, end: v, current: v === "" ? entry.current : false })} />
       </div>
       <div className="checkline">
         <input
@@ -218,20 +267,23 @@ function EduCard({
   entry,
   onChange,
   onRemove,
+  index,
 }: {
   entry: EducationEntry;
   onChange: (e: EducationEntry) => void;
   onRemove: () => void;
+  index: number;
 }) {
+  const at = (f: string) => `education[${index}].${f}`;
   return (
     <div className="card">
-      <Text label="School" value={entry.school} onChange={(v) => onChange({ ...entry, school: v })} />
+      <Text path={at("school")} label="School" value={entry.school} onChange={(v) => onChange({ ...entry, school: v })} />
       <div className="split">
-        <Text label="Degree" value={entry.degree} onChange={(v) => onChange({ ...entry, degree: v })} />
+        <Text path={at("degree")} label="Degree" value={entry.degree} onChange={(v) => onChange({ ...entry, degree: v })} />
         <Text label="Field of study" value={entry.field} onChange={(v) => onChange({ ...entry, field: v })} />
       </div>
       <div className="split">
-        <Text label="End year (YYYY-MM)" value={entry.end} onChange={(v) => onChange({ ...entry, end: v })} />
+        <Text path={at("end")} label="End year (YYYY-MM)" value={entry.end} onChange={(v) => onChange({ ...entry, end: v })} />
         <Text label="GPA" value={entry.gpa} onChange={(v) => onChange({ ...entry, gpa: v })} />
       </div>
       <button className="danger" onClick={onRemove}>Remove</button>

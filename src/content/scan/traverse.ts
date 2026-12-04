@@ -14,8 +14,12 @@ const FIELD_SELECTOR = [
 
 const SKIPPED_INPUT_TYPES = new Set(["submit", "button", "reset", "image", "hidden"]);
 
+/** Response fields of captcha widgets: machine-filled, never a question. */
+const CAPTCHA_RE = /^(g-recaptcha-response|h-captcha-response|cf-turnstile-response)/;
+
 export function isFieldCandidate(el: Element): boolean {
   if (el.closest("[data-fastapply-ui]")) return false;
+  if (CAPTCHA_RE.test(el.getAttribute("name") ?? "") || CAPTCHA_RE.test(el.id)) return false;
   if (el instanceof HTMLInputElement) {
     return !SKIPPED_INPUT_TYPES.has((el.type || "text").toLowerCase());
   }

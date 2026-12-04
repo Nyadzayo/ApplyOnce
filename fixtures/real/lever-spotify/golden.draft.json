@@ -1,0 +1,175 @@
+{
+  "url": "https://jobs.lever.co/spotify/f263a2af-0a4e-4540-a0f6-adb3655e027b/apply",
+  "platform": "lever",
+  "reviewed": false,
+  "fields": [
+    {
+      "selector": "#resume-upload-input",
+      "canonical": "attachments.resume",
+      "kind": "file",
+      "label": "Resume/CV ✱ATTACH RESUME/CVCouldn't auto-read resume.Analyzing resume...Success!",
+      "required": true,
+      "draft": "fill-amber as attachments.resume = \"ada-lovelace.pdf\""
+    },
+    {
+      "selector": "input[name=\"name\"]",
+      "canonical": "basics.fullName",
+      "kind": "text",
+      "label": "Full name",
+      "required": true,
+      "draft": "fill as basics.fullName = \"Ada Lovelace\""
+    },
+    {
+      "selector": "input[name=\"pronouns\"]",
+      "canonical": "?",
+      "kind": "multiselect",
+      "label": "He/him",
+      "draft": "abstain"
+    },
+    {
+      "selector": "#customPronounsOption",
+      "canonical": "?",
+      "kind": "checkbox",
+      "label": "Custom",
+      "draft": "abstain"
+    },
+    {
+      "selector": "#customPronounsTextField",
+      "canonical": "?",
+      "kind": "text",
+      "label": "Pronouns",
+      "draft": "abstain"
+    },
+    {
+      "selector": "input[name=\"email\"]",
+      "canonical": "basics.email",
+      "kind": "email",
+      "label": "Email",
+      "required": true,
+      "draft": "fill as basics.email = \"ada@example.com\""
+    },
+    {
+      "selector": "input[name=\"phone\"]",
+      "canonical": "basics.phone",
+      "kind": "text",
+      "label": "Phone",
+      "required": true,
+      "draft": "fill as basics.phone = \"+44 20 7946 0958\""
+    },
+    {
+      "selector": "#location-input",
+      "canonical": "location.full",
+      "kind": "text",
+      "label": "Current location ✱No location found. Try entering a different locationLoading",
+      "required": true,
+      "draft": "fill as location.full = \"London, Greater London, United Kingdom\""
+    },
+    {
+      "selector": "input[name=\"org\"]",
+      "canonical": "work.company",
+      "kind": "text",
+      "label": "Current company",
+      "required": true,
+      "draft": "fill as work.company = \"Analytical Engines Ltd\""
+    },
+    {
+      "selector": "input[name=\"urls[LinkedIn]\"]",
+      "canonical": "links.linkedin",
+      "kind": "text",
+      "label": "LinkedIn URL",
+      "draft": "fill as links.linkedin = \"https://linkedin.com/in/ada\""
+    },
+    {
+      "selector": "input[name=\"urls[GitHub]\"]",
+      "canonical": "links.github",
+      "kind": "text",
+      "label": "GitHub URL",
+      "draft": "fill as links.github = \"https://github.com/ada\""
+    },
+    {
+      "selector": "input[name=\"urls[Portfolio]\"]",
+      "canonical": "links.portfolio",
+      "kind": "text",
+      "label": "Portfolio URL",
+      "draft": "fill as links.portfolio = \"https://ada.dev\""
+    },
+    {
+      "selector": "input[name=\"urls[Other]\"]",
+      "canonical": "links.website",
+      "kind": "text",
+      "label": "Other website",
+      "draft": "fill as links.website = \"https://ada.dev\""
+    },
+    {
+      "selector": "input[name=\"cards[92a51f92-d683-4f7b-be57-e25376f60abe][field0]\"]",
+      "canonical": "?",
+      "kind": "multiselect",
+      "label": "Have you ever been previously employed by Spotify?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "select",
+      "canonical": "location.country",
+      "kind": "select",
+      "label": "What is your location?",
+      "draft": "fill as location.country = \"United Kingdom\""
+    },
+    {
+      "selector": "input[name=\"surveysResponses[cbf1b3c9-4157-4ddd-a66e-41dae0d8badb][responses][field0]\"]",
+      "canonical": "eeo.gender",
+      "kind": "radio_group",
+      "label": "What best describes your gender?",
+      "draft": "fill-amber as eeo.gender = \"Prefer not to say\""
+    },
+    {
+      "selector": "input[name=\"surveysResponses[cbf1b3c9-4157-4ddd-a66e-41dae0d8badb][responses][field1]\"]",
+      "canonical": "eeo.race",
+      "kind": "radio_group",
+      "label": "What is your race/ethnicity?:",
+      "draft": "fill-amber as eeo.race = \"Decline to self-identify\""
+    },
+    {
+      "selector": "input[name=\"surveysResponses[cbf1b3c9-4157-4ddd-a66e-41dae0d8badb][responses][field2]\"]",
+      "canonical": "eeo.veteran",
+      "kind": "radio_group",
+      "label": "Are you a veteran/have you served in the military?",
+      "draft": "fill-amber as eeo.veteran = \"I am not a protected veteran\""
+    },
+    {
+      "selector": "input[name=\"surveysResponses[380b7dba-8003-486d-b65d-28bf53a52415][responses][field0]\"]",
+      "canonical": "eeo.gender",
+      "kind": "radio_group",
+      "label": "What best describes your gender?",
+      "draft": "fill-amber as eeo.gender = \"Prefer not to say\""
+    },
+    {
+      "selector": "input[name=\"surveysResponses[414f4bab-5e29-4f62-ba71-2e6d2442df59][responses][field0]\"]",
+      "canonical": "eeo.gender",
+      "kind": "radio_group",
+      "label": "What gender do you identify with?",
+      "draft": "fill-amber as eeo.gender = \"Prefer not to say\""
+    },
+    {
+      "selector": "input[name=\"surveysResponses[46c5c4bd-a2d2-43e8-85a4-eefa9d51dff2][responses][field0]\"]",
+      "canonical": "eeo.gender",
+      "kind": "radio_group",
+      "label": "What best describes your gender?",
+      "draft": "fill-amber as eeo.gender = \"Prefer not to say\""
+    },
+    {
+      "selector": "input[name=\"surveysResponses[46c5c4bd-a2d2-43e8-85a4-eefa9d51dff2][responses][field1]\"]",
+      "canonical": "eeo.race",
+      "kind": "radio_group",
+      "label": "What best describes your ethnicity?",
+      "draft": "fill-amber as eeo.race = \"Decline to self-identify\""
+    },
+    {
+      "selector": "label > input:nth-of-type(2)",
+      "canonical": "?",
+      "kind": "checkbox",
+      "label": "Spotify has my consent to contact me about future job opportunities.",
+      "draft": "abstain"
+    }
+  ]
+}

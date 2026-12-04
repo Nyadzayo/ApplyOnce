@@ -417,6 +417,14 @@ async function fillCheck(
   if (!(el instanceof HTMLInputElement) || el.type !== "checkbox") {
     return { ref: inst.ref, ok: false, verified: false, error: "not a checkbox" };
   }
+  // yes/no shown as two buttons over a hidden checkbox (Ashby): an unticked
+  // box isn't a "No", so press the button for the answer
+  const button = el.parentElement?.querySelector<HTMLElement>(`button[data-option="${desired ? "yes" : "no"}"]`);
+  if (button) {
+    if (button.getAttribute("aria-pressed") !== "true") button.click();
+    await afterTwoFrames();
+    return { ref: inst.ref, ok: true, verified: button.getAttribute("aria-pressed") === "true" || el.checked === desired };
+  }
   setChecked(el, desired);
   await afterTwoFrames();
   return { ref: inst.ref, ok: true, verified: el.checked === desired };

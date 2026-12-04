@@ -1,0 +1,65 @@
+{
+  "url": "https://jobs.lever.co/binance/da981b97-477a-4cd6-af88-797c6a7c0ea3/apply",
+  "platform": "lever",
+  "reviewed": false,
+  "fields": [
+    {
+      "selector": "select[name=\"opportunityLocationId\"]",
+      "canonical": "?",
+      "kind": "select",
+      "label": "Which location are you applying for?",
+      "draft": "abstain"
+    },
+    {
+      "selector": "#resume-upload-input",
+      "canonical": "attachments.resume",
+      "kind": "file",
+      "label": "Resume/CV ATTACH RESUME/CVCouldn't auto-read resume.Analyzing resume...Success!",
+      "draft": "fill-amber as attachments.resume = \"ada-lovelace.pdf\""
+    },
+    {
+      "selector": "input[name=\"name\"]",
+      "canonical": "basics.fullName",
+      "kind": "text",
+      "label": "Full name",
+      "required": true,
+      "draft": "fill as basics.fullName = \"Ada Lovelace\""
+    },
+    {
+      "selector": "input[name=\"email\"]",
+      "canonical": "basics.email",
+      "kind": "email",
+      "label": "Email",
+      "required": true,
+      "draft": "fill as basics.email = \"ada@example.com\""
+    },
+    {
+      "selector": "input[name=\"phone\"]",
+      "canonical": "basics.phone",
+      "kind": "text",
+      "label": "Phone",
+      "draft": "fill as basics.phone = \"+44 20 7946 0958\""
+    },
+    {
+      "selector": "#location-input",
+      "canonical": "location.full",
+      "kind": "text",
+      "label": "Current location No location found. Try entering a different locationLoading",
+      "draft": "fill as location.full = \"London, Greater London, United Kingdom\""
+    },
+    {
+      "selector": "input[name=\"org\"]",
+      "canonical": "work.company",
+      "kind": "text",
+      "label": "Current company",
+      "draft": "fill as work.company = \"Analytical Engines Ltd\""
+    },
+    {
+      "selector": "input[name=\"urls[LinkedIn account or any other links]\"]",
+      "canonical": "links.linkedin",
+      "kind": "text",
+      "label": "LinkedIn account or any other links URL",
+      "draft": "fill as links.linkedin = \"https://linkedin.com/in/ada\""
+    }
+  ]
+}

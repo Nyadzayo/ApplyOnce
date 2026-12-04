@@ -128,4 +128,14 @@ describe("filler", () => {
     expect(o?.ok).toBe(false);
     expect(o?.error).toBe("field not found");
   });
+
+  it("answers Ashby yes/no fields by pressing the Yes/No button, not ticking the hidden box", async () => {
+    document.body.innerHTML = `<div><button aria-pressed="false" data-option="yes">Yes</button><button aria-pressed="false" data-option="no">No</button><input id="yn" type="checkbox" tabindex="-1" name="q"></div>`;
+    const pressed: string[] = [];
+    for (const b of document.querySelectorAll("button")) b.addEventListener("click", () => { pressed.push(b.dataset.option!); b.setAttribute("aria-pressed", "true"); });
+    const [o] = await executeInstructions([{ ...base, selector: "#yn", kind: "checkbox", payload: { type: "check", checked: false } }], deps());
+    expect(pressed).toEqual(["no"]);
+    expect(o?.ok).toBe(true);
+    expect(o?.verified).toBe(true);
+  });
 });

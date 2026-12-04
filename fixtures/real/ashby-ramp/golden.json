@@ -1,0 +1,76 @@
+{
+  "url": "https://jobs.ashbyhq.com/ramp/aa5512b1-d973-4d74-9d10-d56446ecf803/application",
+  "platform": "ashby",
+  "reviewed": true,
+  "fields": [
+    {
+      "selector": "div:nth-of-type(2) > div:nth-of-type(2) > div > div:nth-of-type(1) > div > input",
+      "canonical": "none",
+      "kind": "file",
+      "label": "OverviewApplication",
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"_systemfield_name\"]",
+      "canonical": "basics.fullName",
+      "kind": "text",
+      "label": "Legal Name",
+      "required": true,
+      "draft": "fill as basics.fullName = \"Ada Lovelace\""
+    },
+    {
+      "selector": "[id=\"_systemfield_email\"]",
+      "canonical": "basics.email",
+      "kind": "email",
+      "label": "Email",
+      "required": true,
+      "draft": "fill as basics.email = \"ada@example.com\""
+    },
+    {
+      "selector": "#f6322179-989d-459e-9cf2-78adb1bd61bd",
+      "canonical": "basics.phone",
+      "kind": "tel",
+      "label": "Phone",
+      "required": true,
+      "draft": "fill as basics.phone = \"+44 20 7946 0958\""
+    },
+    {
+      "selector": "input[name=\"smsConsent\"]",
+      "canonical": "none",
+      "kind": "radio_group",
+      "label": "SMS",
+      "draft": "abstain"
+    },
+    {
+      "selector": "input[name=\"whatsAppConsent\"]",
+      "canonical": "none",
+      "kind": "radio_group",
+      "label": "WhatsApp",
+      "draft": "abstain"
+    },
+    {
+      "selector": "div:nth-of-type(4) > div > input",
+      "canonical": "location.full",
+      "kind": "aria_combobox",
+      "label": "Where do you plan on working from (for payroll tax purposes)?",
+      "draft": "fill as location.full = \"London, Greater London, United Kingdom\""
+    },
+    {
+      "selector": "[id=\"_systemfield_resume\"]",
+      "canonical": "attachments.resume",
+      "kind": "file",
+      "label": "Resume",
+      "required": true,
+      "draft": "fill-amber as attachments.resume = \"ada-lovelace.pdf\""
+    },
+    {
+      "selector": "[id=\"318e24cb-67d3-44d7-909c-3d57c1edb9fc\"]",
+      "canonical": "links.linkedin",
+      "kind": "text",
+      "label": "LinkedIn Profile",
+      "required": true,
+      "draft": "fill as links.linkedin = \"https://linkedin.com/in/ada\""
+    }
+  ],
+  "reviewedBy": "first pass by Claude 2026-11-28, every field read against its label and the page markup; spot-check before trusting"
+}

@@ -1,0 +1,157 @@
+{
+  "url": "https://job-boards.greenhouse.io/figma/jobs/5807963004?gh_jid=5807963004",
+  "platform": "greenhouse",
+  "reviewed": false,
+  "fields": [
+    {
+      "selector": "#first_name",
+      "canonical": "basics.firstName",
+      "kind": "text",
+      "label": "First Name",
+      "required": true,
+      "draft": "fill as basics.firstName = \"Ada\""
+    },
+    {
+      "selector": "#last_name",
+      "canonical": "basics.lastName",
+      "kind": "text",
+      "label": "Last Name",
+      "required": true,
+      "draft": "fill as basics.lastName = \"Lovelace\""
+    },
+    {
+      "selector": "#email",
+      "canonical": "basics.email",
+      "kind": "text",
+      "label": "Email",
+      "required": true,
+      "draft": "fill as basics.email = \"ada@example.com\""
+    },
+    {
+      "selector": "#country",
+      "canonical": "location.country",
+      "kind": "aria_combobox",
+      "label": "Country",
+      "required": true,
+      "draft": "fill as location.country = \"United Kingdom\""
+    },
+    {
+      "selector": "#phone",
+      "canonical": "basics.phone",
+      "kind": "tel",
+      "label": "Phone",
+      "required": true,
+      "draft": "fill as basics.phone = \"+44 20 7946 0958\""
+    },
+    {
+      "selector": "#candidate-location",
+      "canonical": "location.full",
+      "kind": "aria_combobox",
+      "label": "Location (City)",
+      "required": true,
+      "draft": "fill as location.full = \"London, Greater London, United Kingdom\""
+    },
+    {
+      "selector": "#resume",
+      "canonical": "attachments.resume",
+      "kind": "file",
+      "label": "Resume/CV",
+      "draft": "fill-amber as attachments.resume = \"ada-lovelace.pdf\""
+    },
+    {
+      "selector": "#question_15459772004",
+      "canonical": "links.linkedin",
+      "kind": "text",
+      "label": "LinkedIn Profile",
+      "draft": "fill as links.linkedin = \"https://linkedin.com/in/ada\""
+    },
+    {
+      "selector": "#question_15459773004",
+      "canonical": "links.website",
+      "kind": "text",
+      "label": "Other Website",
+      "draft": "fill as links.website = \"https://ada.dev\""
+    },
+    {
+      "selector": "#question_15459774004",
+      "canonical": "?",
+      "kind": "textarea",
+      "label": "Why do you want to join Figma?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_19788052004",
+      "canonical": "?",
+      "kind": "aria_combobox",
+      "label": "Have you directly managed a team of software engineers?",
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_15459775004",
+      "canonical": "basics.pronouns",
+      "kind": "aria_combobox",
+      "label": "Pronouns",
+      "draft": "fill as basics.pronouns = \"she/her\""
+    },
+    {
+      "selector": "#question_15459776004",
+      "canonical": "?",
+      "kind": "textarea",
+      "label": "Additional Information",
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_15459777004",
+      "canonical": "location.full",
+      "kind": "text",
+      "label": "From where do you intend to work?",
+      "required": true,
+      "draft": "fill as location.full = \"London, Greater London, United Kingdom\""
+    },
+    {
+      "selector": "#question_15459778004",
+      "canonical": "?",
+      "kind": "text",
+      "label": "Preferred First Name",
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_15459779004",
+      "canonical": "preferences.workAuth",
+      "kind": "aria_combobox",
+      "label": "Are you authorized to work in the country for which you applied?",
+      "required": true,
+      "draft": "fill-amber as preferences.workAuth = \"Yes\""
+    },
+    {
+      "selector": "#question_15459780004",
+      "canonical": "?",
+      "kind": "aria_combobox",
+      "label": "Have you ever worked for Figma before, as an employee or a contractor/consultant?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#gender",
+      "canonical": "eeo.gender",
+      "kind": "aria_combobox",
+      "label": "Gender",
+      "draft": "fill-amber as eeo.gender = \"Prefer not to say\""
+    },
+    {
+      "selector": "#hispanic_ethnicity",
+      "canonical": "eeo.hispanic",
+      "kind": "aria_combobox",
+      "label": "Are you Hispanic/Latino?",
+      "draft": "fill-amber as eeo.hispanic = \"No\""
+    },
+    {
+      "selector": "#veteran_status",
+      "canonical": "eeo.veteran",
+      "kind": "aria_combobox",
+      "label": "Veteran Status",
+      "draft": "fill-amber as eeo.veteran = \"I am not a protected veteran\""
+    }
+  ]
+}
