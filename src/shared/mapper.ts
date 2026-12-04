@@ -123,6 +123,13 @@ function listsProfileCountry(sig: FieldSignal, ctx: MapperContext): boolean {
   return !!country && (sig.options?.length ?? 0) > 20 && sig.options!.some((o) => o.text.trim().toLowerCase() === country);
 }
 
+const GENERIC_FILE_LABEL =
+  /^(?:(?:choose|select|browse|upload|attach|add|drop)\b[\w\s,]*?(?:file|files|document|here)\b[\w\s,]*|)$/i;
+
+function isResumeWord(tokens: Set<string>): boolean {
+  return tokens.has("resume") || tokens.has("cv") || tokens.has("résumé");
+}
+
 export function mapField(sig: FieldSignal, ctx: MapperContext): FieldDecision {
   if (!sig.visible) return abstain(sig, "field not visible");
 
@@ -159,8 +166,17 @@ export function mapField(sig: FieldSignal, ctx: MapperContext): FieldDecision {
     const otherDoc = ["portfolio", "sample", "samples", "transcript", "transcripts", "photo", "headshot"]
       .some((w) => tokens.has(w));
     if (tokens.has("cover")) canonical = "attachments.coverLetter";
-    else if (!otherDoc && (tokens.has("resume") || tokens.has("cv") || tokens.has("résumé")))
-      canonical = "attachments.resume";
+    else if (!otherDoc && isResumeWord(tokens)) canonical = "attachments.resume";
+    // a dropzone labelled only "Choose a file or drop it here" under a
+    // "Resume" section title (SmartRecruiters): the heading names the file.
+    // Only a heading that names the résumé alone counts. "Easy Apply" (a
+    // résumé-parse upload that overwrites the form) and mixed headings don't.
+    if (!canonical && !otherDoc && GENERIC_FILE_LABEL.test(sig.label) && sig.sectionHeading) {
+      const h = tokenSet(sig.sectionHeading);
+      const mixed = ["cover", "portfolio", "sample", "samples", "transcript", "transcripts", "photo", "headshot", "apply"]
+        .some((w) => h.has(w));
+      if (!mixed && isResumeWord(h)) canonical = "attachments.resume";
+    }
     if (canonical) source = "lexicon";
   }
 

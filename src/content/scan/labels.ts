@@ -221,22 +221,64 @@ function rawLabelFor(el: Element): string {
   return "";
 }
 
-/** Nearest preceding h1–h4/[role=heading] in document order (PLAN.md §2.3.6). */
-export function sectionHeadingFor(
-  el: Element,
-  headings: { el: Element; text: string }[],
-): string | undefined {
+export interface HeadingIndex {
+  /** composed-tree visit order of every element (light DOM + open shadow roots) */
+  order: Map<Element, number>;
+  headings: { pos: number; text: string }[];
+}
+
+const HEADING_SELECTOR = "h1,h2,h3,h4,[role=heading],legend";
+
+/** Text as rendered: a <slot> contributes the light-DOM nodes assigned to it. */
+function composedText(node: Node): string {
+  if (node.nodeType === Node.TEXT_NODE) return node.textContent ?? "";
+  if (!(node instanceof Element)) return "";
+  if (node.localName === "slot") {
+    const assigned = (node as HTMLSlotElement).assignedNodes?.({ flatten: true }) ?? [];
+    const src = assigned.length > 0 ? assigned : Array.from(node.childNodes);
+    return src.map(composedText).join(" ");
+  }
+  return Array.from(node.childNodes).map(composedText).join(" ");
+}
+
+/**
+ * Headings in composed-tree order, so a field inside a web component still
+ * finds the section title above it, even when that title's <h3> lives in
+ * another component's shadow root with its text slotted in (SmartRecruiters'
+ * <spl-typography-title>). Visit order matches collectFields: host, then its
+ * shadow tree, then its light children.
+ */
+export function collectHeadings(root: Document | ShadowRoot): HeadingIndex {
+  const order = new Map<Element, number>();
+  const headings: { pos: number; text: string }[] = [];
+  let pos = 0;
+  const visit = (scope: Document | ShadowRoot): void => {
+    const doc = (scope as ShadowRoot).ownerDocument ?? (scope as Document);
+    const walker = doc.createTreeWalker(scope as Node, NodeFilter.SHOW_ELEMENT);
+    let node = walker.nextNode() as Element | null;
+    while (node) {
+      order.set(node, pos++);
+      if (node.matches(HEADING_SELECTOR)) {
+        const text = clean(composedText(node)).slice(0, MAX_LABEL);
+        if (text) headings.push({ pos: order.get(node)!, text });
+      }
+      const sr = (node as HTMLElement).shadowRoot;
+      if (sr) visit(sr);
+      node = walker.nextNode() as Element | null;
+    }
+  };
+  visit(root);
+  return { order, headings };
+}
+
+/** Nearest preceding heading in composed-tree order (PLAN.md §2.3.6). */
+export function sectionHeadingFor(el: Element, index: HeadingIndex): string | undefined {
+  const at = index.order.get(el);
+  if (at === undefined) return undefined;
   let best: string | undefined;
-  for (const h of headings) {
-    const pos = h.el.compareDocumentPosition(el);
-    if (pos & Node.DOCUMENT_POSITION_FOLLOWING) best = h.text;
+  for (const h of index.headings) {
+    if (h.pos < at) best = h.text;
     else break;
   }
   return best;
-}
-
-export function collectHeadings(root: Document | ShadowRoot): { el: Element; text: string }[] {
-  return Array.from(root.querySelectorAll("h1,h2,h3,h4,[role=heading],legend"))
-    .map((el) => ({ el, text: clean(el.textContent).slice(0, MAX_LABEL) }))
-    .filter((h) => h.text.length > 0);
 }
