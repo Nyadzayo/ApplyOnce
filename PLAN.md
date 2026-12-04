@@ -640,3 +640,59 @@ Scope, in order:
        guard, off the accuracy path (5.0f).
 
 New approved dependency for 4: onnxruntime-web.
+
+## Part 10 — Phase 1: universal page extraction hardening (2026-12-04)
+
+Owner decision (2026-12-04): before the UI redesign, harden extraction and
+form resolution on the v0.3 engine. Branch `feat/phase1-universal-extraction`.
+Every item below shipped with a fixture/test proving it and left the
+form-fill evals unchanged (precision 1.000, coverage 0.994 / 0.966).
+
+1. **Job posting extraction** (`src/shared/job-posting.ts` pure resolver,
+   `src/content/extract/job-posting.ts` DOM collector). Field by field,
+   strongest source first: JSON-LD `JobPosting` (top-level arrays, `@graph`,
+   `mainEntity`) → Microdata → a visible h1/h2 the page title contains →
+   title / og:title parsing. Weak sources need a second agreeing signal: a
+   heading matching the URL's company slug is not the role; a site name or a
+   bare "<Company> Careers" title counts only when the URL agrees; ATS-branded
+   site names ("Rippling Recruiting") never count. Unsure → undefined.
+   JSON-LD descriptions are stripped as strings (no DOM parsing of page
+   content). Feeds the `{company}`/`{role}` template context (structured
+   first, `parseJobPageTitle` fallback, which now also reads Ashby's
+   "Role @ Company") and job history (`role`, `company`, `location`).
+   Eval: `evals/job-posting-eval.test.ts` against
+   `fixtures/job-posting-golden.json` (30 real pages, hand-verified): role
+   0.828 → 1.000 precision, company 0.926 → 1.000. Caveat: tuned on both
+   capture sets, so `real-heldout` is no longer held out for this feature;
+   capture new pages before trusting the number further.
+2. **Tree-scoped id references** (§2.1 amendment). `aria-labelledby`,
+   `<label for>`, `aria-controls`, `aria-activedescendant` resolve in the
+   element's own tree (document or shadow root) via `idScope()`/`byId()`;
+   widget option search tries the control's tree, then the document.
+3. **Visibility gate** (§2.4 amendment). With layout: `checkVisibility`
+   (`checkVisibilityCSS`, `visibilityProperty`: all ancestors plus
+   content-visibility, i.e. `hidden="until-found"` and closed `<details>`).
+   Plain text boxes only: transparent, clipped (visually-hidden utility),
+   off the page, or < 4px² are bot traps. Words that call a field a trap
+   (labels, aria-label, placeholder, aria-describedby) reject it; "leave
+   blank if none" deliberately does not. **Not ancestor opacity**: real forms
+   live in `opacity:0` scroll-reveal sections and keep answers in
+   `opacity:0`, 0×0 native selects/radios behind styled twins
+   (recruitee-bunq). Verified in Chromium: 6/6 trap kinds rejected, 6/6
+   legitimate hidden stores kept, 0 changes across 615 real-page fields.
+4. **SPA navigations** (§2.5 amendment). The widget listens to the
+   Navigation API's `navigate` (fires in the isolated world for the page's
+   own pushState/replaceState/traversal; verified in Chromium), falling back
+   to popstate + a 1s URL check (Firefox < 147). Re-detects when nothing was
+   detected yet or the offered form left the DOM; keeps the widget when the
+   form is still connected (query-only rewrites), so fill + undo survive.
+5. **No submit from a filler click** (rule 1). A typeless `<button>` is a
+   submit button (all 22 Ashby yes/no buttons) and `click()` fires `submit`
+   synchronously. `clickWithoutSubmit()` scopes a capture `submit` canceller
+   to the element's tree for that one click; user submits are untouched.
+
+**Open (needs owner decision): label precedence vs W3C AccName.** §2.3 puts
+`el.labels` before `aria-labelledby`; AccName 1.2 computes `aria-labelledby`
+first. Changing it alters labels on pages that set both, and fill precision
+is already 1.000 on the corpus, so it stays as specified until a fixture
+shows a page where the current order picks the wrong question.
