@@ -160,7 +160,10 @@ describe.each(REAL_SETS.map((dir) => [basename(dir), dir]))("real forms eval: %s
       }
     }
     expect(reviewed.length + pending.length).toBeGreaterThan(0);
-  });
+    // scans every captured page under jsdom: 3.5–5.2 s measured on one
+    // machine, so vitest's 5 s default made it flaky (same budget as the
+    // other corpus evals)
+  }, 120000);
 
   for (const mode of ["adapter", "generic"] as const) {
     it(`gates (${mode}): precision >= ${GATES.precision}, coverage >= ${GATES.coverage}, detection >= ${GATES.detection}`, () => {
