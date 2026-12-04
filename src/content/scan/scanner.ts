@@ -308,7 +308,45 @@ function isVisible(el: Element, assumeLayout: boolean): boolean {
       return el instanceof HTMLInputElement && el.type === "file";
     }
   }
+  if (!assumeLayout && win) {
+    const file = el instanceof HTMLInputElement && el.type === "file";
+    // every ancestor (not just 6 levels) and content-visibility:hidden
+    // (hidden="until-found", closed <details>). Not opacity: real forms sit
+    // in opacity:0 scroll-reveal sections and keep answers in opacity:0
+    // native selects/radios behind styled twins (recruitee-bunq).
+    const he = el as HTMLElement;
+    if (!file && typeof he.checkVisibility === "function" && !he.checkVisibility({ checkVisibilityCSS: true, visibilityProperty: true })) {
+      return false;
+    }
+    if (isPlainTextBox(el) && looksLikeHiddenTextTrap(el, win)) return false;
+  }
   return true;
+}
+
+const TEXT_BOX_TYPES = new Set(["text", "email", "tel", "url", "search", "number", ""]);
+
+/** A box a person types into directly: never the store behind a custom widget. */
+function isPlainTextBox(el: Element): boolean {
+  const textBox = el instanceof HTMLTextAreaElement || (el instanceof HTMLInputElement && TEXT_BOX_TYPES.has(el.type.toLowerCase()));
+  if (!textBox) return false;
+  if (el.hasAttribute("role") || el.hasAttribute("aria-autocomplete") || el.hasAttribute("aria-haspopup")) return false;
+  return !el.closest("[role=combobox], [role=listbox], [role=searchbox], [role=spinbutton]");
+}
+
+/**
+ * Bot traps a person can't see or reach: a transparent text box, a clipped
+ * one (visually-hidden utility), one placed off the page (left:-9999px), or
+ * one shrunk to nothing (1px / 0×0). Only
+ * plain text boxes: those never legitimately hide (PLAN.md §2.4).
+ */
+function looksLikeHiddenTextTrap(el: Element, win: Window): boolean {
+  const cs = win.getComputedStyle(el);
+  if (cs.opacity === "0") return true;
+  // the visually-hidden utility: clip-path: inset(50%), or legacy clip: rect(0 0 0 0)
+  if (/inset\(\s*50%/.test(cs.clipPath) || /^rect\(\s*[01]px,?\s*[01]px,?\s*[01]px,?\s*[01]px\s*\)$/.test(cs.clip)) return true;
+  const r = el.getBoundingClientRect();
+  if (r.right + win.scrollX <= 0 || r.bottom + win.scrollY <= 0) return true;
+  return r.width * r.height < 4;
 }
 
 function formKeyOf(el: HTMLInputElement): string {
@@ -367,8 +405,15 @@ function groupLabel(members: HTMLInputElement[]): { label: string; fromLegend: b
  * an application flagged as spam (Recruitee's "Website" honeypot).
  */
 const TRAP_RE = /honey|hpot|bot[-_]?(trap|check|field)|leave[-_ ]?(this[-_ ]?)?(blank|empty)/i;
+/**
+ * What a trap tells people in words. Deliberately narrow: "leave blank if
+ * none" is a real instruction on real questions, so it is not here.
+ */
+const TRAP_TEXT_RE =
+  /\b(honey ?pot|bot (trap|check)|spam (trap|check|protection|prevention)|anti-?spam field|(if|unless) you are (a )?human|humans? (should|must|please)? ?(leave|do not|don.t)|do not (fill|complete|answer) (in )?this (field|box|question)|not a real (question|field)|leave this (field |box )?(blank|empty)(,|\.)? ?(it|this) is (for|a) (bots?|spam))\b/i;
 export function isTrapField(el: Element): boolean {
   if (TRAP_RE.test(`${el.id} ${el.getAttribute("name") ?? ""} ${el.className}`)) return true;
+  if (TRAP_TEXT_RE.test(trapText(el))) return true;
   const textLike = el instanceof HTMLInputElement && !["radio", "checkbox", "file"].includes(el.type);
   if (textLike && el.getAttribute("tabindex") === "-1") {
     // a text box nobody can tab to, inside something hidden from assistive tech
@@ -376,6 +421,20 @@ export function isTrapField(el: Element): boolean {
     for (let i = 0; cur && i < 3; i++, cur = cur.parentElement) if (cur.getAttribute("aria-hidden") === "true") return true;
   }
   return false;
+}
+
+/** The words a person would read about a field: its labels, aria-label, placeholder, description. */
+function trapText(el: Element): string {
+  const labels = (el as HTMLInputElement).labels;
+  const describedBy = (el.getAttribute("aria-describedby") ?? "").split(/\s+/).filter(Boolean);
+  return [
+    ...(labels ? Array.from(labels, (l) => l.textContent ?? "") : []),
+    el.getAttribute("aria-label") ?? "",
+    el.getAttribute("placeholder") ?? "",
+    ...describedBy.map((id) => byId(el, id)?.textContent ?? ""),
+  ]
+    .join(" ")
+    .replace(/\s+/g, " ");
 }
 
 const nodeKeys = new WeakMap<Element, number>();
