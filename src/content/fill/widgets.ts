@@ -1,12 +1,24 @@
 import { sameMeaning, normalizeLabel } from "@shared/normalize";
 import { setNativeValue, afterTwoFrames } from "./native";
+import { byId, idScope } from "../dom-utils";
 
 // Custom-widget playbook (PLAN.md §4.3). Every action is retry-once, verify,
 // else downgrade to review. Never loop.
 
 const MENU_TIMEOUT_MS = 1500;
 
-function findOption(doc: Document, desired: string): HTMLElement | null {
+/**
+ * The option to click. Searched in the control's own tree first (a combobox
+ * inside a shadow root renders its menu there), then the document (menus
+ * portaled to <body>). For ordinary page controls both are the document.
+ */
+function findOption(control: Element, desired: string): HTMLElement | null {
+  const scope = idScope(control);
+  const doc = control.ownerDocument;
+  return findOptionIn(scope, desired) ?? (scope === doc ? null : findOptionIn(doc, desired));
+}
+
+function findOptionIn(doc: Document | ShadowRoot, desired: string): HTMLElement | null {
   const options = Array.from(doc.querySelectorAll<HTMLElement>("[role=option]"));
   const exact = options.find((o) => sameMeaning(o.textContent ?? "", desired));
   if (exact) return exact;
@@ -80,7 +92,7 @@ export async function fillReactSelect(
     );
     input.focus();
     setNativeValue(input, desired);
-    const option = await waitFor(() => findOption(input.ownerDocument, desired), MENU_TIMEOUT_MS);
+    const option = await waitFor(() => findOption(input, desired), MENU_TIMEOUT_MS);
     if (!option) return { ok: false, verified: false, error: "no matching option appeared" };
     option.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true }));
     option.click();
@@ -106,7 +118,7 @@ export async function fillAriaCombobox(
     input.focus();
     input.click();
     setNativeValue(input, desired);
-    const option = await waitFor(() => findOption(input.ownerDocument, desired), MENU_TIMEOUT_MS);
+    const option = await waitFor(() => findOption(input, desired), MENU_TIMEOUT_MS);
     if (!option) return { ok: false, verified: false, error: "no matching option appeared" };
     option.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
     pressKey(input, "ArrowDown");
@@ -129,7 +141,7 @@ export async function fillAriaListbox(
   desired: string,
 ): Promise<WidgetResult> {
   trigger.click();
-  const option = await waitFor(() => findOption(trigger.ownerDocument, desired), MENU_TIMEOUT_MS);
+  const option = await waitFor(() => findOption(trigger, desired), MENU_TIMEOUT_MS);
   if (!option) return { ok: false, verified: false, error: "no matching option appeared" };
   option.click();
   await afterTwoFrames();
@@ -150,7 +162,7 @@ function verifyComboValue(input: HTMLInputElement, desired: string): boolean {
   if (rendered.includes(nd)) return true;
   const active = input.getAttribute("aria-activedescendant");
   if (active) {
-    const activeEl = input.ownerDocument.getElementById(active);
+    const activeEl = byId(input, active);
     if (activeEl && sameMeaning(activeEl.textContent ?? "", desired)) return true;
   }
   return false;

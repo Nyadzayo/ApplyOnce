@@ -1,5 +1,5 @@
 import type { LabelSource } from "@shared/types";
-import { cssEscape } from "../dom-utils";
+import { byId, cssEscape, idScope } from "../dom-utils";
 
 // Accessible-name extraction (PLAN.md §2.3). Priority:
 // el.labels/<label for> → aria-labelledby → aria-label → placeholder →
@@ -41,7 +41,7 @@ export function extractLabel(el: Element): LabelResult {
     if (group) return { label: group, source: "aria-labelledby" };
     // the wrapping <label aria-labelledby> names the field (Rippling)
     const by = el.closest("label")?.getAttribute("aria-labelledby");
-    const named = by ? by.split(/\s+/).map((id) => clean(el.ownerDocument.getElementById(id)?.textContent)).filter(Boolean).join(" ") : "";
+    const named = by ? by.split(/\s+/).map((id) => clean(byId(el, id)?.textContent)).filter(Boolean).join(" ") : "";
     if (named && !GENERIC_UPLOAD.test(named)) return { label: stripRequiredMarkers(named), source: "aria-labelledby" };
     const near = geometricLabel(el.closest("label") ?? el);
     if (near && !GENERIC_UPLOAD.test(near)) return { label: near, source: "geometric" };
@@ -56,7 +56,7 @@ function groupName(el: Element): string {
     if (!cur.matches("[role=group], fieldset")) continue;
     const by = cur.getAttribute("aria-labelledby");
     const t = by
-      ? by.split(/\s+/).map((id) => clean(el.ownerDocument.getElementById(id)?.textContent)).filter(Boolean).join(" ")
+      ? by.split(/\s+/).map((id) => clean(byId(el, id)?.textContent)).filter(Boolean).join(" ")
       : clean(cur.getAttribute("aria-label")) || clean(cur.querySelector(":scope > legend")?.textContent);
     if (t) return stripRequiredMarkers(t);
   }
@@ -72,7 +72,7 @@ function extractLabelCore(el: Element): LabelResult {
   }
   const id = el.getAttribute("id");
   if (id) {
-    const forLabel = el.ownerDocument.querySelector(`label[for="${cssEscape(id)}"]`);
+    const forLabel = idScope(el).querySelector(`label[for="${cssEscape(id)}"]`);
     const t = stripRequiredMarkers(labelText(forLabel));
     if (t) return { label: t, source: "label-for" };
   }
@@ -80,7 +80,7 @@ function extractLabelCore(el: Element): LabelResult {
   // 1b. <label for> naming the control by its name attribute (Ashby's yes/no)
   const name = el.getAttribute("name");
   if (name) {
-    const t = stripRequiredMarkers(clean(el.ownerDocument.querySelector(`label[for="${cssEscape(name)}"]`)?.textContent));
+    const t = stripRequiredMarkers(clean(idScope(el).querySelector(`label[for="${cssEscape(name)}"]`)?.textContent));
     if (t) return { label: t, source: "label-for" };
   }
   // 2. aria-labelledby
@@ -88,7 +88,7 @@ function extractLabelCore(el: Element): LabelResult {
   if (labelledBy) {
     const text = labelledBy
       .split(/\s+/)
-      .map((ref) => clean(el.ownerDocument.getElementById(ref)?.textContent))
+      .map((ref) => clean(byId(el, ref)?.textContent))
       .filter(Boolean)
       .join(" ");
     const t = stripRequiredMarkers(text);
@@ -153,7 +153,7 @@ function orphanLabel(el: Element): string {
     if (controls.length > 1) return "";
     const labels = [...node.querySelectorAll("label")].filter((l) => {
       const target = l.getAttribute("for");
-      const pointed = target ? el.ownerDocument.getElementById(target) : null;
+      const pointed = target ? byId(el, target) : null;
       return (!pointed || pointed === el) && !l.querySelector(CONTROL_SELECTOR);
     });
     if (labels.length === 1) {
@@ -215,7 +215,7 @@ function rawLabelFor(el: Element): string {
   const id = el.getAttribute("id");
   if (id) {
     return clean(
-      el.ownerDocument.querySelector(`label[for="${cssEscape(id)}"]`)?.textContent,
+      idScope(el).querySelector(`label[for="${cssEscape(id)}"]`)?.textContent,
     );
   }
   return "";

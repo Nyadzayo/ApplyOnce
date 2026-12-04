@@ -1,7 +1,7 @@
 import type { AtsId, FieldKind, FieldOption, FieldSignal, WidgetHint } from "@shared/types";
 import { collectFields, querySelectorDeep } from "./traverse";
 import { collectHeadings, extractLabel, isRequired, sectionHeadingFor } from "./labels";
-import { cssEscape } from "../dom-utils";
+import { byId, cssEscape, idScope } from "../dom-utils";
 
 // The scanner (PLAN.md Phase 2): DOM in, FieldSignal[] out. Also maintains a
 // ref → element registry so the filler doesn't depend on selector stability
@@ -241,7 +241,7 @@ function optionsOf(el: Element, kind: FieldKind): FieldOption[] | undefined {
   if (kind === "aria_listbox" || kind === "aria_combobox") {
     // options may not be rendered until opened; capture what exists
     const listboxId = el.getAttribute("aria-controls") ?? el.getAttribute("aria-owns");
-    const listbox = listboxId ? el.ownerDocument.getElementById(listboxId) : el;
+    const listbox = listboxId ? byId(el, listboxId) : el;
     const opts = listbox
       ? Array.from(listbox.querySelectorAll("[role=option]")).map((o) => ({
           value: o.getAttribute("data-value") ?? (o.textContent ?? "").trim(),
@@ -328,7 +328,7 @@ const squash = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").
  */
 function groupLabel(members: HTMLInputElement[]): { label: string; fromLegend: boolean } {
   const first = members[0]!;
-  const doc = first.ownerDocument;
+  const doc = idScope(first);
   const group = first.closest("fieldset, [role=radiogroup], [role=group]");
   if (group && members.every((m) => group.contains(m))) {
     const by = group.getAttribute("aria-labelledby");
