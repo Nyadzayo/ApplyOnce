@@ -4,7 +4,8 @@ import { formatDateForInput } from "./normalize";
 import { dialForCountry, dialFromPhone } from "./geo";
 
 // Resolves a canonical key to a concrete value from the profile.
-// Un-indexed work.* / education.* keys map to the most recent entry (v1).
+// work.* / education.* keys resolve against entry `entryIndex` (0 = most
+// recent); un-indexed keys use the most recent entry.
 
 export interface ResolvedValue {
   text: string;
@@ -31,12 +32,13 @@ export function isDateKey(key: CanonicalKey): boolean {
 export function resolveProfileValue(
   key: CanonicalKey,
   profile: CandidateProfile,
+  entryIndex = 0,
 ): ResolvedValue | null {
   const t = (text: string, fromExplicitSetting = false): ResolvedValue | null =>
     text.trim() ? { text: text.trim(), fromExplicitSetting } : null;
 
-  const work = profile.work[0];
-  const edu = profile.education[0];
+  const work = profile.work[entryIndex];
+  const edu = profile.education[entryIndex];
   const ex = profile.explicit;
 
   switch (key) {

@@ -1,6 +1,6 @@
 import type { AtsId, FieldKind, FieldOption, FieldSignal, WidgetHint } from "@shared/types";
 import { collectFields, querySelectorDeep } from "./traverse";
-import { collectHeadings, extractLabel, isRequired, sectionHeadingFor } from "./labels";
+import { collectHeadings, extractLabel, isRequired, sectionHeadingFor, type HeadingIndex } from "./labels";
 import { byId, cssEscape, idScope } from "../dom-utils";
 
 // The scanner (PLAN.md Phase 2): DOM in, FieldSignal[] out. Also maintains a
@@ -117,7 +117,7 @@ export function scanDocument(doc: Document, opts: ScanOptions): ScanOutput {
 function signalForElement(
   el: Element,
   opts: ScanOptions,
-  headings: { el: Element; text: string }[],
+  headings: HeadingIndex,
   ref: string,
 ): FieldSignal | null {
   const kind = kindOf(el);
@@ -156,7 +156,7 @@ function signalForGroup(
   groupKey: string,
   kind: "radio_group" | "multiselect",
   opts: ScanOptions,
-  headings: { el: Element; text: string }[],
+  headings: HeadingIndex,
   ref: string,
 ): FieldSignal {
   const first = radios[0]!;

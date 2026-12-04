@@ -79,6 +79,12 @@ export const FieldSignal = z.object({
   /** file inputs: the accept attribute */
   accept: z.string().optional(),
   maxLength: z.number().optional(),
+  /**
+   * Repeated work/education entries: which profile entry (0 = most recent)
+   * this field belongs to. Set by the repeater when it adds entries.
+   * Absent = entry 0.
+   */
+  entryIndex: z.number().int().min(0).max(19).optional(),
 });
 export type FieldSignal = z.infer<typeof FieldSignal>;
 

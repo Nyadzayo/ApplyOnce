@@ -1,5 +1,5 @@
 import type { AtsId, FieldSignal } from "@shared/types";
-import type { AutoDecisionsResponse, FilePrepResponse } from "@shared/messages";
+import type { AutoDecisionsResponse, FilePrepResponse, RepeaterPlanResponse } from "@shared/messages";
 import { b64encode } from "@shared/messages";
 import { mapFields } from "@shared/mapper";
 import {
@@ -65,6 +65,23 @@ export async function computeDecisions(
       return { enabled: true, locked: true, decisions: [] };
     }
     throw e;
+  }
+}
+
+export async function repeaterPlan(): Promise<RepeaterPlanResponse> {
+  const off: RepeaterPlanResponse = { enabled: false, work: [], education: [] };
+  const settings = await getSettings();
+  if (!settings.autoDetect) return off;
+  if (settings.passphraseEnabled && !isUnlocked() && !(await restoreSessionKey())) return off;
+  try {
+    const profile = await loadProfile();
+    return {
+      enabled: true,
+      work: profile.work.slice(0, 20).map((w) => ({ title: w.title, company: w.company })),
+      education: profile.education.slice(0, 20).map((e) => ({ school: e.school, degree: e.degree })),
+    };
+  } catch {
+    return off;
   }
 }
 

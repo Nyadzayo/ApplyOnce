@@ -2,7 +2,7 @@ import { parseMsg, type Msg } from "@shared/messages";
 import { getSettings } from "@storage/vault";
 import { ensureOffscreen, offscreenRequest } from "./offscreen-bridge";
 import { createJob, updateJob } from "./jobs";
-import { computeDecisions, prepareFiles } from "./mapping";
+import { computeDecisions, prepareFiles, repeaterPlan } from "./mapping";
 import { appendFillLog } from "@storage/filllog";
 import { getJob, setStatusByUrl, upsertJob } from "@storage/history";
 import { pageContextFrom } from "@shared/job-posting";
@@ -304,6 +304,18 @@ chrome.runtime.onMessage.addListener((raw, _sender, sendResponse) => {
           sendResponse({ enabled: false, locked: false, decisions: [] });
         }
       })();
+      return true;
+    }
+    case "REPEATER_PLAN": {
+      void repeaterPlan()
+        .then(sendResponse)
+        .catch(() => sendResponse({ enabled: false, work: [], education: [] }));
+      return true;
+    }
+    case "MAP_SIGNALS": {
+      void computeDecisions(msg.ats, msg.signals)
+        .then(sendResponse)
+        .catch(() => sendResponse({ enabled: false, locked: false, decisions: [] }));
       return true;
     }
     case "WIDGET_FILL_PREP": {

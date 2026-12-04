@@ -30,6 +30,8 @@ export interface FillerDeps {
 // "receipt" that makes one-click undo possible. Per frame, in memory.
 interface PriorState {
   inst: FillInstruction;
+  /** the element written to; refs repeat across scans, so undo prefers this */
+  el?: Element;
   prior:
     | { type: "text"; value: string }
     | { type: "select"; value: string }
@@ -96,16 +98,18 @@ function capturePrior(inst: FillInstruction, el: Element): PriorState | null {
 export async function executeInstructions(
   instructions: FillInstruction[],
   deps: FillerDeps,
+  opts: { appendUndo?: boolean } = {},
 ): Promise<FillOutcome[]> {
   const outcomes: FillOutcome[] = [];
   deps.pauseObserver();
-  lastFill = [];
+  // the repeater fills in several passes; undo must restore all of them
+  if (!opts.appendUndo) lastFill = [];
   try {
     for (const inst of instructions) {
       const target = locate(inst, deps);
       if (target) {
         const prior = capturePrior(inst, target);
-        if (prior) lastFill.push(prior);
+        if (prior) lastFill.push({ ...prior, el: target });
       }
       const outcome = await executeOne(inst, deps);
       outcomes.push(outcome);
@@ -129,8 +133,8 @@ export async function undoLastFill(deps: FillerDeps): Promise<number> {
   let restored = 0;
   deps.pauseObserver();
   try {
-    for (const { inst, prior } of lastFill) {
-      const el = locate(inst, deps);
+    for (const { inst, prior, el: written } of lastFill) {
+      const el = written?.isConnected ? written : locate(inst, deps);
       if (!el) continue;
       switch (prior.type) {
         case "text":
