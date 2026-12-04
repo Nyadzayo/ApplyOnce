@@ -1,0 +1,192 @@
+{
+  "url": "https://job-boards.greenhouse.io/discord/jobs/8907804002",
+  "platform": "greenhouse",
+  "reviewed": false,
+  "fields": [
+    {
+      "selector": "#first_name",
+      "canonical": "basics.firstName",
+      "kind": "text",
+      "label": "First Name",
+      "required": true,
+      "draft": "fill as basics.firstName = \"Ada\""
+    },
+    {
+      "selector": "#last_name",
+      "canonical": "basics.lastName",
+      "kind": "text",
+      "label": "Last Name",
+      "required": true,
+      "draft": "fill as basics.lastName = \"Lovelace\""
+    },
+    {
+      "selector": "#email",
+      "canonical": "basics.email",
+      "kind": "text",
+      "label": "Email",
+      "required": true,
+      "draft": "fill as basics.email = \"ada@example.com\""
+    },
+    {
+      "selector": "#country",
+      "canonical": "location.country",
+      "kind": "aria_combobox",
+      "label": "Country",
+      "required": true,
+      "draft": "fill as location.country = \"United Kingdom\""
+    },
+    {
+      "selector": "#phone",
+      "canonical": "basics.phone",
+      "kind": "tel",
+      "label": "Phone",
+      "required": true,
+      "draft": "fill as basics.phone = \"+44 20 7946 0958\""
+    },
+    {
+      "selector": "#candidate-location",
+      "canonical": "location.full",
+      "kind": "aria_combobox",
+      "label": "Location (City)",
+      "required": true,
+      "draft": "fill as location.full = \"London, Greater London, United Kingdom\""
+    },
+    {
+      "selector": "#resume",
+      "canonical": "attachments.resume",
+      "kind": "file",
+      "label": "Resume/CV",
+      "draft": "fill-amber as attachments.resume = \"ada-lovelace.pdf\""
+    },
+    {
+      "selector": "#cover_letter",
+      "canonical": "attachments.coverLetter",
+      "kind": "file",
+      "label": "Cover Letter",
+      "draft": "fill-amber as attachments.coverLetter = \"cover.pdf\""
+    },
+    {
+      "selector": "#question_38917983002",
+      "canonical": "?",
+      "kind": "textarea",
+      "label": "Why do you want to work at Discord?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_39123289002",
+      "canonical": "?",
+      "kind": "text",
+      "label": "What's your Discord username?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_38917984002",
+      "canonical": "links.linkedin",
+      "kind": "text",
+      "label": "LinkedIn Profile",
+      "required": true,
+      "draft": "fill as links.linkedin = \"https://linkedin.com/in/ada\""
+    },
+    {
+      "selector": "#question_38917985002",
+      "canonical": "links.website",
+      "kind": "text",
+      "label": "Website",
+      "draft": "fill as links.website = \"https://ada.dev\""
+    },
+    {
+      "selector": "#question_38917986002",
+      "canonical": "?",
+      "kind": "text",
+      "label": "How did you hear about this job?",
+      "draft": "abstain as preferences.howHeard"
+    },
+    {
+      "selector": "#question_38917987002",
+      "canonical": "preferences.workAuth",
+      "kind": "aria_combobox",
+      "label": "Are you legally authorized to work in the United States for our Company?",
+      "required": true,
+      "draft": "fill-amber as preferences.workAuth = \"Yes\""
+    },
+    {
+      "selector": "#question_38917988002",
+      "canonical": "?",
+      "kind": "aria_combobox",
+      "label": "Are you currently located in the US?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_38917989002",
+      "canonical": "preferences.relocation",
+      "kind": "aria_combobox",
+      "label": "Are you currently based in or willing to relocate to the Bay Area for this position?",
+      "required": true,
+      "draft": "fill as preferences.relocation = \"Yes\""
+    },
+    {
+      "selector": "[id=\"4033064002\"]",
+      "canonical": "eeo.gender",
+      "kind": "aria_combobox",
+      "label": "Gender",
+      "required": true,
+      "draft": "fill-amber as eeo.gender = \"Prefer not to say\""
+    },
+    {
+      "selector": "[id=\"4033065002\"]",
+      "canonical": "eeo.race",
+      "kind": "aria_combobox",
+      "label": "Race and Ethnicity",
+      "required": true,
+      "draft": "fill-amber as eeo.race = \"Decline to self-identify\""
+    },
+    {
+      "selector": "[id=\"4033066002\"]",
+      "canonical": "eeo.veteran",
+      "kind": "aria_combobox",
+      "label": "Veteran Status",
+      "required": true,
+      "draft": "fill-amber as eeo.veteran = \"I am not a protected veteran\""
+    },
+    {
+      "selector": "[id=\"4033067002\"]",
+      "canonical": "eeo.disability",
+      "kind": "aria_combobox",
+      "label": "Disability Status",
+      "required": true,
+      "draft": "fill-amber as eeo.disability = \"No, I do not have a disability\""
+    },
+    {
+      "selector": "[id=\"4033068002\"]",
+      "canonical": "eeo.gender",
+      "kind": "aria_combobox",
+      "label": "Gender Identity",
+      "draft": "fill-amber as eeo.gender = \"Prefer not to say\""
+    },
+    {
+      "selector": "[id=\"4033069002\"]",
+      "canonical": "eeo.race",
+      "kind": "aria_combobox",
+      "label": "Race or Ethnicity",
+      "draft": "fill-amber as eeo.race = \"Decline to self-identify\""
+    },
+    {
+      "selector": "[id=\"4033070002\"]",
+      "canonical": "?",
+      "kind": "aria_combobox",
+      "label": "I consider myself a member of the LGBTQ+ community.",
+      "draft": "abstain"
+    },
+    {
+      "selector": "#gdpr_demographic_data_consent_given_1",
+      "canonical": "?",
+      "kind": "checkbox",
+      "label": "By checking this box, I consent to Discord collecting, storing, and processing my responses to the demographic data surveys above.",
+      "required": true,
+      "draft": "review"
+    }
+  ]
+}

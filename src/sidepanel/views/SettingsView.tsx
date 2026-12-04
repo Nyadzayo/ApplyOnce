@@ -306,6 +306,18 @@ export function SettingsView({ vault }: { vault: VaultHook }) {
         </label>
       </div>
       {note && <p className="ok">{note}</p>}
+
+      <h2>About</h2>
+      {/* OCRia-nano-1 Model License s4(b) and s7: credit, link, licence copy */}
+      <p className="hint">
+        Scanned resumes are read on your device by{" "}
+        <a href="https://huggingface.co/llamaindex/OCRia-nano-1" target="_blank" rel="noreferrer">OCRia-nano-1</a>{" "}
+        by LlamaIndex, Inc., unmodified, run by LiteParse (Apache-2.0). Its use
+        is subject to the{" "}
+        <a href={chrome.runtime.getURL("ocria/LICENSE")} target="_blank" rel="noreferrer">OCRia-nano-1 Model License</a>,
+        including the use restrictions in its Attachment A. This does not imply
+        endorsement by LlamaIndex.
+      </p>
     </div>
   );
 }

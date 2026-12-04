@@ -6,6 +6,7 @@ import { computeFramePath, detectBlockedAtsIframes } from "./frames";
 import { clearMarks } from "./highlighter";
 import { initAutoDetect, triggerShortcutFill } from "./widget";
 import { undoLastFill } from "./fill/filler";
+import { extractJobPosting } from "./extract/job-posting";
 
 // Content script entry. Injected programmatically with allFrames: true — this
 // module runs once per frame. It is the ONLY code that touches page DOM.
@@ -54,6 +55,7 @@ function main(): void {
       signals,
       blockedIframes: framePath === "top" ? detectBlockedAtsIframes(document) : [],
       closedShadowRoots,
+      ...(framePath === "top" ? { job: extractJobPosting(document, location.href, ats) } : {}),
     };
     void chrome.runtime.sendMessage(result);
   };

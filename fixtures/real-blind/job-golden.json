@@ -1,0 +1,95 @@
+{
+  "_doc": "BLIND answer key, written 2026-12-04 before these pages were captured or the extractor ran on them. role = the job title from the ATS's public API (Greenhouse boards-api, Lever postings API, Ashby posting-api); company = display name fixed by hand when the companies were chosen. Never edit to match extractor output.",
+  "real-blind/greenhouse-dropbox": {
+    "role": "APJ Communications Lead",
+    "company": "Dropbox"
+  },
+  "real-blind/greenhouse-robinhood": {
+    "role": "Accounts Receivable Operations Analyst",
+    "company": "Robinhood"
+  },
+  "real-blind/greenhouse-pinterest": {
+    "role": "Business Development, AI Product Partnerships",
+    "company": "Pinterest"
+  },
+  "real-blind/greenhouse-lyft": {
+    "role": "Accountant, Lease & Fleet",
+    "company": "Lyft"
+  },
+  "real-blind/greenhouse-instacart": {
+    "role": "Account Manager",
+    "company": "Instacart"
+  },
+  "real-blind/greenhouse-asana": {
+    "role": "Administrative Business Partner",
+    "company": "Asana"
+  },
+  "real-blind/greenhouse-gusto": {
+    "role": "Anti Money Laundering Investigations Manager",
+    "company": "Gusto"
+  },
+  "real-blind/greenhouse-squarespace": {
+    "role": "Accountant",
+    "company": "Squarespace"
+  },
+  "real-blind/greenhouse-twilio": {
+    "role": "Account Executive 4",
+    "company": "Twilio"
+  },
+  "real-blind/greenhouse-elastic": {
+    "role": "Account Executive Public Sector",
+    "company": "Elastic"
+  },
+  "real-blind/greenhouse-mongodb": {
+    "role": "2027 - AI and People Transformation Intern, NYC",
+    "company": "MongoDB"
+  },
+  "real-blind/greenhouse-okta": {
+    "role": "AE, Okta & Auth0",
+    "company": "Okta"
+  },
+  "real-blind/greenhouse-coursera": {
+    "role": "Account Director, K-12 Education ",
+    "company": "Coursera"
+  },
+  "real-blind/lever-wealthfront": {
+    "role": "Anti-Money Laundering Monitoring Analyst",
+    "company": "Wealthfront"
+  },
+  "real-blind/lever-matchgroup": {
+    "role": "Android Engineer III",
+    "company": "Match Group"
+  },
+  "real-blind/lever-outreach": {
+    "role": "Director of Product Strategy",
+    "company": "Outreach"
+  },
+  "real-blind/ashby-posthog": {
+    "role": " Technical Support Engineer",
+    "company": "PostHog"
+  },
+  "real-blind/ashby-harvey": {
+    "role": "Customer Success Manager, Mid Market, EMEA",
+    "company": "Harvey"
+  },
+  "real-blind/ashby-perplexity": {
+    "role": "Product Marketing Manager, Partnerships",
+    "company": "Perplexity"
+  },
+  "real-blind/ashby-modal": {
+    "role": "Member of Technical Staff - Systems",
+    "company": "Modal"
+  },
+  "real-blind/ashby-sierra": {
+    "role": "Enterprise Sales Engineer",
+    "company": "Sierra"
+  },
+  "real-blind/ashby-decagon": {
+    "role": "Enterprise Account Executive ",
+    "company": "Decagon"
+  },
+  "real-blind/ashby-mercor": {
+    "role": "Strategic Project Lead",
+    "company": "Mercor"
+  }
+}

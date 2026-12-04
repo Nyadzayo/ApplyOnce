@@ -27,6 +27,10 @@ export function parseJobPageTitle(title: string, ats: AtsId): PageContext {
   const gh = /^job application for (.+) at (.+)$/i.exec(t);
   if (gh) return { role: clean(gh[1]!), company: clean(gh[2]!) };
 
+  // Ashby: "<role> @ <company>" — the "@" is unambiguous, no role words needed
+  const atSign = /^([^@]+?)\s+@\s+([^@]+)$/.exec(t);
+  if (atSign) return { role: clean(atSign[1]!), company: clean(atSign[2]!) };
+
   // "<role> at <company>" (generic + several boards)
   const at = /^(.+?)\s+at\s+(.+)$/i.exec(t);
   if (at && ROLE_WORDS.test(at[1]!)) {

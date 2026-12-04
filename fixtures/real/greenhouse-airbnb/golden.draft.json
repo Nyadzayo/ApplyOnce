@@ -1,0 +1,152 @@
+{
+  "url": "https://job-boards.greenhouse.io/embed/job_app?for=airbnb",
+  "platform": "greenhouse",
+  "reviewed": false,
+  "fields": [
+    {
+      "selector": "#first_name",
+      "canonical": "basics.firstName",
+      "kind": "text",
+      "label": "First Name",
+      "required": true,
+      "draft": "fill as basics.firstName = \"Ada\""
+    },
+    {
+      "selector": "#last_name",
+      "canonical": "basics.lastName",
+      "kind": "text",
+      "label": "Last Name",
+      "required": true,
+      "draft": "fill as basics.lastName = \"Lovelace\""
+    },
+    {
+      "selector": "#email",
+      "canonical": "basics.email",
+      "kind": "text",
+      "label": "Email",
+      "required": true,
+      "draft": "fill as basics.email = \"ada@example.com\""
+    },
+    {
+      "selector": "#country",
+      "canonical": "location.country",
+      "kind": "aria_combobox",
+      "label": "Country",
+      "required": true,
+      "draft": "fill as location.country = \"United Kingdom\""
+    },
+    {
+      "selector": "#phone",
+      "canonical": "basics.phone",
+      "kind": "tel",
+      "label": "Phone",
+      "required": true,
+      "draft": "fill as basics.phone = \"+44 20 7946 0958\""
+    },
+    {
+      "selector": "#candidate-location",
+      "canonical": "location.full",
+      "kind": "aria_combobox",
+      "label": "Location (City)",
+      "required": true,
+      "draft": "fill as location.full = \"London, Greater London, United Kingdom\""
+    },
+    {
+      "selector": "#resume",
+      "canonical": "attachments.resume",
+      "kind": "file",
+      "label": "Resume/CV",
+      "draft": "fill-amber as attachments.resume = \"ada-lovelace.pdf\""
+    },
+    {
+      "selector": "#cover_letter",
+      "canonical": "attachments.coverLetter",
+      "kind": "file",
+      "label": "Cover Letter",
+      "draft": "fill-amber as attachments.coverLetter = \"cover.pdf\""
+    },
+    {
+      "selector": "#question_63936453",
+      "canonical": "links.linkedin",
+      "kind": "text",
+      "label": "LinkedIn Profile",
+      "draft": "fill as links.linkedin = \"https://linkedin.com/in/ada\""
+    },
+    {
+      "selector": "#question_63936454",
+      "canonical": "?",
+      "kind": "aria_combobox",
+      "label": "How did you hear about this job?",
+      "required": true,
+      "draft": "abstain as preferences.howHeard"
+    },
+    {
+      "selector": "[id=\"question_63936455[]_638873937\"]",
+      "canonical": "?",
+      "kind": "checkbox",
+      "label": "I decline to answer the following questions.",
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_63936456",
+      "canonical": "eeo.gender",
+      "kind": "aria_combobox",
+      "label": "Gender:",
+      "draft": "fill-amber as eeo.gender = \"Prefer not to say\""
+    },
+    {
+      "selector": "#question_63936457",
+      "canonical": "eeo.race",
+      "kind": "aria_combobox",
+      "label": "Race:",
+      "draft": "fill-amber as eeo.race = \"Decline to self-identify\""
+    },
+    {
+      "selector": "#question_63936458",
+      "canonical": "eeo.veteran",
+      "kind": "aria_combobox",
+      "label": "Veteran Status:",
+      "draft": "fill-amber as eeo.veteran = \"I am not a protected veteran\""
+    },
+    {
+      "selector": "#question_63936459",
+      "canonical": "preferences.workAuth",
+      "kind": "aria_combobox",
+      "label": "Are you legally authorized to work in the country where the job is located?",
+      "required": true,
+      "draft": "fill-amber as preferences.workAuth = \"Yes\""
+    },
+    {
+      "selector": "#question_63936460",
+      "canonical": "preferences.requiresSponsorship",
+      "kind": "aria_combobox",
+      "label": "Will you now or in the future require company sponsorship to retain or extend your work authorization in the country where the job is located?",
+      "required": true,
+      "draft": "fill-amber as preferences.requiresSponsorship = \"No\""
+    },
+    {
+      "selector": "#question_63936461",
+      "canonical": "?",
+      "kind": "aria_combobox",
+      "label": "Airbnb Candidate Privacy Policy",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_63936462",
+      "canonical": "?",
+      "kind": "aria_combobox",
+      "label": "Are you currently subject to any non-compete or non-solicitation agreement that would impact your ability to work at Airbnb or prevent you from accepting a job ",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_63936463",
+      "canonical": "?",
+      "kind": "aria_combobox",
+      "label": "Are you currently or have you ever worked for Airbnb in any capacity? This could include, but is not limited to, a full-time employee, intern, apprentice, or co",
+      "required": true,
+      "draft": "abstain"
+    }
+  ]
+}

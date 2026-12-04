@@ -64,6 +64,10 @@ const ALIAS_GROUPS: string[][] = [
     "decline to answer",
     "i dont wish to answer",
     "prefer not to disclose",
+    "choose not to disclose",
+    "choose not to answer",
+    "i prefer not to say",
+    "i prefer not to answer",
   ],
   ["male", "man"],
   ["female", "woman"],
@@ -80,12 +84,14 @@ const ALIAS_GROUPS: string[][] = [
     "i am not a veteran",
     "not a protected veteran",
     "no i am not a protected veteran",
+    "i do not identify as a veteran",
+    "i dont identify as a veteran",
   ],
   [
     "i dont wish to answer veteran",
     "i decline to self identify veteran",
   ],
-  ["no i do not have a disability", "no i dont have a disability or have a history record of having a disability"],
+  ["no i do not have a disability", "no i dont have a disability or have a history record of having a disability", "i do not identify as a person with a disability", "i do not identify as disabled"],
   ["yes i have a disability", "yes i have a disability or previously had a disability"],
 ];
 

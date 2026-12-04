@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "greenhouse-airtable",
+    "platform": "greenhouse",
+    "url": "https://job-boards.greenhouse.io/airtable/jobs/8937075002"
+  },
+  {
+    "slug": "greenhouse-vercel",
+    "platform": "greenhouse",
+    "url": "https://job-boards.greenhouse.io/vercel/jobs/6208037004"
+  },
+  {
+    "slug": "greenhouse-duolingo",
+    "platform": "greenhouse",
+    "url": "https://careers.duolingo.com/jobs/8927565002?gh_jid=8927565002"
+  },
+  {
+    "slug": "greenhouse-reddit",
+    "platform": "greenhouse",
+    "url": "https://job-boards.greenhouse.io/reddit/jobs/8263407"
+  },
+  {
+    "slug": "greenhouse-brex",
+    "platform": "greenhouse",
+    "url": "https://www.brex.com/careers/8153310002?gh_jid=8153310002"
+  },
+  {
+    "slug": "greenhouse-anthropic",
+    "platform": "greenhouse",
+    "url": "https://job-boards.greenhouse.io/anthropic/jobs/5437933008"
+  },
+  {
+    "slug": "lever-zoox",
+    "platform": "lever",
+    "url": "https://jobs.lever.co/zoox/5569d46e-0af8-4f07-93ea-b635c7403f7d/apply"
+  },
+  {
+    "slug": "lever-binance",
+    "platform": "lever",
+    "url": "https://jobs.lever.co/binance/da981b97-477a-4cd6-af88-797c6a7c0ea3/apply"
+  },
+  {
+    "slug": "lever-veeva",
+    "platform": "lever",
+    "url": "https://jobs.lever.co/veeva/10e38cd6-8edf-4019-8f66-8a94eb1ff26a/apply"
+  },
+  {
+    "slug": "ashby-vanta",
+    "platform": "ashby",
+    "url": "https://jobs.ashbyhq.com/vanta/b64b6e72-7c71-446f-b6ce-662330b910e8/application"
+  },
+  {
+    "slug": "ashby-supabase",
+    "platform": "ashby",
+    "url": "https://jobs.ashbyhq.com/supabase/47bcfdb8-b954-423e-8a9e-85256434575c/application"
+  },
+  {
+    "slug": "ashby-replit",
+    "platform": "ashby",
+    "url": "https://jobs.ashbyhq.com/replit/08062c98-b99a-4839-ab55-725fadc0c4da/application"
+  },
+  {
+    "slug": "ashby-elevenlabs",
+    "platform": "ashby",
+    "url": "https://jobs.ashbyhq.com/ElevenLabs/0ceda3d9-d02f-4daa-b9e6-c8d1ca1404bc/application"
+  },
+  {
+    "slug": "ashby-zapier",
+    "platform": "ashby",
+    "url": "https://jobs.ashbyhq.com/zapier/45b2c110-f8e0-497a-914c-72fddf447ed0/application"
+  },
+  {
+    "slug": "rippling-rippling",
+    "platform": "rippling",
+    "url": "https://ats.rippling.com/rippling/jobs/528f45e5-4c17-4fb7-affe-41e0c12c7c15"
+  },
+  {
+    "slug": "gem-gem",
+    "platform": "gem",
+    "url": "https://jobs.gem.com/gem/am9icG9zdDoxt66pB6mvVDH0kCIS4bLF"
+  }
+]

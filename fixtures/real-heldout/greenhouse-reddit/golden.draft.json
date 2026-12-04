@@ -1,0 +1,169 @@
+{
+  "url": "https://job-boards.greenhouse.io/reddit/jobs/8263407",
+  "platform": "greenhouse",
+  "reviewed": false,
+  "fields": [
+    {
+      "selector": "#first_name",
+      "canonical": "basics.firstName",
+      "kind": "text",
+      "label": "First Name",
+      "required": true,
+      "draft": "fill as basics.firstName = \"Ada\""
+    },
+    {
+      "selector": "#last_name",
+      "canonical": "basics.lastName",
+      "kind": "text",
+      "label": "Last Name",
+      "required": true,
+      "draft": "fill as basics.lastName = \"Lovelace\""
+    },
+    {
+      "selector": "#preferred_name",
+      "canonical": "?",
+      "kind": "text",
+      "label": "Preferred First Name",
+      "draft": "abstain"
+    },
+    {
+      "selector": "#email",
+      "canonical": "basics.email",
+      "kind": "text",
+      "label": "Email",
+      "required": true,
+      "draft": "fill as basics.email = \"ada@example.com\""
+    },
+    {
+      "selector": "#country",
+      "canonical": "location.country",
+      "kind": "aria_combobox",
+      "label": "Country",
+      "draft": "fill as location.country = \"United Kingdom\""
+    },
+    {
+      "selector": "#phone",
+      "canonical": "basics.phone",
+      "kind": "tel",
+      "label": "Phone",
+      "draft": "fill as basics.phone = \"+44 20 7946 0958\""
+    },
+    {
+      "selector": "#resume",
+      "canonical": "attachments.resume",
+      "kind": "file",
+      "label": "Resume/CV",
+      "draft": "fill-amber as attachments.resume = \"ada-lovelace.pdf\""
+    },
+    {
+      "selector": "#cover_letter",
+      "canonical": "attachments.coverLetter",
+      "kind": "file",
+      "label": "Cover Letter",
+      "draft": "fill-amber as attachments.coverLetter = \"cover.pdf\""
+    },
+    {
+      "selector": "#question_69699905",
+      "canonical": "links.linkedin",
+      "kind": "text",
+      "label": "LinkedIn Profile",
+      "draft": "fill as links.linkedin = \"https://linkedin.com/in/ada\""
+    },
+    {
+      "selector": "#question_69699906",
+      "canonical": "?",
+      "kind": "text",
+      "label": "How did you hear about this job?",
+      "required": true,
+      "draft": "abstain as preferences.howHeard"
+    },
+    {
+      "selector": "#question_69699907",
+      "canonical": "work.company",
+      "kind": "text",
+      "label": "Please provide the name of your current (or most recent) company",
+      "required": true,
+      "draft": "fill as work.company = \"Analytical Engines Ltd\""
+    },
+    {
+      "selector": "#question_69699908",
+      "canonical": "preferences.workAuth",
+      "kind": "aria_combobox",
+      "label": "Are you currently authorized to work in the U.S.?",
+      "required": true,
+      "draft": "fill-amber as preferences.workAuth = \"Yes\""
+    },
+    {
+      "selector": "#question_69699909",
+      "canonical": "preferences.requiresSponsorship",
+      "kind": "aria_combobox",
+      "label": "Do you now, or will you in the future, require immigration sponsorship to work at Reddit?",
+      "required": true,
+      "draft": "fill-amber as preferences.requiresSponsorship = \"No\""
+    },
+    {
+      "selector": "#question_69699910",
+      "canonical": "?",
+      "kind": "aria_combobox",
+      "label": "By selecting \"I agree,\" I understand that the information I have provided as part of this job application will be processed in accordance with Reddit's Candidat",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"430\"]",
+      "canonical": "eeo.gender",
+      "kind": "aria_combobox",
+      "label": "What gender identity do you most closely identify with?",
+      "required": true,
+      "draft": "fill-amber as eeo.gender = \"Prefer not to say\""
+    },
+    {
+      "selector": "[id=\"431\"]",
+      "canonical": "?",
+      "kind": "aria_combobox",
+      "label": "Are you a person of transgender experience?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"432\"]",
+      "canonical": "?",
+      "kind": "aria_combobox",
+      "label": "What sexual orientation do you most closely identify with?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"433\"]",
+      "canonical": "eeo.disability",
+      "kind": "aria_combobox",
+      "label": "Do you live with a disability (as outlined by the ADA)?",
+      "required": true,
+      "draft": "fill-amber as eeo.disability = \"No, I do not have a disability\""
+    },
+    {
+      "selector": "[id=\"434\"]",
+      "canonical": "eeo.veteran",
+      "kind": "aria_combobox",
+      "label": "Are you a veteran/have you served in the military?",
+      "required": true,
+      "draft": "fill-amber as eeo.veteran = \"I am not a protected veteran\""
+    },
+    {
+      "selector": "[id=\"436\"]",
+      "canonical": "?",
+      "kind": "aria_combobox",
+      "label": "Please select up to 2 ethnicities that you most closely identify with.",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#gdpr_demographic_data_consent_given_1",
+      "canonical": "?",
+      "kind": "checkbox",
+      "label": "By checking this box, I consent to Reddit collecting, storing, and processing my responses to the demographic data surveys above.",
+      "required": true,
+      "draft": "review"
+    }
+  ]
+}

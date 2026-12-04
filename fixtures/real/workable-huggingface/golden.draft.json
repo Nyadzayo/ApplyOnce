@@ -1,0 +1,137 @@
+{
+  "url": "https://apply.workable.com/huggingface/j/2F83B48969/apply/",
+  "platform": "workable",
+  "reviewed": false,
+  "fields": [
+    {
+      "selector": "#firstname",
+      "canonical": "basics.firstName",
+      "kind": "text",
+      "label": "*First name",
+      "required": true,
+      "draft": "fill as basics.firstName = \"Ada\""
+    },
+    {
+      "selector": "#lastname",
+      "canonical": "basics.lastName",
+      "kind": "text",
+      "label": "*Last name",
+      "required": true,
+      "draft": "fill as basics.lastName = \"Lovelace\""
+    },
+    {
+      "selector": "#email",
+      "canonical": "basics.email",
+      "kind": "email",
+      "label": "*Email",
+      "required": true,
+      "draft": "fill as basics.email = \"ada@example.com\""
+    },
+    {
+      "selector": "#summary",
+      "canonical": "?",
+      "kind": "textarea",
+      "label": "Summary",
+      "draft": "abstain"
+    },
+    {
+      "selector": "#input_files_input_Y9GmUT2obz5MYLtd",
+      "canonical": "attachments.resume",
+      "kind": "file",
+      "label": "Resume Choose file",
+      "required": true,
+      "draft": "fill-amber as attachments.resume = \"ada-lovelace.pdf\""
+    },
+    {
+      "selector": "#CA_47143",
+      "canonical": "links.github",
+      "kind": "textarea",
+      "label": "*Github profile",
+      "required": true,
+      "draft": "fill as links.github = \"https://github.com/ada\""
+    },
+    {
+      "selector": "#CA_47383",
+      "canonical": "links.linkedin",
+      "kind": "textarea",
+      "label": "*Linkedin",
+      "required": true,
+      "draft": "fill as links.linkedin = \"https://linkedin.com/in/ada\""
+    },
+    {
+      "selector": "#cover_letter",
+      "canonical": "?",
+      "kind": "textarea",
+      "label": "Cover letter",
+      "draft": "abstain as attachments.coverLetter"
+    },
+    {
+      "selector": "#CA_10626",
+      "canonical": "preferences.salary",
+      "kind": "text",
+      "label": "Expected salary",
+      "draft": "fill-amber as preferences.salary = \"$150,000\""
+    },
+    {
+      "selector": "#input_CA_10627_input",
+      "canonical": "preferences.noticePeriod",
+      "kind": "aria_combobox",
+      "label": "Notice period / availability",
+      "draft": "fill as preferences.noticePeriod = \"1 month\""
+    },
+    {
+      "selector": "#MekBZbLuHdm24l12",
+      "canonical": "preferences.workAuth",
+      "kind": "radio_group",
+      "label": "Are you eligible to work in the country you are applying?",
+      "draft": "fill-amber as preferences.workAuth = \"Yes\""
+    },
+    {
+      "selector": "#CA_10629",
+      "canonical": "?",
+      "kind": "text",
+      "label": "How did you hear about us?",
+      "draft": "abstain as preferences.howHeard"
+    },
+    {
+      "selector": "#kpxs3E35uNTAKqs3",
+      "canonical": "?",
+      "kind": "radio_group",
+      "label": "Can you confirm that everything in this application is true and your own, including your experience and identity?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#Vvhz9KgRaW9o6FSU",
+      "canonical": "?",
+      "kind": "radio_group",
+      "label": "Did you start your first written answer below with the exact phrase we asked for in the job description?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#c0l7G1r3D2TUhvYX",
+      "canonical": "?",
+      "kind": "radio_group",
+      "label": "Do you have a public track record of open-source contributions, such as merged pull requests to impactful libraries, or projects you've authored or actively mai",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#QA_12848653",
+      "canonical": "?",
+      "kind": "textarea",
+      "label": "*Why Hugging Face, and where would you make the biggest difference in this role? Write it yourself, in your own words. We read every answer and we're after the ",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#QA_12848654",
+      "canonical": "?",
+      "kind": "textarea",
+      "label": "*Share 2–3 of your open-source contributions with links (GitHub PRs, issues, or projects you maintain), and a quick note on your role and what each one involved",
+      "required": true,
+      "draft": "abstain"
+    }
+  ]
+}

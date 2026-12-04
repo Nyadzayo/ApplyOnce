@@ -26,6 +26,7 @@ export async function upsertJob(
   title: string,
   stats?: FillStats,
   jdSnippet?: string,
+  posting?: { role?: string; company?: string; location?: string },
 ): Promise<void> {
   const url = canonicalUrl(rawUrl);
   const existing = await db().jobs.where("url").equals(url).first();
@@ -50,6 +51,9 @@ export async function upsertJob(
     ...base,
     title: title ? title.slice(0, 200) : base.title,
     ...(jdSnippet && !base.jdSnippet ? { jdSnippet: jdSnippet.slice(0, 6000) } : {}),
+    ...(posting?.role ? { role: posting.role.slice(0, 300) } : {}),
+    ...(posting?.company ? { company: posting.company.slice(0, 200) } : {}),
+    ...(posting?.location ? { location: posting.location.slice(0, 300) } : {}),
     ...(stats
       ? {
           lastFilledAt: now,

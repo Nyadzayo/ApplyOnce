@@ -249,8 +249,11 @@ export function OnboardView({
         {patch && flaggedPaths(patch).size > 0 && (
           <p className="hint">Fields marked “check this” were read with lower confidence.</p>
         )}
+        {patch?.sources && Object.keys(patch.sources).length > 0 && (
+          <p className="hint">Each field shows the part of your scan it was read from: compare the two and fix any letter that differs. The OCR % is how sure the reader was; a high score does not guarantee the text is right.</p>
+        )}
         <div className={rawText ? "split" : ""}>
-          <ProfileForm profile={draft} onChange={setDraft} flags={patch ? flaggedPaths(patch) : undefined} />
+          <ProfileForm profile={draft} onChange={setDraft} flags={patch ? flaggedPaths(patch) : undefined} sources={patch?.sources} scores={patch?.sourceScores} checks />
           {rawText && (
             <div>
               <h2>Source document</h2>

@@ -16,7 +16,7 @@ import { loadDocumentBytes } from "@storage/vault";
 import { saveAnswer, recordAnswerUse } from "@storage/answers";
 import { appendFillLog } from "@storage/filllog";
 import { setStatusByUrl, upsertJob } from "@storage/history";
-import { parseJobPageTitle } from "@shared/page-context";
+import { pageContextFrom, type JobPosting } from "@shared/job-posting";
 import type { VaultHook } from "../App";
 import { activeTabId } from "../hooks";
 
@@ -27,6 +27,7 @@ import { activeTabId } from "../hooks";
 interface FrameScan {
   ats: AtsId;
   signals: FieldSignal[];
+  job?: JobPosting;
 }
 
 type Phase = "idle" | "scanning" | "review" | "filling" | "done";
@@ -67,7 +68,7 @@ export function FillView({ vault }: { vault: VaultHook }) {
         if (scanWatchdogRef.current) clearTimeout(scanWatchdogRef.current);
         setFrames((prev) => ({
           ...prev,
-          [msg.framePath]: { ats: msg.ats, signals: msg.signals },
+          [msg.framePath]: { ats: msg.ats, signals: msg.signals, job: msg.job },
         }));
         if (msg.framePath === "top") {
           setBlocked(msg.blockedIframes);
@@ -110,7 +111,7 @@ export function FillView({ vault }: { vault: VaultHook }) {
           savedAnswers: vault.answers,
           documents: vault.documents,
           dateFormatHint: vault.settings.dateFormatHint,
-          pageContext: parseJobPageTitle(pageTitle, frame.ats),
+          pageContext: pageContextFrom(frames.top?.job, pageTitle, frame.ats),
           classifier,
         }),
       );
@@ -311,7 +312,7 @@ export function FillView({ vault }: { vault: VaultHook }) {
       filled: oc.filter((o) => o.ok && o.verified).length,
       reviewed: groups.review.length,
       failed: oc.filter((o) => !o.ok).length,
-    });
+    }, undefined, frames.top?.job);
     await appendFillLog({
       id: crypto.randomUUID(),
       at: Date.now(),

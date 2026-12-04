@@ -97,6 +97,32 @@ function review(
   };
 }
 
+const CURRENCIES: [string, RegExp][] = [
+  ["USD", /\$|\busd\b|\bdollars?\b/i],
+  ["EUR", /€|\beur\b|\beuros?\b/i],
+  ["GBP", /£|\bgbp\b|\bpounds?\b/i],
+  ["INR", /₹|\binr\b|\brupees?\b/i],
+  ["JPY", /¥|\bjpy\b|\byen\b/i],
+  ["CHF", /\bchf\b/i],
+  ["CAD", /\bcad\b|c\$/i],
+  ["AUD", /\baud\b|a\$/i],
+];
+function currencyOf(text: string): string | undefined {
+  // A$ / C$ before plain $
+  for (const [code, re] of [...CURRENCIES.slice(6), ...CURRENCIES.slice(0, 6)]) if (re.test(text)) return code;
+  return undefined;
+}
+/** The field names a currency and the value is in a different one. */
+export function currencyMismatch(label: string, value: string): boolean {
+  const asked = currencyOf(label), have = currencyOf(value);
+  return !!asked && !!have && asked !== have;
+}
+
+function listsProfileCountry(sig: FieldSignal, ctx: MapperContext): boolean {
+  const country = ctx.profile.location.country.trim().toLowerCase();
+  return !!country && (sig.options?.length ?? 0) > 20 && sig.options!.some((o) => o.text.trim().toLowerCase() === country);
+}
+
 export function mapField(sig: FieldSignal, ctx: MapperContext): FieldDecision {
   if (!sig.visible) return abstain(sig, "field not visible");
 
@@ -114,6 +140,9 @@ export function mapField(sig: FieldSignal, ctx: MapperContext): FieldDecision {
   let source: MappingSource | undefined;
 
   canonical = adapterLookup(ctx.ats, sig);
+  // a platform's "name" field relabelled by the employer ("Preferred First
+  // Name" on Ashby's system name field): the label wins over the adapter
+  if (canonical === "basics.fullName" && /\b(first|last|given|family|preferred|nick)\b/i.test(sig.label)) canonical = undefined;
   if (canonical) source = "adapter";
   if (!canonical) {
     canonical = autocompleteToCanonical(sig.autocomplete);
@@ -134,6 +163,9 @@ export function mapField(sig: FieldSignal, ctx: MapperContext): FieldDecision {
       canonical = "attachments.resume";
     if (canonical) source = "lexicon";
   }
+
+  // "Location" as a list of countries asks for the country, not an address
+  if (canonical === "location.full" && listsProfileCountry(sig, ctx)) canonical = "location.country";
 
   if (canonical && source) {
     return decideForCanonical(sig, canonical, source, ctx);
@@ -164,7 +196,11 @@ function decideForCanonical(
 ): FieldDecision {
   const risk = riskClassOf(canonical);
 
-  // attachments resolve against stored documents
+  // attachments resolve against stored documents, and only into an upload: a
+  // "Cover letter" text box must never get a file name typed into it
+  if (risk === "file" && sig.kind !== "file") {
+    return abstain(sig, "asks for text, not a file upload", canonical);
+  }
   if (risk === "file" || sig.kind === "file") {
     return decideForFile(sig, canonical, source, ctx);
   }
@@ -184,6 +220,12 @@ function decideForCanonical(
       });
     }
     return abstain(sig, `no profile value for ${canonical}`, canonical);
+  }
+
+  // a salary in one currency typed into a field asking for another ("$150,000"
+  // into "in EUR") is a wrong answer, not a formatting problem
+  if (risk === "salary" && currencyMismatch(sig.label, resolved.text)) {
+    return review(sig, "this field asks for a different currency than your saved salary", { canonical, source });
   }
 
   return scoreAndGate(sig, {
@@ -335,6 +377,10 @@ function scoreAndGate(sig: FieldSignal, input: ScoreInput): FieldDecision {
     option = match.option;
     optionQuality = match.quality;
   } else if (sig.kind === "checkbox") {
+    // a saved "Yes"/"No" answers a yes/no checkbox (ticked = yes); Ashby
+    // renders these as Yes/No buttons and the filler presses the right one
+    const yesNo = /^(yes|no)\b/i.exec(desired.trim());
+    if (input.boolValue === undefined && yesNo) input = { ...input, boolValue: yesNo[1]!.toLowerCase() === "yes" };
     if (input.boolValue === undefined) {
       return review(sig, "checkbox needs a yes/no answer", {
         canonical: input.canonical,

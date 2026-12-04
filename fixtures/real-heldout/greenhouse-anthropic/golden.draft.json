@@ -1,0 +1,157 @@
+{
+  "url": "https://job-boards.greenhouse.io/anthropic/jobs/5437933008",
+  "platform": "greenhouse",
+  "reviewed": false,
+  "fields": [
+    {
+      "selector": "#first_name",
+      "canonical": "basics.firstName",
+      "kind": "text",
+      "label": "First Name",
+      "required": true,
+      "draft": "fill as basics.firstName = \"Ada\""
+    },
+    {
+      "selector": "#last_name",
+      "canonical": "basics.lastName",
+      "kind": "text",
+      "label": "Last Name",
+      "required": true,
+      "draft": "fill as basics.lastName = \"Lovelace\""
+    },
+    {
+      "selector": "#email",
+      "canonical": "basics.email",
+      "kind": "text",
+      "label": "Email",
+      "required": true,
+      "draft": "fill as basics.email = \"ada@example.com\""
+    },
+    {
+      "selector": "#country",
+      "canonical": "location.country",
+      "kind": "aria_combobox",
+      "label": "Country",
+      "draft": "fill as location.country = \"United Kingdom\""
+    },
+    {
+      "selector": "#phone",
+      "canonical": "basics.phone",
+      "kind": "tel",
+      "label": "Phone",
+      "draft": "fill as basics.phone = \"+44 20 7946 0958\""
+    },
+    {
+      "selector": "#resume",
+      "canonical": "attachments.resume",
+      "kind": "file",
+      "label": "Resume/CV",
+      "draft": "fill-amber as attachments.resume = \"ada-lovelace.pdf\""
+    },
+    {
+      "selector": "#question_18824058008",
+      "canonical": "?",
+      "kind": "text",
+      "label": "Personal Preferences",
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_18824059008",
+      "canonical": "links.website",
+      "kind": "text",
+      "label": "Website",
+      "draft": "fill as links.website = \"https://ada.dev\""
+    },
+    {
+      "selector": "#question_18824060008",
+      "canonical": "?",
+      "kind": "aria_combobox",
+      "label": "Are you open to working in-person in one of our offices 25% of the time?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_18824061008",
+      "canonical": "preferences.startDate",
+      "kind": "text",
+      "label": "When is the earliest you would want to start working with us?",
+      "draft": "fill as preferences.startDate = \"08/01/2026\""
+    },
+    {
+      "selector": "#question_18824062008",
+      "canonical": "?",
+      "kind": "text",
+      "label": "Do you have any deadlines or timeline considerations we should be aware of?",
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_18824063008",
+      "canonical": "?",
+      "kind": "aria_combobox",
+      "label": "AI Policy for Application",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_18824064008",
+      "canonical": "?",
+      "kind": "textarea",
+      "label": "Why Anthropic?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_18824065008",
+      "canonical": "preferences.requiresSponsorship",
+      "kind": "aria_combobox",
+      "label": "Do you require visa sponsorship?",
+      "required": true,
+      "draft": "fill-amber as preferences.requiresSponsorship = \"No\""
+    },
+    {
+      "selector": "#question_18824066008",
+      "canonical": "preferences.requiresSponsorship",
+      "kind": "aria_combobox",
+      "label": "Will you now or will you in the future require employment visa sponsorship to work in the country in which the job you're applying for is located?",
+      "required": true,
+      "draft": "fill-amber as preferences.requiresSponsorship = \"No\""
+    },
+    {
+      "selector": "#question_18824067008",
+      "canonical": "?",
+      "kind": "textarea",
+      "label": "Additional Information",
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_18824068008",
+      "canonical": "links.linkedin",
+      "kind": "text",
+      "label": "LinkedIn Profile",
+      "draft": "fill as links.linkedin = \"https://linkedin.com/in/ada\""
+    },
+    {
+      "selector": "#question_18824069008",
+      "canonical": "preferences.relocation",
+      "kind": "aria_combobox",
+      "label": "Are you open to relocation for this role?",
+      "required": true,
+      "draft": "fill as preferences.relocation = \"Yes\""
+    },
+    {
+      "selector": "#question_18824070008",
+      "canonical": "?",
+      "kind": "text",
+      "label": "What is the address from which you plan on working? If you would need to relocate, please type \"relocating\".",
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_18824071008",
+      "canonical": "?",
+      "kind": "aria_combobox",
+      "label": "Have you ever interviewed at Anthropic before?",
+      "required": true,
+      "draft": "abstain"
+    }
+  ]
+}

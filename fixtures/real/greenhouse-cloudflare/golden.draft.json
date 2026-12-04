@@ -1,0 +1,151 @@
+{
+  "url": "https://job-boards.greenhouse.io/cloudflare/jobs/8237382?gh_jid=8237382",
+  "platform": "greenhouse",
+  "reviewed": false,
+  "fields": [
+    {
+      "selector": "#first_name",
+      "canonical": "basics.firstName",
+      "kind": "text",
+      "label": "First Name",
+      "required": true,
+      "draft": "fill as basics.firstName = \"Ada\""
+    },
+    {
+      "selector": "#last_name",
+      "canonical": "basics.lastName",
+      "kind": "text",
+      "label": "Last Name",
+      "required": true,
+      "draft": "fill as basics.lastName = \"Lovelace\""
+    },
+    {
+      "selector": "#email",
+      "canonical": "basics.email",
+      "kind": "text",
+      "label": "Email",
+      "required": true,
+      "draft": "fill as basics.email = \"ada@example.com\""
+    },
+    {
+      "selector": "#country",
+      "canonical": "location.country",
+      "kind": "aria_combobox",
+      "label": "Country",
+      "required": true,
+      "draft": "fill as location.country = \"United Kingdom\""
+    },
+    {
+      "selector": "#phone",
+      "canonical": "basics.phone",
+      "kind": "tel",
+      "label": "Phone",
+      "required": true,
+      "draft": "fill as basics.phone = \"+44 20 7946 0958\""
+    },
+    {
+      "selector": "#candidate-location",
+      "canonical": "location.full",
+      "kind": "aria_combobox",
+      "label": "Location (City)",
+      "required": true,
+      "draft": "fill as location.full = \"London, Greater London, United Kingdom\""
+    },
+    {
+      "selector": "#resume",
+      "canonical": "attachments.resume",
+      "kind": "file",
+      "label": "Resume/CV",
+      "draft": "fill-amber as attachments.resume = \"ada-lovelace.pdf\""
+    },
+    {
+      "selector": "#cover_letter",
+      "canonical": "attachments.coverLetter",
+      "kind": "file",
+      "label": "Cover Letter",
+      "draft": "fill-amber as attachments.coverLetter = \"cover.pdf\""
+    },
+    {
+      "selector": "#school--0",
+      "canonical": "education.school",
+      "kind": "aria_combobox",
+      "label": "School",
+      "required": true,
+      "draft": "fill as education.school = \"University of London\""
+    },
+    {
+      "selector": "#degree--0",
+      "canonical": "education.degree",
+      "kind": "aria_combobox",
+      "label": "Degree",
+      "required": true,
+      "draft": "fill as education.degree = \"BSc\""
+    },
+    {
+      "selector": "#question_69488136",
+      "canonical": "links.linkedin",
+      "kind": "text",
+      "label": "LinkedIn Profile",
+      "draft": "fill as links.linkedin = \"https://linkedin.com/in/ada\""
+    },
+    {
+      "selector": "#question_69488137",
+      "canonical": "?",
+      "kind": "text",
+      "label": "Legal Name (if different than above)",
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_69488138",
+      "canonical": "links.linkedin",
+      "kind": "text",
+      "label": "Would you like to include your LinkedIn profile, personal website or blog?",
+      "draft": "fill as links.linkedin = \"https://linkedin.com/in/ada\""
+    },
+    {
+      "selector": "#question_69488139",
+      "canonical": "?",
+      "kind": "text",
+      "label": "How did you hear about this job?",
+      "required": true,
+      "draft": "abstain as preferences.howHeard"
+    },
+    {
+      "selector": "#question_69488140",
+      "canonical": "preferences.requiresSponsorship",
+      "kind": "aria_combobox",
+      "label": "Do you now or will you in the future require immigration sponsorship to work at Cloudflare?",
+      "required": true,
+      "draft": "fill-amber as preferences.requiresSponsorship = \"No\""
+    },
+    {
+      "selector": "[id=\"question_69488141[]_753716582\"]",
+      "canonical": "?",
+      "kind": "checkbox",
+      "label": "Acknowledge/Confirm",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#gender",
+      "canonical": "eeo.gender",
+      "kind": "aria_combobox",
+      "label": "Gender",
+      "draft": "fill-amber as eeo.gender = \"Prefer not to say\""
+    },
+    {
+      "selector": "#hispanic_ethnicity",
+      "canonical": "eeo.hispanic",
+      "kind": "aria_combobox",
+      "label": "Are you Hispanic/Latino?",
+      "draft": "fill-amber as eeo.hispanic = \"No\""
+    },
+    {
+      "selector": "#veteran_status",
+      "canonical": "eeo.veteran",
+      "kind": "aria_combobox",
+      "label": "Veteran Status",
+      "draft": "fill-amber as eeo.veteran = \"I am not a protected veteran\""
+    }
+  ]
+}

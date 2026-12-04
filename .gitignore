@@ -9,3 +9,5 @@ release/
 public/models/
 # tesseract.js runtime + traineddata, vendored at build by scripts/fetch-ocr-assets.mjs
 public/tesseract/
+# OCRia-nano-1 models, vendored at build by scripts/fetch-ocr-assets.mjs
+public/ocria/

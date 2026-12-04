@@ -8,6 +8,7 @@ import { detectApplicationForm } from "@shared/form-detect";
 import { decisionToInstruction, type FilePayload } from "@shared/instructions";
 import { scanDocument } from "./scan/scanner";
 import { executeInstructions, undoLastFill, type FillerDeps } from "./fill/filler";
+import { extractJobPosting } from "./extract/job-posting";
 
 // The floating widget. Design follows the Grammarly/Honey playbook —
 // progressive disclosure with three states so it never eats page space:
@@ -74,7 +75,15 @@ export async function initAutoDetect(ctx: WidgetCtx): Promise<void> {
   } else {
     document.addEventListener("DOMContentLoaded", () => setTimeout(run, 900), { once: true });
   }
+  armRedetect(ctx);
+  watchNavigations(() => setTimeout(() => onSpaNavigation(ctx), 900));
+}
 
+let redetectObserver: MutationObserver | null = null;
+
+/** Re-run detection while the page is still rendering its form (bounded). */
+function armRedetect(ctx: WidgetCtx): void {
+  redetectObserver?.disconnect();
   const observer = new MutationObserver(() => {
     if (detectedOnce || redetects >= MAX_REDETECTS) {
       observer.disconnect();
@@ -91,6 +100,75 @@ export async function initAutoDetect(ctx: WidgetCtx): Promise<void> {
     childList: true,
     subtree: true,
   });
+  redetectObserver = observer;
+}
+
+/** origin + path + query: a hash-only change is an in-page anchor, not a new page. */
+function pageKey(href: string): string {
+  try {
+    const u = new URL(href);
+    return u.origin + u.pathname + u.search;
+  } catch {
+    return href;
+  }
+}
+
+/**
+ * Same-document navigations (job list → application, job → job) change the
+ * page without reloading the content script. The Navigation API's `navigate`
+ * event fires in the isolated world for the page's own pushState /
+ * replaceState / back-forward (verified in Chromium); where it's missing
+ * (Firefox < 147, the extension supports 140+) popstate plus a cheap 1s URL
+ * check stand in. Hash-only changes are ignored.
+ */
+function watchNavigations(onChange: () => void): void {
+  let last = pageKey(location.href);
+  const check = () => {
+    const key = pageKey(location.href);
+    if (key === last) return;
+    last = key;
+    onChange();
+  };
+  const nav = (globalThis as { navigation?: EventTarget }).navigation;
+  if (nav && typeof nav.addEventListener === "function") {
+    // the URL commits right after `navigate` dispatches: read it a task later
+    nav.addEventListener("navigate", () => setTimeout(check, 0));
+  } else {
+    addEventListener("popstate", check);
+    setInterval(check, 1000);
+  }
+}
+
+/**
+ * After a same-document navigation: if nothing was detected yet, look again
+ * (the redetect budget may be spent on the job list). If the form we offered
+ * is gone from the page, forget it and detect afresh. If it's still there
+ * (the SPA only rewrote the query, e.g. a step or tracking param), keep the
+ * widget: tearing it down would lose the user's fill and its undo.
+ */
+function onSpaNavigation(ctx: WidgetCtx): void {
+  if (detectedOnce) {
+    const fields = [...ctx.fillerDeps.registry.values()];
+    if (fields.some((el) => el.isConnected)) {
+      dbg("same-document navigation; the detected form is still on the page, widget kept");
+      return;
+    }
+    dbg("same-document navigation; the detected form is gone, detecting again");
+    resetWidget();
+  }
+  redetects = 0;
+  armRedetect(ctx);
+  void detectAndOffer(ctx);
+}
+
+function resetWidget(): void {
+  hideSuggestion();
+  host?.remove();
+  host = null;
+  shadow = null;
+  signalsByRef = new Map();
+  decisionsByRef = new Map();
+  detectedOnce = false;
 }
 
 async function detectAndOffer(ctx: WidgetCtx): Promise<void> {
@@ -118,6 +196,8 @@ async function detectAndOffer(ctx: WidgetCtx): Promise<void> {
   });
   if (!detect.isApplication) return;
 
+  // snapshot the posting now: postings vanish once roles close
+  const job = extractJobPosting(document, location.href, ctx.ats);
   const msg: Msg = {
     kind: "AUTO_DETECTED",
     framePath: ctx.framePath,
@@ -127,7 +207,8 @@ async function detectAndOffer(ctx: WidgetCtx): Promise<void> {
     score: detect.score,
     isApplication: true,
     signals,
-    jdText: extractJobDescription(),
+    job,
+    jdText: job.description,
   };
   let response: AutoDecisionsResponse;
   try {
@@ -158,21 +239,6 @@ async function detectAndOffer(ctx: WidgetCtx): Promise<void> {
       ? "small badge bottom-right (already peeked this session)"
       : "pill (peeks ~4s, then collapses to a small badge)",
   });
-}
-
-/** Snapshot the job description text — postings vanish once roles close. */
-function extractJobDescription(): string | undefined {
-  const candidates = document.querySelectorAll(
-    "main, article, [class*='description' i], [id*='description' i], [class*='job-detail' i]",
-  );
-  let best = "";
-  for (const el of Array.from(candidates)) {
-    if (el.closest("[data-fastapply-ui]") || el.querySelector("input,select,textarea")) continue;
-    const text = (el.textContent ?? "").replace(/\s+/g, " ").trim();
-    if (text.length > best.length) best = text;
-  }
-  if (best.length < 200) return undefined;
-  return best.slice(0, 6000);
 }
 
 // ---------------------------------------------------------------------------
@@ -676,8 +742,12 @@ async function runFill(ctx: WidgetCtx): Promise<{ filled: number; review: number
 }
 
 let sugEl: HTMLDivElement | null = null;
+let suggestionsInstalled = false;
 
+/** Document listeners, installed once: they read the current decisions on each event. */
 function installSuggestions(ctx: WidgetCtx): void {
+  if (suggestionsInstalled) return;
+  suggestionsInstalled = true;
   document.addEventListener("focusin", (e) => {
     hideSuggestion();
     const target = e.target;

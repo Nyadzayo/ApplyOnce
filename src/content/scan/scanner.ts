@@ -1,7 +1,7 @@
 import type { AtsId, FieldKind, FieldOption, FieldSignal, WidgetHint } from "@shared/types";
 import { collectFields, querySelectorDeep } from "./traverse";
 import { collectHeadings, extractLabel, isRequired, sectionHeadingFor } from "./labels";
-import { cssEscape } from "../dom-utils";
+import { byId, cssEscape, idScope } from "../dom-utils";
 
 // The scanner (PLAN.md Phase 2): DOM in, FieldSignal[] out. Also maintains a
 // ref → element registry so the filler doesn't depend on selector stability
@@ -36,6 +36,12 @@ export function scanDocument(doc: Document, opts: ScanOptions): ScanOutput {
   const checkGroups = new Map<string, HTMLInputElement[]>();
   const singles: Element[] = [];
   for (const el of fields) {
+    // name-less radios (Gem): siblings in one list answer one question
+    if (el instanceof HTMLInputElement && el.type === "radio" && !el.name) {
+      const key = `${formKeyOf(el)}::anon::${nodeKey(el.parentElement?.parentElement ?? el)}`;
+      radioGroups.set(key, [...(radioGroups.get(key) ?? []), el]);
+      continue;
+    }
     if (el instanceof HTMLInputElement && el.type === "radio" && el.name) {
       const key = `${formKeyOf(el)}::${el.name}`;
       radioGroups.set(key, [...(radioGroups.get(key) ?? []), el]);
@@ -51,6 +57,20 @@ export function scanDocument(doc: Document, opts: ScanOptions): ScanOutput {
       singles.push(...boxes); // lone checkbox: not a group
       checkGroups.delete(key);
     }
+  }
+  // checkboxes answering one question without sharing a name (Ashby: no
+  // name, or each named after its option): group them by their fieldset
+  const loose = singles.filter((el): el is HTMLInputElement => el instanceof HTMLInputElement && el.type === "checkbox" && !!el.closest("fieldset"));
+  const byFieldset = new Map<Element, HTMLInputElement[]>();
+  for (const box of loose) {
+    const fs = box.closest("fieldset")!;
+    byFieldset.set(fs, [...(byFieldset.get(fs) ?? []), box]);
+  }
+  let fsN = 0;
+  for (const boxes of byFieldset.values()) {
+    if (boxes.length < 2) continue;
+    checkGroups.set(`fieldset${fsN++}::cb`, boxes);
+    for (const b of boxes) singles.splice(singles.indexOf(b), 1);
   }
 
   let n = 0;
@@ -147,21 +167,7 @@ function signalForGroup(
     return { value, text };
   });
 
-  // group label: fieldset legend, else the group container's question text
-  let label = "";
-  const fieldset = first.closest("fieldset");
-  const legend = fieldset?.querySelector("legend");
-  if (legend?.textContent?.trim()) {
-    label = legend.textContent.replace(/\s+/g, " ").trim();
-  } else {
-    const container = commonAncestor(radios);
-    if (container) {
-      const clone = container.cloneNode(true) as HTMLElement;
-      clone.querySelectorAll("input,label,select,textarea").forEach((x) => x.remove());
-      label = (clone.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 200);
-    }
-  }
-  if (!label) label = extractLabel(first).label;
+  const { label, fromLegend } = groupLabel(radios);
 
   return {
     ref,
@@ -170,7 +176,7 @@ function signalForGroup(
     memberSelectors: radios.map((r) => buildSelector(r)),
     kind,
     label,
-    labelSource: legend ? "label-for" : "geometric",
+    labelSource: fromLegend ? "label-for" : "geometric",
     nameAttr: first.name || undefined,
     idAttr: first.id || undefined,
     required: radios.some((r) => isRequired(r, label)),
@@ -235,7 +241,7 @@ function optionsOf(el: Element, kind: FieldKind): FieldOption[] | undefined {
   if (kind === "aria_listbox" || kind === "aria_combobox") {
     // options may not be rendered until opened; capture what exists
     const listboxId = el.getAttribute("aria-controls") ?? el.getAttribute("aria-owns");
-    const listbox = listboxId ? el.ownerDocument.getElementById(listboxId) : el;
+    const listbox = listboxId ? byId(el, listboxId) : el;
     const opts = listbox
       ? Array.from(listbox.querySelectorAll("[role=option]")).map((o) => ({
           value: o.getAttribute("data-value") ?? (o.textContent ?? "").trim(),
@@ -272,7 +278,17 @@ function widgetHintOf(el: Element, kind: FieldKind, ats: AtsId): WidgetHint {
 
 function isVisible(el: Element, assumeLayout: boolean): boolean {
   if ((el as HTMLElement).hidden) return false;
-  if (el.getAttribute("aria-hidden") === "true") return false;
+  if (isTrapField(el)) return false;
+  // custom-styled radios/checkboxes hide the native input from assistive tech
+  // and show a styled twin (Workable): the input still is the answer
+  const choice = el instanceof HTMLInputElement && (el.type === "radio" || el.type === "checkbox");
+  if (el.getAttribute("aria-hidden") === "true" && !choice) return false;
+  // inline display:none / visibility:hidden, checked without layout so it
+  // also holds where there is no window (the eval's parsed pages)
+  for (let cur: Element | null = el, i = 0; cur && i < 6; cur = cur.parentElement, i++) {
+    const st = (cur as HTMLElement).style;
+    if (st && (st.display === "none" || st.visibility === "hidden") && !(cur === el && el instanceof HTMLInputElement && el.type === "file")) return false;
+  }
   if (el instanceof HTMLInputElement && el.type === "hidden") return false;
   const win = el.ownerDocument.defaultView;
   if (win) {
@@ -292,13 +308,142 @@ function isVisible(el: Element, assumeLayout: boolean): boolean {
       return el instanceof HTMLInputElement && el.type === "file";
     }
   }
+  if (!assumeLayout && win) {
+    const file = el instanceof HTMLInputElement && el.type === "file";
+    // every ancestor (not just 6 levels) and content-visibility:hidden
+    // (hidden="until-found", closed <details>). Not opacity: real forms sit
+    // in opacity:0 scroll-reveal sections and keep answers in opacity:0
+    // native selects/radios behind styled twins (recruitee-bunq).
+    const he = el as HTMLElement;
+    if (!file && typeof he.checkVisibility === "function" && !he.checkVisibility({ checkVisibilityCSS: true, visibilityProperty: true })) {
+      return false;
+    }
+    if (isPlainTextBox(el) && looksLikeHiddenTextTrap(el, win)) return false;
+  }
   return true;
+}
+
+const TEXT_BOX_TYPES = new Set(["text", "email", "tel", "url", "search", "number", ""]);
+
+/** A box a person types into directly: never the store behind a custom widget. */
+function isPlainTextBox(el: Element): boolean {
+  const textBox = el instanceof HTMLTextAreaElement || (el instanceof HTMLInputElement && TEXT_BOX_TYPES.has(el.type.toLowerCase()));
+  if (!textBox) return false;
+  if (el.hasAttribute("role") || el.hasAttribute("aria-autocomplete") || el.hasAttribute("aria-haspopup")) return false;
+  return !el.closest("[role=combobox], [role=listbox], [role=searchbox], [role=spinbutton]");
+}
+
+/**
+ * Bot traps a person can't see or reach: a transparent text box, a clipped
+ * one (visually-hidden utility), one placed off the page (left:-9999px), or
+ * one shrunk to nothing (1px / 0×0). Only
+ * plain text boxes: those never legitimately hide (PLAN.md §2.4).
+ */
+function looksLikeHiddenTextTrap(el: Element, win: Window): boolean {
+  const cs = win.getComputedStyle(el);
+  if (cs.opacity === "0") return true;
+  // the visually-hidden utility: clip-path: inset(50%), or legacy clip: rect(0 0 0 0)
+  if (/inset\(\s*50%/.test(cs.clipPath) || /^rect\(\s*[01]px,?\s*[01]px,?\s*[01]px,?\s*[01]px\s*\)$/.test(cs.clip)) return true;
+  const r = el.getBoundingClientRect();
+  if (r.right + win.scrollX <= 0 || r.bottom + win.scrollY <= 0) return true;
+  return r.width * r.height < 4;
 }
 
 function formKeyOf(el: HTMLInputElement): string {
   const form = el.form;
   if (!form) return "noform";
   return form.id || form.getAttribute("name") || "form0";
+}
+
+const squash = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").trim();
+
+/**
+ * The question a radio/checkbox group answers. Never an option's own label:
+ * labels that wrap or point at a member are options, so they're skipped.
+ * Order: the group's aria-labelledby/aria-label (Workable), <legend>, a
+ * question <label> in the group container (Ashby), the container's other
+ * text, then the nearest text above the group (Lever's survey questions).
+ */
+function groupLabel(members: HTMLInputElement[]): { label: string; fromLegend: boolean } {
+  const first = members[0]!;
+  const doc = idScope(first);
+  const group = first.closest("fieldset, [role=radiogroup], [role=group]");
+  if (group && members.every((m) => group.contains(m))) {
+    const by = group.getAttribute("aria-labelledby");
+    const t = by ? squash(by.split(/\s+/).map((id) => doc.getElementById(id)?.textContent ?? "").join(" ")) : squash(group.getAttribute("aria-label"));
+    if (t) return { label: t.slice(0, 200), fromLegend: true };
+    const legend = group.querySelector("legend");
+    if (squash(legend?.textContent)) return { label: squash(legend!.textContent).slice(0, 200), fromLegend: true };
+  }
+  const memberIds = new Set(members.map((m) => m.id).filter(Boolean));
+  const memberSet = new Set<Element>(members);
+  // a label pointing at some other control is that control's, not ours
+  const labelsOther = (l: Element) => {
+    const t = l.getAttribute("for");
+    const target = t ? doc.getElementById(t) : null;
+    return !!target && !memberSet.has(target) && target.matches("input,select,textarea");
+  };
+  const isOption = (l: Element) => members.some((m) => l.contains(m)) || memberIds.has(l.getAttribute("for") ?? "");
+  let container = commonAncestor(members);
+  for (let depth = 0; container && depth < 7; depth++, container = container.parentElement) {
+    // a question <label> beside the options names them, even when the box
+    // also holds a "self-describe" text field
+    const question = [...container.querySelectorAll("label")].find((l) => !isOption(l) && !l.querySelector("input,select,textarea") && !labelsOther(l));
+    if (question && squash(question.textContent)) return { label: squash(question.textContent).slice(0, 200), fromLegend: false };
+    // past the question's own box: other fields' text would leak in
+    if ([...container.querySelectorAll("input:not([type=hidden]),select,textarea")].some((c) => !memberSet.has(c))) break;
+    const clone = container.cloneNode(true) as HTMLElement;
+    clone.querySelectorAll("input,label,select,textarea,button").forEach((x) => x.remove());
+    const t = squash(clone.textContent).replace(/[*✱]\s*$/, "").trim();
+    if (t.length >= 2) return { label: t.slice(0, 200), fromLegend: false };
+  }
+  return { label: extractLabel(first).label, fromLegend: false };
+}
+
+/**
+ * Bot traps: fields hidden from people that only bots fill. Filling one gets
+ * an application flagged as spam (Recruitee's "Website" honeypot).
+ */
+const TRAP_RE = /honey|hpot|bot[-_]?(trap|check|field)|leave[-_ ]?(this[-_ ]?)?(blank|empty)/i;
+/**
+ * What a trap tells people in words. Deliberately narrow: "leave blank if
+ * none" is a real instruction on real questions, so it is not here.
+ */
+const TRAP_TEXT_RE =
+  /\b(honey ?pot|bot (trap|check)|spam (trap|check|protection|prevention)|anti-?spam field|(if|unless) you are (a )?human|humans? (should|must|please)? ?(leave|do not|don.t)|do not (fill|complete|answer) (in )?this (field|box|question)|not a real (question|field)|leave this (field |box )?(blank|empty)(,|\.)? ?(it|this) is (for|a) (bots?|spam))\b/i;
+export function isTrapField(el: Element): boolean {
+  if (TRAP_RE.test(`${el.id} ${el.getAttribute("name") ?? ""} ${el.className}`)) return true;
+  if (TRAP_TEXT_RE.test(trapText(el))) return true;
+  const textLike = el instanceof HTMLInputElement && !["radio", "checkbox", "file"].includes(el.type);
+  if (textLike && el.getAttribute("tabindex") === "-1") {
+    // a text box nobody can tab to, inside something hidden from assistive tech
+    let cur: Element | null = el.parentElement;
+    for (let i = 0; cur && i < 3; i++, cur = cur.parentElement) if (cur.getAttribute("aria-hidden") === "true") return true;
+  }
+  return false;
+}
+
+/** The words a person would read about a field: its labels, aria-label, placeholder, description. */
+function trapText(el: Element): string {
+  const labels = (el as HTMLInputElement).labels;
+  const describedBy = (el.getAttribute("aria-describedby") ?? "").split(/\s+/).filter(Boolean);
+  return [
+    ...(labels ? Array.from(labels, (l) => l.textContent ?? "") : []),
+    el.getAttribute("aria-label") ?? "",
+    el.getAttribute("placeholder") ?? "",
+    ...describedBy.map((id) => byId(el, id)?.textContent ?? ""),
+  ]
+    .join(" ")
+    .replace(/\s+/g, " ");
+}
+
+const nodeKeys = new WeakMap<Element, number>();
+let nodeKeyN = 0;
+/** A stable id for an element within this scan (grouping key). */
+function nodeKey(el: Element): number {
+  let k = nodeKeys.get(el);
+  if (k === undefined) nodeKeys.set(el, (k = nodeKeyN++));
+  return k;
 }
 
 function commonAncestor(els: Element[]): Element | null {

@@ -1,0 +1,141 @@
+{
+  "url": "https://job-boards.greenhouse.io/embed/job_app?for=datadog",
+  "platform": "greenhouse",
+  "reviewed": true,
+  "fields": [
+    {
+      "selector": "#first_name",
+      "canonical": "basics.firstName",
+      "kind": "text",
+      "label": "First Name",
+      "required": true,
+      "draft": "fill as basics.firstName = \"Ada\""
+    },
+    {
+      "selector": "#last_name",
+      "canonical": "basics.lastName",
+      "kind": "text",
+      "label": "Last Name",
+      "required": true,
+      "draft": "fill as basics.lastName = \"Lovelace\""
+    },
+    {
+      "selector": "#preferred_name",
+      "canonical": "none",
+      "kind": "text",
+      "label": "Preferred First Name",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#email",
+      "canonical": "basics.email",
+      "kind": "text",
+      "label": "Email",
+      "required": true,
+      "draft": "fill as basics.email = \"ada@example.com\""
+    },
+    {
+      "selector": "#country",
+      "canonical": "location.country",
+      "kind": "aria_combobox",
+      "label": "Country",
+      "required": true,
+      "draft": "fill as location.country = \"United Kingdom\""
+    },
+    {
+      "selector": "#phone",
+      "canonical": "basics.phone",
+      "kind": "tel",
+      "label": "Phone",
+      "required": true,
+      "draft": "fill as basics.phone = \"+44 20 7946 0958\""
+    },
+    {
+      "selector": "#resume",
+      "canonical": "attachments.resume",
+      "kind": "file",
+      "label": "Resume/CV",
+      "draft": "fill-amber as attachments.resume = \"ada-lovelace.pdf\""
+    },
+    {
+      "selector": "#question_70788452",
+      "canonical": "links.linkedin",
+      "kind": "text",
+      "label": "LinkedIn Profile",
+      "draft": "fill as links.linkedin = \"https://linkedin.com/in/ada\""
+    },
+    {
+      "selector": "#question_70788453",
+      "canonical": "links.website",
+      "kind": "text",
+      "label": "Website",
+      "draft": "fill as links.website = \"https://ada.dev\""
+    },
+    {
+      "selector": "#question_70788454",
+      "canonical": "none",
+      "kind": "aria_combobox",
+      "label": "I certify that the information provided in this application is true and correct to the best of my knowledge. I understand that any false statements or omissions",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_70788455",
+      "canonical": "none",
+      "kind": "aria_combobox",
+      "label": "I understand my application will be processed in accordance with Datadog’s Candidate Privacy Policy.",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_70788456",
+      "canonical": "preferences.workAuth",
+      "kind": "aria_combobox",
+      "label": "Are you legally authorised to work full-time in the country where this job is based?",
+      "required": true,
+      "draft": "fill-amber as preferences.workAuth = \"Yes\""
+    },
+    {
+      "selector": "[id=\"question_70788457[]\"]",
+      "canonical": "none",
+      "kind": "aria_combobox",
+      "label": "In what cities are you available to work?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"question_70788458[]\"]",
+      "canonical": "none",
+      "kind": "aria_combobox",
+      "label": "Please select all the languages you speak fluently.",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_70788459",
+      "canonical": "preferences.howHeard",
+      "kind": "aria_combobox",
+      "label": "How did you hear about this opportunity?",
+      "required": true,
+      "draft": "abstain as preferences.howHeard"
+    },
+    {
+      "selector": "[id=\"1757\"]",
+      "canonical": "eeo.gender",
+      "kind": "aria_combobox",
+      "label": "Voluntary Self-Identification of Gender:",
+      "required": true,
+      "draft": "fill-amber as eeo.gender = \"Prefer not to say\""
+    },
+    {
+      "selector": "#gdpr_demographic_data_consent_given_1",
+      "canonical": "none",
+      "kind": "checkbox",
+      "label": "By checking this box, I consent to Datadog collecting, storing, and processing my responses to the demographic data surveys above.",
+      "required": true,
+      "draft": "review"
+    }
+  ],
+  "reviewedBy": "first pass by Claude 2026-11-28, every field read against its label and the page markup; spot-check before trusting"
+}

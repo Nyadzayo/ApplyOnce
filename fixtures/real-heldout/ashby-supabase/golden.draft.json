@@ -1,0 +1,99 @@
+{
+  "url": "https://jobs.ashbyhq.com/supabase/47bcfdb8-b954-423e-8a9e-85256434575c/application",
+  "platform": "ashby",
+  "reviewed": false,
+  "fields": [
+    {
+      "selector": "div:nth-of-type(2) > div > div:nth-of-type(2) > div > input",
+      "canonical": "?",
+      "kind": "file",
+      "label": "OverviewApplication",
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"_systemfield_name\"]",
+      "canonical": "basics.fullName",
+      "kind": "text",
+      "label": "Name",
+      "required": true,
+      "draft": "fill as basics.fullName = \"Ada Lovelace\""
+    },
+    {
+      "selector": "[id=\"_systemfield_email\"]",
+      "canonical": "basics.email",
+      "kind": "email",
+      "label": "Email",
+      "required": true,
+      "draft": "fill as basics.email = \"ada@example.com\""
+    },
+    {
+      "selector": "[id=\"_systemfield_resume\"]",
+      "canonical": "attachments.resume",
+      "kind": "file",
+      "label": "Resume",
+      "required": true,
+      "draft": "fill-amber as attachments.resume = \"ada-lovelace.pdf\""
+    },
+    {
+      "selector": "[id=\"0e729572-cac8-4fba-bb43-9c14f21dfce8\"]",
+      "canonical": "?",
+      "kind": "text",
+      "label": "Passport Country",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#efdf8c2a-05d6-4be1-8625-2e7bb59f8424",
+      "canonical": "location.country",
+      "kind": "text",
+      "label": "Country of Residence",
+      "required": true,
+      "draft": "fill as location.country = \"United Kingdom\""
+    },
+    {
+      "selector": "[id=\"39884aed-a786-4265-8421-a15a01497b7a\"]",
+      "canonical": "?",
+      "kind": "text",
+      "label": "Twitter / X profile",
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"8bb9c8ed-7993-481f-92c7-dbcbac48d061\"]",
+      "canonical": "links.github",
+      "kind": "text",
+      "label": "Github Profile",
+      "required": true,
+      "draft": "fill as links.github = \"https://github.com/ada\""
+    },
+    {
+      "selector": "#b6a5ff4b-c642-4486-89ce-b840ff19fa3a",
+      "canonical": "links.linkedin",
+      "kind": "text",
+      "label": "Linkedin",
+      "required": true,
+      "draft": "fill as links.linkedin = \"https://linkedin.com/in/ada\""
+    },
+    {
+      "selector": "[id=\"4d6bc095-7c94-40c1-8e59-b3ffc6f5f862\"]",
+      "canonical": "?",
+      "kind": "textarea",
+      "label": "Tell us about your experience working in an async and/or remote environment. What practices or approaches have worked well for you? What challenges have you fac",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"6aa91910-4947-4d15-8ef2-ff3329b74076\"]",
+      "canonical": "?",
+      "kind": "textarea",
+      "label": "Have you made any open source contributions in the past that you'd like to share with us?",
+      "draft": "abstain"
+    },
+    {
+      "selector": "#e15a28a4-d7ff-4f15-bf5f-8d3123fcc9bd",
+      "canonical": "?",
+      "kind": "text",
+      "label": "Where did you hear about this vacancy?",
+      "draft": "abstain as preferences.howHeard"
+    }
+  ]
+}

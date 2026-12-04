@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "ApplyOnce: Job Application Autofill",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Autofill job applications on Greenhouse, Lever, Ashby & more from your resume. You review, you submit. Data stays local.",
   "browser_specific_settings": {
     "gecko": {
@@ -30,6 +30,9 @@
       "suggested_key": { "default": "Alt+Shift+F" },
       "description": "Fill the job application on this page"
     }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
   },
   "host_permissions": ["http://*/*", "https://*/*"],
   "background": {

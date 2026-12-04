@@ -1,0 +1,15 @@
+{
+  "note": "first pass by Claude 2026-11-28, every field read against its label and the page markup; spot-check before trusting",
+  "overrides": {
+    "greenhouse-figma": { "Other Website": "links.website" },
+    "lever-spotify": { "What gender do you identify with?": "eeo.gender" },
+    "recruitee-bunq": { "What are your salary expectations?": "preferences.salary", "How did you first hear": "preferences.howHeard" },
+    "greenhouse-airbnb": { "How did you hear": "preferences.howHeard" },
+    "greenhouse-cloudflare": { "How did you hear": "preferences.howHeard" },
+    "greenhouse-datadog": { "How did you hear": "preferences.howHeard" },
+    "greenhouse-discord": { "How did you hear": "preferences.howHeard" },
+    "lever-palantir": { "Please tell us how you heard": "preferences.howHeard" },
+    "workable-huggingface": { "How did you hear": "preferences.howHeard" },
+    "ashby-notion": { "How did you hear": "preferences.howHeard" }
+  }
+}

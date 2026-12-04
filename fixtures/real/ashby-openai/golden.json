@@ -1,0 +1,125 @@
+{
+  "url": "https://jobs.ashbyhq.com/openai/7c936cfb-99c4-4e18-a033-75baa07cbb81/application",
+  "platform": "ashby",
+  "reviewed": true,
+  "fields": [
+    {
+      "selector": "div:nth-of-type(2) > div > div:nth-of-type(1) > div > input",
+      "canonical": "none",
+      "kind": "file",
+      "label": "OverviewApplication",
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"_systemfield_name\"]",
+      "canonical": "basics.fullName",
+      "kind": "text",
+      "label": "Legal Name",
+      "required": true,
+      "draft": "fill as basics.fullName = \"Ada Lovelace\""
+    },
+    {
+      "selector": "[id=\"30f9e57c-e588-4e53-8b43-f93d3e64ca57\"]",
+      "canonical": "none",
+      "kind": "text",
+      "label": "Preferred Name (if applicable)",
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"_systemfield_email\"]",
+      "canonical": "basics.email",
+      "kind": "email",
+      "label": "Email",
+      "required": true,
+      "draft": "fill as basics.email = \"ada@example.com\""
+    },
+    {
+      "selector": "[id=\"_systemfield_resume\"]",
+      "canonical": "attachments.resume",
+      "kind": "file",
+      "label": "Resume",
+      "required": true,
+      "draft": "fill-amber as attachments.resume = \"ada-lovelace.pdf\""
+    },
+    {
+      "selector": "[id=\"0cd50430-6bd0-4cc6-9719-4ee3bf64d964\"]",
+      "canonical": "basics.phone",
+      "kind": "tel",
+      "label": "Phone Number",
+      "required": true,
+      "draft": "fill as basics.phone = \"+44 20 7946 0958\""
+    },
+    {
+      "selector": "#a059d650-fac3-4726-9e3b-861797499ce1",
+      "canonical": "links.linkedin",
+      "kind": "text",
+      "label": "LinkedIn",
+      "draft": "fill as links.linkedin = \"https://linkedin.com/in/ada\""
+    },
+    {
+      "selector": "div:nth-of-type(7) > div > input",
+      "canonical": "location.full",
+      "kind": "aria_combobox",
+      "label": "Where are you currently located?",
+      "draft": "fill as location.full = \"London, Greater London, United Kingdom\""
+    },
+    {
+      "selector": "div:nth-of-type(8) > div > div > input",
+      "canonical": "preferences.startDate",
+      "kind": "text",
+      "label": "When can you start a new role?",
+      "required": true,
+      "draft": "fill as preferences.startDate = \"08/01/2026\""
+    },
+    {
+      "selector": "input[name=\"839a0b8b-836f-4554-93c4-c3f38deabd7f\"]",
+      "canonical": "preferences.workAuth",
+      "kind": "checkbox",
+      "label": "Are you authorized to work in the country where the job is located?",
+      "draft": "fill-amber as preferences.workAuth = \"Yes\""
+    },
+    {
+      "selector": "input[name=\"a851b599-9ccf-4d54-8728-0f166d094106\"]",
+      "canonical": "preferences.requiresSponsorship",
+      "kind": "checkbox",
+      "label": "Will you now or in the future require sponsorship for employment visa status in this country?",
+      "draft": "fill-amber as preferences.requiresSponsorship = \"No\""
+    },
+    {
+      "selector": "input[name=\"31950288-e3d6-4147-886f-80dcb624ee62\"]",
+      "canonical": "none",
+      "kind": "checkbox",
+      "label": "Are you able to work from our San Francisco office three days per week?",
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"2163e898-00e4-4244-8197-fdfd00d997be\"]",
+      "canonical": "none",
+      "kind": "textarea",
+      "label": "Additional Information",
+      "draft": "abstain"
+    },
+    {
+      "selector": "#df1c42d5-f39b-46d9-9382-dbac14db392c_a90e16d2-baaf-4c31-b3e5-70b53f261040-labeled-checkbox-0",
+      "canonical": "none",
+      "kind": "checkbox",
+      "label": "I acknowledge that I have opened, read, and understood the Arbitration Agreement. I understand that by submitting my application, I am agreeing to be bound by t",
+      "draft": "review"
+    },
+    {
+      "selector": "#df1c42d5-f39b-46d9-9382-dbac14db392c_7fe82de7-a1d7-4d8a-95a5-e5cc9adc84ea-labeled-checkbox-0",
+      "canonical": "none",
+      "kind": "checkbox",
+      "label": "I confirm I have read the above.",
+      "draft": "review"
+    },
+    {
+      "selector": "[id=\"67ce02f7-97ae-4bd1-8cde-6597db8809de_e12ab27d-8b91-4297-9f6b-1de415c76ba7-labeled-radio-0\"]",
+      "canonical": "eeo.veteran",
+      "kind": "radio_group",
+      "label": "Veteran Status",
+      "draft": "fill-amber as eeo.veteran = \"I am not a protected veteran\""
+    }
+  ],
+  "reviewedBy": "first pass by Claude 2026-11-28, every field read against its label and the page markup; spot-check before trusting"
+}

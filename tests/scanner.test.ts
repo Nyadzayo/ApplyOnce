@@ -101,6 +101,21 @@ describe("scanner", () => {
     expect(signals[0]?.label).toBe("Shadow Field");
   });
 
+  it("resolves aria-labelledby and group labels by id inside a shadow root", () => {
+    document.body.innerHTML = `<div id="host"></div>`;
+    const root = document.getElementById("host")!.attachShadow({ mode: "open" });
+    root.innerHTML = `
+      <span id="q1">Preferred name</span><input id="pn" aria-labelledby="q1" />
+      <div role="radiogroup" aria-labelledby="q2">
+        <span id="q2">Are you authorized to work here?</span>
+        <label><input type="radio" name="auth" value="yes" /> Yes</label>
+        <label><input type="radio" name="auth" value="no" /> No</label>
+      </div>`;
+    const { signals } = scanDocument(document, { ats: "generic", framePath: "top", assumeLayout: true });
+    expect(signals.find((s) => s.idAttr === "pn")?.label).toBe("Preferred name");
+    expect(signals.find((s) => s.kind === "radio_group")?.label).toBe("Are you authorized to work here?");
+  });
+
   it("detects ARIA comboboxes and section headings", () => {
     const { signals } = scan(`
       <h3>Work Experience</h3>

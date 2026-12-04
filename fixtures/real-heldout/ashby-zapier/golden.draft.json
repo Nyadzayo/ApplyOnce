@@ -1,0 +1,166 @@
+{
+  "url": "https://jobs.ashbyhq.com/zapier/45b2c110-f8e0-497a-914c-72fddf447ed0/application",
+  "platform": "ashby",
+  "reviewed": false,
+  "fields": [
+    {
+      "selector": "div:nth-of-type(2) > div > div:nth-of-type(1) > div > input",
+      "canonical": "?",
+      "kind": "file",
+      "label": "OverviewApplication",
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"6bec2995-1210-4e3c-9303-bb332421fa53\"]",
+      "canonical": "basics.firstName",
+      "kind": "text",
+      "label": "Legal First Name",
+      "required": true,
+      "draft": "fill as basics.firstName = \"Ada\""
+    },
+    {
+      "selector": "#ebae5c50-bafd-438d-b663-76581a1070b0",
+      "canonical": "basics.lastName",
+      "kind": "text",
+      "label": "Legal Last Name",
+      "required": true,
+      "draft": "fill as basics.lastName = \"Lovelace\""
+    },
+    {
+      "selector": "[id=\"_systemfield_name\"]",
+      "canonical": "?",
+      "kind": "text",
+      "label": "Preferred First Name",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"8f3a2d83-5fdd-421b-9f2d-621128326492\"]",
+      "canonical": "?",
+      "kind": "text",
+      "label": "Preferred Last Name",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#de1f7bc7-1fdc-47dc-b981-c11006387c76",
+      "canonical": "work.company",
+      "kind": "text",
+      "label": "Current Company",
+      "required": true,
+      "draft": "fill as work.company = \"Analytical Engines Ltd\""
+    },
+    {
+      "selector": "[id=\"_systemfield_resume\"]",
+      "canonical": "attachments.resume",
+      "kind": "file",
+      "label": "Resume",
+      "draft": "fill-amber as attachments.resume = \"ada-lovelace.pdf\""
+    },
+    {
+      "selector": "[id=\"4625ab7b-9e8b-43e4-8011-965e56119cda\"]",
+      "canonical": "links.linkedin",
+      "kind": "text",
+      "label": "Linkedin Profile",
+      "required": true,
+      "draft": "fill as links.linkedin = \"https://linkedin.com/in/ada\""
+    },
+    {
+      "selector": "[id=\"_systemfield_email\"]",
+      "canonical": "basics.email",
+      "kind": "email",
+      "label": "Email",
+      "required": true,
+      "draft": "fill as basics.email = \"ada@example.com\""
+    },
+    {
+      "selector": "#e0dbdbd7-8b69-4273-b749-c078bfb68c12",
+      "canonical": "work.title",
+      "kind": "text",
+      "label": "Current Job Title",
+      "required": true,
+      "draft": "fill as work.title = \"Staff Engineer\""
+    },
+    {
+      "selector": "div:nth-of-type(10) > div > input",
+      "canonical": "location.full",
+      "kind": "aria_combobox",
+      "label": "What city/country will you work from?",
+      "draft": "fill as location.full = \"London, Greater London, United Kingdom\""
+    },
+    {
+      "selector": "[id=\"2d3cf1f0-598b-4bab-bb52-2bc7bcc686cf_70a1cb00-092a-424c-8d0f-9dea1505791e-labeled-radio-0\"]",
+      "canonical": "?",
+      "kind": "radio_group",
+      "label": "Are you legally authorized to work in that country without company support?",
+      "draft": "review as preferences.workAuth = \"Yes\""
+    },
+    {
+      "selector": "[id=\"5329e543-2693-4773-8453-da36cf3ef3aa\"]",
+      "canonical": "?",
+      "kind": "textarea",
+      "label": "Please provide a brief overview of your key responsibilities in your current role.",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"68814b41-784f-4b27-be26-8a5857997790\"]",
+      "canonical": "?",
+      "kind": "textarea",
+      "label": "Describe the largest accounts you've owned or managed. Include approximate contract value (ACV), the customer names or industries (if you can share them), and o",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"23428efa-87ab-42e4-9776-2595e0704ace\"]",
+      "canonical": "?",
+      "kind": "textarea",
+      "label": "Describe a program or initiative that grew adoption beyond your original champion into multiple teams or departments. What did you do, how did you build the bro",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"6d86b90e-864e-47cc-bb7b-77fad782f75d\"]",
+      "canonical": "?",
+      "kind": "textarea",
+      "label": "Tell us about a project you completed using an AI tool (Claude Cowork, Cursor, Copilot, or similar) where you used it to meaningfully accelerate or improve some",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"899fed97-58af-46bb-9afd-a7ce9dec2403_gh_quest_4001594002-labeled-checkbox-0\"]",
+      "canonical": "?",
+      "kind": "multiselect",
+      "label": "What is your racial/ethnic identity?",
+      "draft": "review as eeo.race = \"Decline to self-identify\""
+    },
+    {
+      "selector": "[id=\"899fed97-58af-46bb-9afd-a7ce9dec2403_gh_quest_4001595002-labeled-checkbox-0\"]",
+      "canonical": "?",
+      "kind": "multiselect",
+      "label": "What is your gender identity (expanded)?",
+      "draft": "review as eeo.gender = \"Prefer not to say\""
+    },
+    {
+      "selector": "[id=\"899fed97-58af-46bb-9afd-a7ce9dec2403_gh_quest_4001596002-labeled-radio-0\"]",
+      "canonical": "?",
+      "kind": "radio_group",
+      "label": "What is your sexual orientation?",
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"899fed97-58af-46bb-9afd-a7ce9dec2403_gh_quest_4001597002-labeled-checkbox-0\"]",
+      "canonical": "?",
+      "kind": "multiselect",
+      "label": "What is your veteran status?",
+      "draft": "review as eeo.veteran = \"I am not a protected veteran\""
+    },
+    {
+      "selector": "[id=\"899fed97-58af-46bb-9afd-a7ce9dec2403_gh_quest_4001598002-labeled-checkbox-0\"]",
+      "canonical": "?",
+      "kind": "multiselect",
+      "label": "Do you identify as disabled or as a person with a disability?",
+      "draft": "review as eeo.disability = \"No, I do not have a disability\""
+    }
+  ]
+}

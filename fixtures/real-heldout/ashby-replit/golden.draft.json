@@ -1,0 +1,132 @@
+{
+  "url": "https://jobs.ashbyhq.com/replit/08062c98-b99a-4839-ab55-725fadc0c4da/application",
+  "platform": "ashby",
+  "reviewed": false,
+  "fields": [
+    {
+      "selector": "div:nth-of-type(2) > div > div:nth-of-type(1) > div > input",
+      "canonical": "?",
+      "kind": "file",
+      "label": "OverviewApplication",
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"_systemfield_name\"]",
+      "canonical": "basics.fullName",
+      "kind": "text",
+      "label": "Full Name",
+      "required": true,
+      "draft": "fill as basics.fullName = \"Ada Lovelace\""
+    },
+    {
+      "selector": "[id=\"_systemfield_email\"]",
+      "canonical": "basics.email",
+      "kind": "email",
+      "label": "Email",
+      "required": true,
+      "draft": "fill as basics.email = \"ada@example.com\""
+    },
+    {
+      "selector": "[id=\"8b5ee168-df93-4b6e-82b3-758af97e1323\"]",
+      "canonical": "basics.phone",
+      "kind": "tel",
+      "label": "Phone Number",
+      "required": true,
+      "draft": "fill as basics.phone = \"+44 20 7946 0958\""
+    },
+    {
+      "selector": "[id=\"_systemfield_resume\"]",
+      "canonical": "attachments.resume",
+      "kind": "file",
+      "label": "Resume",
+      "required": true,
+      "draft": "fill-amber as attachments.resume = \"ada-lovelace.pdf\""
+    },
+    {
+      "selector": "[id=\"4e560b77-7504-4792-9b9c-b5d6b3e57007\"]",
+      "canonical": "?",
+      "kind": "text",
+      "label": "Replit Profile URL",
+      "draft": "abstain"
+    },
+    {
+      "selector": "#c8281708-8807-44ba-ab50-16eb3decd3c1",
+      "canonical": "links.linkedin",
+      "kind": "text",
+      "label": "Linkedin Profile URL",
+      "draft": "fill as links.linkedin = \"https://linkedin.com/in/ada\""
+    },
+    {
+      "selector": "[id=\"2e8c0851-dc07-4919-baf3-6f65fd95f5e9\"]",
+      "canonical": "links.portfolio",
+      "kind": "text",
+      "label": "Portfolio URL",
+      "draft": "fill as links.portfolio = \"https://ada.dev\""
+    },
+    {
+      "selector": "[id=\"2f2fa690-f02e-48b3-8f6c-d2cfd8d897ac\"]",
+      "canonical": "links.github",
+      "kind": "text",
+      "label": "Github Profile URL",
+      "draft": "fill as links.github = \"https://github.com/ada\""
+    },
+    {
+      "selector": "div:nth-of-type(10) > div > input",
+      "canonical": "location.full",
+      "kind": "aria_combobox",
+      "label": "Location",
+      "draft": "fill as location.full = \"London, Greater London, United Kingdom\""
+    },
+    {
+      "selector": "#cebd26d8-34d9-4a7a-a285-440b7d184b3f",
+      "canonical": "?",
+      "kind": "textarea",
+      "label": "What excites you about Replit?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"40536702-0bcf-490e-88b0-29973e7a98f0\"]",
+      "canonical": "?",
+      "kind": "textarea",
+      "label": "If you want to share something you built with Replit please share below.",
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"8360691f-e914-4f5e-bc62-28570af894e6_c3308489-c4ae-4209-b063-b9ef8bc9ac20-labeled-radio-0\"]",
+      "canonical": "?",
+      "kind": "radio_group",
+      "label": "How many years of relevant professional experience do you have?",
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"2731531f-6ae1-4a63-9864-ae1d78c8ffb6\"]",
+      "canonical": "?",
+      "kind": "text",
+      "label": "What is your desired OTE?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "input[name=\"fa876773-c724-49d5-abdb-90c6400fb1eb\"]",
+      "canonical": "?",
+      "kind": "checkbox",
+      "label": "Are you currently located in London?",
+      "draft": "abstain"
+    },
+    {
+      "selector": "input[name=\"055e0497-d6f8-436f-be84-74b4b3096c5b\"]",
+      "canonical": "?",
+      "kind": "checkbox",
+      "label": "Are you at least 18 years of age?",
+      "draft": "abstain"
+    },
+    {
+      "selector": "input[name=\"ce03b5d7-a03e-4ab3-a155-768f7f5d478b\"]",
+      "canonical": "preferences.workAuth",
+      "kind": "checkbox",
+      "label": "Are you legally authorized to work in London?",
+      "draft": "fill-amber as preferences.workAuth = \"Yes\""
+    }
+  ]
+}

@@ -79,6 +79,18 @@ try {
     for (const w of warnings) console.log(`  warning: ${w}`);
     for (const e of errors) console.log(`  console error: ${e.slice(0, 200)}`);
     for (const l of logs.filter((l) => /OCR|error/i.test(l))) console.log(`  ${l}`);
+    // review aids: scanned source snippets and live format issues
+    const crops = await page.$$eval(".source-crop", (els) => els.length);
+    const scores = await page.$$eval(".source-score", (els) => els.map((e) => e.textContent.replace(/[^0-9]/g, "")));
+    if (scores.length) console.log(`  OCR scores per field: ${scores.join(", ")}`);
+    const issues = await page.$$eval(".field-issue", (els) => els.map((e) => e.textContent?.trim() ?? ""));
+    console.log(`  source snippets: ${crops} | format issues: ${issues.length ? issues.join("; ") : "none"}`);
+    if (process.env.E2E_SCREENSHOTS) {
+      const shot = join(process.env.E2E_SCREENSHOTS, `${file.split("/").pop()}.review.png`);
+      await page.setViewportSize({ width: 420, height: 900 }); // side-panel width
+      await page.screenshot({ path: shot, fullPage: true });
+      console.log(`  screenshot: ${shot}`);
+    }
     const ok = !broken && cards.length > 0;
     console.log(ok ? "  IMPORT: PASS ✅" : "  IMPORT: FAIL ❌");
     if (!ok) failed = true;

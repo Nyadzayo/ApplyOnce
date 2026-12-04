@@ -95,6 +95,9 @@ const LEXICON: LexiconEntry[] = [
     key: "preferences.startDate",
     contains: [
       "earliest start date",
+      "earliest you would want to start",
+      "earliest you could start",
+      "earliest you can start",
       "available to start",
       "availability date",
       "when can you start",
@@ -220,6 +223,7 @@ const LEXICON: LexiconEntry[] = [
     contains: [
       "linkedin profile",
       "linkedin url",
+      "linkedin account",
       "linkedin link",
       "linkedin address",
       "linkedin page",
@@ -256,12 +260,12 @@ const LEXICON: LexiconEntry[] = [
   },
   {
     key: "links.website",
-    exact: ["website", "personal website", "web site", "website url", "personal site", "personal website url", "homepage", "blog", "personal blog"],
+    exact: ["website", "personal website", "web site", "website url", "personal site", "personal website url", "homepage", "blog", "personal blog", "other website", "additional website"],
     contains: ["personal website"],
   },
   {
     key: "links.other",
-    exact: ["other website", "other links", "other link", "other url", "additional links", "other relevant links", "twitter", "twitter url", "x twitter", "twitter handle", "other social media", "additional website", "any other links"],
+    exact: ["other links", "other link", "other url", "additional links", "other relevant links", "twitter", "twitter url", "x twitter", "twitter handle", "other social media", "any other links"],
   },
 
   // --- basics ---
@@ -372,6 +376,9 @@ const LEXICON: LexiconEntry[] = [
       "country you reside",
       "country you are based",
       "country you are located",
+      "country in which you are located",
+      "country in which you live",
+      "country in which you reside",
       "country you are currently",
       "country of current residence",
       "home address country",
@@ -392,6 +399,13 @@ const LEXICON: LexiconEntry[] = [
       "where do you currently reside",
       "where do you reside",
       "where do you intend to work",
+      "what is your location",
+      "where do you plan on working from",
+      "address from which you plan on working",
+      "city country will you work from",
+      "what city will you work from",
+      "where do you plan to work from",
+      "where will you be working from",
       "city and state",
       "city state",
       "where are you currently living",
@@ -411,7 +425,7 @@ const LEXICON: LexiconEntry[] = [
   {
     key: "work.company",
     exact: ["company", "current company", "employer", "current employer", "most recent company", "organization", "company name", "current company name", "employer name", "most recent employer", "current or most recent company", "current or most recent employer", "current employer name", "organisation", "company organization", "current organization"],
-    contains: ["current or most recent company", "current or most recent employer", "current or previous employer", "current or previous company", "name of your current employer", "name of current employer", "who is your current employer", "current company name"],
+    contains: ["current or most recent company", "current or most recent employer", "current or previous employer", "current or previous company", "name of your current employer", "name of current employer", "who is your current employer", "current company name", "current most recent company", "most recent company name", "your current or most recent company"],
     excludeContains: ["sponsor", "referred", "referral", "hear", "previously", "worked for", "worked at", "ever", "why"],
   },
   {

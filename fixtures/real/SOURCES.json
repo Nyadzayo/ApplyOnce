@@ -1,0 +1,72 @@
+[
+  {
+    "slug": "greenhouse-figma",
+    "platform": "greenhouse",
+    "url": "https://boards.greenhouse.io/figma/jobs/5807963004?gh_jid=5807963004"
+  },
+  {
+    "slug": "greenhouse-discord",
+    "platform": "greenhouse",
+    "url": "https://job-boards.greenhouse.io/discord/jobs/8907804002"
+  },
+  {
+    "slug": "greenhouse-gitlab",
+    "platform": "greenhouse",
+    "url": "https://job-boards.greenhouse.io/gitlab/jobs/8913412002"
+  },
+  {
+    "slug": "greenhouse-cloudflare",
+    "platform": "greenhouse",
+    "url": "https://boards.greenhouse.io/cloudflare/jobs/8237382?gh_jid=8237382"
+  },
+  {
+    "slug": "greenhouse-airbnb",
+    "platform": "greenhouse",
+    "url": "https://careers.airbnb.com/positions/7662244?gh_jid=7662244"
+  },
+  {
+    "slug": "greenhouse-datadog",
+    "platform": "greenhouse",
+    "url": "https://careers.datadoghq.com/detail/8383542/?gh_jid=8383542"
+  },
+  {
+    "slug": "lever-palantir",
+    "platform": "lever",
+    "url": "https://jobs.lever.co/palantir/0ccbe620-a3ef-41d1-a5c4-68e56b3c91d0/apply"
+  },
+  {
+    "slug": "lever-spotify",
+    "platform": "lever",
+    "url": "https://jobs.lever.co/spotify/f263a2af-0a4e-4540-a0f6-adb3655e027b/apply"
+  },
+  {
+    "slug": "ashby-ramp",
+    "platform": "ashby",
+    "url": "https://jobs.ashbyhq.com/ramp/aa5512b1-d973-4d74-9d10-d56446ecf803/application"
+  },
+  {
+    "slug": "ashby-linear",
+    "platform": "ashby",
+    "url": "https://jobs.ashbyhq.com/linear/eac7f181-d658-4943-9430-51bae2bcd110/application"
+  },
+  {
+    "slug": "ashby-notion",
+    "platform": "ashby",
+    "url": "https://jobs.ashbyhq.com/notion/b8af287c-c2b2-4213-859d-87fffbc82546/application"
+  },
+  {
+    "slug": "ashby-openai",
+    "platform": "ashby",
+    "url": "https://jobs.ashbyhq.com/openai/7c936cfb-99c4-4e18-a033-75baa07cbb81/application"
+  },
+  {
+    "slug": "workable-huggingface",
+    "platform": "workable",
+    "url": "https://apply.workable.com/huggingface/j/2F83B48969/apply/"
+  },
+  {
+    "slug": "recruitee-bunq",
+    "platform": "recruitee",
+    "url": "https://careers.bunq.com/o/compliance-agent-legal-account-restriction-3/c/new"
+  }
+]

@@ -1,0 +1,146 @@
+{
+  "url": "https://careers.duolingo.com/jobs/8927565002?gh_jid=8927565002",
+  "platform": "greenhouse",
+  "reviewed": true,
+  "fields": [
+    {
+      "selector": "#first_name",
+      "canonical": "basics.firstName",
+      "kind": "text",
+      "label": "First Name",
+      "required": true,
+      "draft": "fill as basics.firstName = \"Ada\""
+    },
+    {
+      "selector": "#last_name",
+      "canonical": "basics.lastName",
+      "kind": "text",
+      "label": "Last Name",
+      "required": true,
+      "draft": "fill as basics.lastName = \"Lovelace\""
+    },
+    {
+      "selector": "#email",
+      "canonical": "basics.email",
+      "kind": "email",
+      "label": "Email",
+      "required": true,
+      "draft": "fill as basics.email = \"ada@example.com\""
+    },
+    {
+      "selector": "#phone",
+      "canonical": "basics.phone",
+      "kind": "tel",
+      "label": "Phone",
+      "required": true,
+      "draft": "fill as basics.phone = \"+44 20 7946 0958\""
+    },
+    {
+      "selector": "#resume",
+      "canonical": "attachments.resume",
+      "kind": "file",
+      "label": "Resume/CV",
+      "draft": "fill-amber as attachments.resume = \"ada-lovelace.pdf\""
+    },
+    {
+      "selector": "#cover_letter",
+      "canonical": "attachments.coverLetter",
+      "kind": "file",
+      "label": "Cover Letter",
+      "draft": "fill-amber as attachments.coverLetter = \"cover.pdf\""
+    },
+    {
+      "selector": "#question_39106825002",
+      "canonical": "none",
+      "kind": "text",
+      "label": "Preferred First Name",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_39106826002",
+      "canonical": "none",
+      "kind": "text",
+      "label": "How do you pronounce your name? (e.g., 'An-na' or 'Ah-na')",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_39116153002",
+      "canonical": "none",
+      "kind": "text",
+      "label": "Alternative Email",
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_39116154002",
+      "canonical": "links.linkedin",
+      "kind": "text",
+      "label": "LinkedIn Profile",
+      "draft": "fill as links.linkedin = \"https://linkedin.com/in/ada\""
+    },
+    {
+      "selector": "#question_39116155002",
+      "canonical": "links.portfolio",
+      "kind": "text",
+      "label": "Website/Portfolio Link",
+      "draft": "fill as links.portfolio = \"https://ada.dev\""
+    },
+    {
+      "selector": "#question_39106828002",
+      "canonical": "education.gpa",
+      "kind": "text",
+      "label": "Undergraduate GPA",
+      "required": true,
+      "draft": "fill as education.gpa = \"3.9\""
+    },
+    {
+      "selector": "#question_39106829002",
+      "canonical": "none",
+      "kind": "text",
+      "label": "Do you have a Duolingo account? If yes, what is your username?",
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_39106830002",
+      "canonical": "none",
+      "kind": "textarea",
+      "label": "Why are you interested in Duolingo?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_39106833002",
+      "canonical": "none",
+      "kind": "textarea",
+      "label": "How will your personal experience make an impact at Duolingo?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_39107341002",
+      "canonical": "none",
+      "kind": "textarea",
+      "label": "What appeals to you most about this role, and where are you unsure?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "#question_39106837002",
+      "canonical": "none",
+      "kind": "textarea",
+      "label": "How has AI changed the way you approach your work?",
+      "required": true,
+      "draft": "abstain"
+    },
+    {
+      "selector": "[id=\"educations[0].end_date.year\"]",
+      "canonical": "education.end",
+      "kind": "number",
+      "label": "End date year",
+      "required": true,
+      "draft": "abstain"
+    }
+  ],
+  "reviewedBy": "first pass by Claude 2026-11-28 on pages held out while fixing (scored before any fix for them: precision 0.976, coverage 0.947); spot-check before trusting"
+}
