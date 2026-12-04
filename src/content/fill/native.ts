@@ -50,9 +50,35 @@ export function fillSelect(el: HTMLSelectElement, optionValue: string, optionTex
   return true;
 }
 
+/**
+ * Click a control without ever submitting its form (CLAUDE.md rule 1).
+ * A <button> with no type is a submit button (Ashby's yes/no buttons, some
+ * custom select triggers), and click() fires `submit` synchronously. A
+ * capture listener on the element's own tree (document or shadow root;
+ * `submit` doesn't cross shadow boundaries) cancels that submit before any
+ * page handler sees it, and only for this click, so a submit the user makes
+ * meanwhile is untouched. Returns true when a submit was blocked.
+ */
+export function clickWithoutSubmit(el: HTMLElement): boolean {
+  const scope = el.getRootNode() as Document | ShadowRoot;
+  let blocked = false;
+  const stop = (e: Event) => {
+    blocked = true;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  };
+  scope.addEventListener("submit", stop, true);
+  try {
+    el.click();
+  } finally {
+    scope.removeEventListener("submit", stop, true);
+  }
+  return blocked;
+}
+
 /** Checkbox/radio: .click() fires the full framework event chain. */
 export function setChecked(el: HTMLInputElement, desired: boolean): void {
-  if (el.checked !== desired) el.click();
+  if (el.checked !== desired) clickWithoutSubmit(el);
 }
 
 export function attachFile(

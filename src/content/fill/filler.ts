@@ -5,6 +5,7 @@ import { querySelectorDeep } from "../scan/traverse";
 import {
   afterTwoFrames,
   attachFile,
+  clickWithoutSubmit,
   dropFileOn,
   fillContentEditable,
   fillSelect,
@@ -421,7 +422,7 @@ async function fillCheck(
   // box isn't a "No", so press the button for the answer
   const button = el.parentElement?.querySelector<HTMLElement>(`button[data-option="${desired ? "yes" : "no"}"]`);
   if (button) {
-    if (button.getAttribute("aria-pressed") !== "true") button.click();
+    if (button.getAttribute("aria-pressed") !== "true") clickWithoutSubmit(button);
     await afterTwoFrames();
     return { ref: inst.ref, ok: true, verified: button.getAttribute("aria-pressed") === "true" || el.checked === desired };
   }

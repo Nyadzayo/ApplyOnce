@@ -1,5 +1,5 @@
 import { sameMeaning, normalizeLabel } from "@shared/normalize";
-import { setNativeValue, afterTwoFrames } from "./native";
+import { setNativeValue, afterTwoFrames, clickWithoutSubmit } from "./native";
 import { byId, idScope } from "../dom-utils";
 
 // Custom-widget playbook (PLAN.md §4.3). Every action is retry-once, verify,
@@ -95,7 +95,7 @@ export async function fillReactSelect(
     const option = await waitFor(() => findOption(input, desired), MENU_TIMEOUT_MS);
     if (!option) return { ok: false, verified: false, error: "no matching option appeared" };
     option.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true }));
-    option.click();
+    clickWithoutSubmit(option);
     await afterTwoFrames();
     return { ok: true, verified: verifyComboValue(input, desired) };
   };
@@ -116,14 +116,14 @@ export async function fillAriaCombobox(
 ): Promise<WidgetResult> {
   const attempt = async (): Promise<WidgetResult> => {
     input.focus();
-    input.click();
+    clickWithoutSubmit(input);
     setNativeValue(input, desired);
     const option = await waitFor(() => findOption(input, desired), MENU_TIMEOUT_MS);
     if (!option) return { ok: false, verified: false, error: "no matching option appeared" };
     option.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
     pressKey(input, "ArrowDown");
     option.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true }));
-    option.click();
+    clickWithoutSubmit(option);
     pressKey(input, "Enter");
     await afterTwoFrames();
     return { ok: true, verified: verifyComboValue(input, desired) };
@@ -140,10 +140,10 @@ export async function fillAriaListbox(
   trigger: HTMLElement,
   desired: string,
 ): Promise<WidgetResult> {
-  trigger.click();
+  clickWithoutSubmit(trigger);
   const option = await waitFor(() => findOption(trigger, desired), MENU_TIMEOUT_MS);
   if (!option) return { ok: false, verified: false, error: "no matching option appeared" };
-  option.click();
+  clickWithoutSubmit(option);
   await afterTwoFrames();
   const rendered = normalizeLabel(trigger.textContent ?? "");
   return {
